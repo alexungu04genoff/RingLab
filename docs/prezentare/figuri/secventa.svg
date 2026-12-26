@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" xml:lang="ro">
+  <title>Ce se întâmplă dacă Steam nu răspunde?</title>
+  <desc>Diagrama de secvență pentru GET /api/news. Serviciul cere cel mult cinci articole. Un răspuns valid produce HTTP 200. La o eroare de transport, adaptorul semnalează indisponibilitatea, iar API-ul răspunde cu HTTP 503. Doar testul injectează o sursă în memorie.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #102640; }
+      .title { font-size: 64px; font-weight: bold; }
+      .head { font-size: 30px; font-weight: bold; text-anchor: middle; fill: #fff; }
+      .role { font-size: 27px; text-anchor: middle; fill: #dceaff; }
+      .life { fill: none; stroke: #91a6c1; stroke-width: 2.5; stroke-dasharray: 11 10; }
+      .call { stroke: #174fba; stroke-width: 4; marker-end: url(#call); }
+      .answer { stroke: #007369; stroke-width: 3.5; stroke-dasharray: 12 7; marker-end: url(#answer); }
+      .exception { stroke: #355779; stroke-width: 3.5; stroke-dasharray: 12 7; marker-end: url(#exception); }
+      .request { font-size: 32px; font-weight: bold; text-anchor: middle; fill: #174fba; }
+      .return { font-size: 30px; text-anchor: middle; }
+      .guard { font-size: 32px; font-weight: bold; }
+      .note { font-size: 33px; }
+    </style>
+    <marker id="call" viewBox="0 0 20 18" refX="19" refY="9" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="18" orient="auto">
+      <path d="M0 0L20 9L0 18Z" fill="#174fba"/>
+    </marker>
+    <marker id="answer" viewBox="0 0 22 22" refX="20" refY="11" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" orient="auto">
+      <path d="M2 2L20 11L2 20" fill="none" stroke="#007369" stroke-width="3.5"/>
+    </marker>
+    <marker id="exception" viewBox="0 0 22 22" refX="20" refY="11" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" orient="auto">
+      <path d="M2 2L20 11L2 20" fill="none" stroke="#355779" stroke-width="3.5"/>
+    </marker>
+  </defs>
+  <rect width="1920" height="1080" fill="#f7f9fc"/>
+  <text class="title" x="90" y="106">Ce se întâmplă dacă Steam nu răspunde?</text>
+
+  <!-- The API lifeline includes the REST resource and the exception mapper. -->
+  <g>
+    <rect x="90" y="156" width="204" height="99" fill="#102640"/>
+    <text class="head" x="192" y="216">Client web</text>
+    <rect x="349" y="156" width="342" height="99" fill="#102640"/>
+    <text class="role" x="520" y="194">API REST</text>
+    <text class="head" x="520" y="234">NewsRestResource</text>
+    <rect x="726" y="156" width="334" height="99" fill="#102640"/>
+    <text class="role" x="893" y="194">Serviciu</text>
+    <text class="head" x="893" y="234">GameNewsService</text>
+    <rect x="1095" y="156" width="350" height="99" fill="#174fba"/>
+    <text class="role" x="1270" y="194">Adaptor de ieșire</text>
+    <text class="head" x="1270" y="234">SteamNewsAdapter</text>
+    <rect x="1490" y="156" width="340" height="99" fill="#e1ebfa"/>
+    <text x="1660" y="194" font-size="27" text-anchor="middle" fill="#355779">Client Steam</text>
+    <text x="1660" y="234" font-size="30" text-anchor="middle" font-weight="bold">SteamNewsClient</text>
+  </g>
+  <rect x="90" y="488" width="1740" height="414" fill="#fff" stroke="#728aa6" stroke-width="2.5"/>
+  <path class="life" d="M192 255V902 M520 255V902 M893 255V902 M1270 255V902 M1660 255V902"/>
+
+  <text class="request" x="356" y="302">GET /api/news</text>
+  <path class="call" d="M192 316H520"/>
+  <text class="request" x="706" y="350">latest()</text>
+  <path class="call" d="M520 364H893"/>
+  <text class="request" x="1082" y="398">latest(5)</text>
+  <path class="call" d="M893 412H1270"/>
+  <text class="request" x="1465" y="446">latest(appId, 5, 200)</text>
+  <path class="call" d="M1270 460H1660"/>
+
+  <!-- The operands share the same participants. Only one result is returned. -->
+  <path d="M90 488H204V527L182 546H90Z" fill="#e1ebfa" stroke="#728aa6" stroke-width="2.5"/>
+  <text x="122" y="528" font-size="32" font-weight="bold">alt</text>
+  <text class="guard" x="235" y="535" style="fill:#007369">[răspuns valid]</text>
+  <text class="return" x="1465" y="536">SteamNewsResponse</text>
+  <path class="answer" d="M1660 549H1270"/>
+  <text class="return" x="1082" y="578">cel mult 5 articole</text>
+  <path class="answer" d="M1270 591H893"/>
+  <text class="return" x="706" y="620">lista de articole</text>
+  <path class="answer" d="M893 633H520"/>
+  <text class="return" x="356" y="662" style="font-weight:bold;fill:#007369">HTTP 200</text>
+  <path class="answer" d="M520 675H192"/>
+
+  <path d="M90 698H1830" stroke="#728aa6" stroke-width="2.5" stroke-dasharray="14 8"/>
+  <rect x="222" y="710" width="393" height="48" fill="#fff"/>
+  <text class="guard" x="235" y="745">[Steam nu răspunde]</text>
+  <text class="return" x="1465" y="745">ProcessingException</text>
+  <path class="exception" d="M1660 758H1270"/>
+  <text class="return" x="1082" y="787">serviciu indisponibil</text>
+  <path class="exception" d="M1270 800H893"/>
+  <text class="return" x="706" y="829">eroare propagată</text>
+  <path class="exception" d="M893 842H520"/>
+  <text class="return" x="356" y="871" style="font-weight:bold">HTTP 503</text>
+  <path class="exception" d="M520 884H192"/>
+
+  <path d="M90 933H1798L1830 965V1041H90Z" fill="#dcf3ee"/>
+  <path d="M1798 933V965H1830Z" fill="#9ddbd2"/>
+  <text class="note" x="126" y="978"><tspan font-weight="bold" fill="#006e64">În test,</tspan>&#160;o implementare în memorie a portului <tspan font-weight="bold">GameNewsRepository</tspan> înlocuiește adaptorul Steam.</text>
+  <text class="note" x="126" y="1020">În aplicație, RingLab semnalează eroarea și nu trece automat la altă sursă.</text>
+</svg>

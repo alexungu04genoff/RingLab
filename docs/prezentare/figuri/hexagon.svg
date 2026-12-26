@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="titlu descriere" lang="ro">
+  <title id="titlu">Arhitectura hexagonală în RingLab</title>
+  <desc id="descriere">Adaptorul REST apelează portul de intrare CommunityUseCase. CommunitySnapshotCache implementează acest port. La reîncărcare, CommunitySelectionService cere configurațiile prin BuildRepository și folosește BuildRanking pentru ordonare. Adaptorul BuildDbAdapter implementează portul de ieșire și citește datele din PostgreSQL. Diagrama prezintă un singur port de ieșire dintre cele folosite la selecție.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; text-anchor: middle; fill: #102640; }
+    .title { font-size: 63px; font-weight: 700; text-anchor: start; }
+    .label { font-size: 29px; font-weight: 700; }
+    .code { font-size: 28px; font-weight: 700; }
+    .annotation { font-size: 27px; fill: #365171; }
+    .input { fill: #174ebb; }
+    .output { fill: #006f65; }
+    .heading { font-size: 37px; font-weight: 700; }
+    .light { fill: white; }
+    .legend { font-size: 29px; text-anchor: start; }
+    .call { stroke: #314d70; stroke-width: 4; fill: none; marker-end: url(#apel); }
+    .implements { stroke: #314d70; stroke-width: 3.5; stroke-dasharray: 6 5; fill: none; marker-end: url(#implementare); }
+  </style>
+  <defs>
+    <marker id="apel" markerUnits="userSpaceOnUse" markerWidth="21" markerHeight="21" refX="19" refY="10.5" orient="auto" viewBox="0 0 21 21">
+      <path d="M0 1.5 L20 10.5 L0 19.5 Z" fill="#314d70"/>
+    </marker>
+    <marker id="implementare" markerUnits="userSpaceOnUse" markerWidth="23" markerHeight="23" refX="24" refY="13.5" orient="auto" viewBox="0 0 27 27">
+      <path d="M3 3 L23 13.5 L3 24 Z" fill="white" stroke="#314d70" stroke-width="3" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="1920" height="1080" fill="#f7f9fc"/>
+  <text class="title" x="72" y="98">Arhitectura hexagonală în RingLab</text>
+
+  <g id="nucleu">
+    <polygon points="1033,146 1438,315 1438,729 1033,909 628,729 628,315" fill="#ffffff" stroke="#174ebb" stroke-width="5"/>
+    <text class="heading" x="1033" y="279">Aplicație</text>
+    <rect x="826" y="331" width="414" height="108" fill="#e4edfa"/>
+    <text class="code" x="1033" y="395">CommunitySnapshotCache</text>
+    <path class="call" d="M1033 439 V540"/>
+    <text class="annotation" x="1202" y="481">dacă selecția lipsește</text>
+    <text class="annotation" x="1202" y="515">sau a expirat</text>
+    <rect x="826" y="541" width="414" height="108" fill="#174ebb"/>
+    <text class="code light" x="1033" y="605">CommunitySelectionService</text>
+    <path class="call" d="M1033 649 V708"/>
+    <rect x="843" y="709" width="380" height="104" fill="#102640"/>
+    <text class="label light" x="1033" y="750">Domeniu</text>
+    <text class="code light" x="1033" y="789">BuildRanking</text>
+  </g>
+
+  <g id="intrare">
+    <rect x="38" y="159" width="390" height="108" fill="#e4edfa"/>
+    <text class="label" x="233" y="203">RingLab și un site extern</text>
+    <text x="233" y="243" font-size="25">GET /api/community/top-builds</text>
+    <path class="call" d="M233 267 V330"/>
+    <rect x="38" y="331" width="390" height="108" fill="#e4edfa"/>
+    <text class="label input" x="233" y="373">Adaptor REST</text>
+    <text class="code" x="233" y="413">CommunityRestResource</text>
+    <path class="call" d="M428 385 H475"/>
+    <rect x="477" y="331" width="302" height="108" fill="#e4edfa" stroke="#174ebb" stroke-width="3"/>
+    <text class="label input" x="628" y="373">Port de intrare</text>
+    <text class="code" x="628" y="413">CommunityUseCase</text>
+    <path class="implements" d="M826 385 H782"/>
+  </g>
+
+  <g id="iesire">
+    <path class="call" d="M1240 595 H1305"/>
+    <rect x="1307" y="541" width="262" height="108" fill="#dbf3ee" stroke="#007367" stroke-width="3"/>
+    <text class="label output" x="1438" y="583">Port de ieșire</text>
+    <text class="code" x="1438" y="623">BuildRepository</text>
+    <path class="implements" d="M1613 595 H1572"/>
+    <rect x="1613" y="541" width="269" height="108" fill="#dbf3ee"/>
+    <text class="label output" x="1747.5" y="583">Adaptor JPA</text>
+    <text class="code" x="1747.5" y="623">BuildDbAdapter</text>
+    <path class="call" d="M1747.5 649 V715"/>
+    <rect x="1613" y="716" width="269" height="97" fill="#dbf3ee"/>
+    <text class="output" x="1747.5" y="776" font-weight="700" font-size="33">PostgreSQL</text>
+  </g>
+
+  <g id="legenda">
+    <path d="M72 947 H1848" stroke="#c7d4e4" stroke-width="2"/>
+    <path class="call" d="M72 1003 H158"/>
+    <text class="legend" x="178" y="1013">Apel</text>
+    <path class="implements" d="M301 1003 H390"/>
+    <text class="legend" x="410" y="1013">Implementează interfața</text>
+    <text class="input" font-size="35" font-weight="700" text-anchor="end" style="text-anchor:end" x="1848" y="1015">Ambele site-uri folosesc aceeași regulă de clasare.</text>
+  </g>
+</svg>

@@ -11,13 +11,32 @@ Un jucător găsește o configurație populară, dar îi lipsesc două piese. Ce
 | Timp | Întrebare | Ce se vede |
 | --- | --- | --- |
 | 00:00–01:00 | Câtă viteză aș sacrifica pentru o mașină mai ușor de controlat? | Comparația a două configurații și [nevoia jucătorului](figuri/utilizator.png). |
-| 01:00–02:00 | Cât contează numărul voturilor? Ce se schimbă pe apă? | [Clasamentul Wilson](../ranking-qa.md) și [efectele temporare](../scenario-preview-evidence.md). |
-| 02:00–04:00 | Cum găsesc o variantă pe care o pot folosi? | Colecția, pilotul fixat, piesele compatibile, toleranța și explicația rezultatului. Aplicarea în editor modifică schița. Salvarea este o acțiune separată. |
-| 04:00–05:30 | Ce cod se schimbă dacă adaug un client sau schimb furnizorul de știri? | [Fluxul unei cereri](figuri/arhitectura.png), [un al doilea site](figuri/api.png) și [portul pentru știri](figuri/port-stiri.png). |
-| 05:30–06:30 | Ce garantează baza de date? | [Două fragmente din schema PostgreSQL](figuri/baza-de-date.png). Un vot per utilizator și configurație. Statistici distincte pentru fiecare versiune. |
-| 06:30–08:00 | Cum se schimbă alegerea când accept o pierdere mică? | [Cinci variante](figuri/algoritm.png) și [calculul pragurilor](../balanced-auto-builder.md). Un grup cu cel mult 70 + 24 de puncte poate fi eliminat dacă pragul este 95. |
-| 08:00–09:30 | Cum verific rezultatul și când rămâne incert? | [Comparația cu enumerarea completă](figuri/validare.png) și efectul limitei de calcul. |
+| 01:00–02:00 | Ce poate face un jucător după autentificare? | Intră în cont, exclude din colecție un pilot pe care nu îl deține și verifică dacă are accesoriul Sea Dog Kit. |
+| 02:00–03:30 | Cum construiesc o configurație validă pentru Tails? | În editor, fixează pilotul și accesoriul, alege tipul Boost și cere o recomandare în modul echilibrat. Verifică rezultatul, aplică-l și salvează configurația privată. |
+| 03:30–04:00 | Se schimbă rezultatul pe apă? | În turul al doilea, schimbă mediul și urmărește [efectele temporare](../scenario-preview-evidence.md). |
+| 04:00–05:00 | Ce pot face cu o configurație publică? | Caută „Vector”, votează, adaugă configurația la favorite și creează o copie editabilă prin opțiunea Remix. Originalul rămâne intact. |
+| 05:00–05:30 | De ce trei voturi favorabile din trei nu garantează primul loc? | [Clasamentul Wilson](../ranking-qa.md) plasează 40 de voturi favorabile din 41 înaintea celor 3 din 3. |
+| 05:30–06:00 | Ce cod se execută la recomandare? | [Fluxul unei cereri](figuri/arhitectura.png) și [diagrama de clase UML](figuri/clase.svg) arată datele necesare algoritmului. |
+| 06:00–06:30 | Cum poate un al doilea site să afișeze clasamentul? | [Interfața publică](figuri/api.png) și [arhitectura hexagonală](figuri/hexagon.svg) explică rolul celor două porturi. |
+| 06:30–07:00 | Ce se întâmplă dacă Steam nu răspunde? | [Portul de ieșire](figuri/port-stiri.png) și [diagrama de secvență UML](figuri/secventa.svg) prezintă sursa de test, răspunsul normal și eroarea 503. |
+| 07:00–07:30 | Ce garantează baza de date? | [Două fragmente din schema PostgreSQL](figuri/baza-de-date.png). Cel mult un vot pentru fiecare pereche de utilizator și configurație. Statistici distincte pentru fiecare versiune. |
+| 07:30–08:30 | Cum se schimbă alegerea când accept o pierdere mică? | [Cinci variante](figuri/algoritm.png) și [calculul pragurilor](../balanced-auto-builder.md). Un grup cu cel mult 70 + 24 de puncte poate fi eliminat dacă pragul este 95. |
+| 08:30–09:30 | Cum verific rezultatul și când rămâne incert? | [Comparația cu enumerarea completă](figuri/validare.png) și efectul limitei de calcul. |
 | 09:30–10:00 | Ce beneficiu ar trebui măsurat la utilizatori? | Timpul de alegere și capacitatea de a explica un compromis. |
+
+## Exemplul din editor
+
+În înregistrarea locală pentru versiunea 1.4.1, pilotul Tails și accesoriul Sea Dog Kit rămân fixe. Vehiculul de tip Boost folosește o parte din față și una din spate. În această sesiune, algoritmul alege partea din față de la Quad Copter și partea din spate de la Jaws Rocket.
+
+| Criteriu | Maxim între opțiunile rămase | Pierdere permisă | Prag | Variante înainte | Variante după |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Turbo | 65 | 5% | 61,75 | 144 | 84 |
+| Accelerație | 58 | 0% | 58 | 84 | 3 |
+| Viteză | 38 | 0% | 38 | 3 | 2 |
+| Manevrabilitate | 53 | 0% | 53 | 2 | 2 |
+| Putere | 29 | 0% | 29 | 2 | 2 |
+
+Configurația aleasă obține 62 la turbo, peste pragul de 61,75. La egalitate, algoritmul aplică regulile de departajare din [specificația modului echilibrat](../balanced-auto-builder.md). În previzualizare, trecerea pe apă în turul al doilea ridică viteza de la 38 la 58. Efectul depinde de scenariu și se aplică separat de calculul recomandării.
 
 ## Arhitectura hexagonală în două exemple
 

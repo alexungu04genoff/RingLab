@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="titlu descriere" xml:lang="ro">
+  <title id="titlu">Cum pregătește serviciul o recomandare?</title>
+  <desc id="descriere">Diagramă UML simplificată. Sunt afișate numai operațiile publice relevante, scrise cu tipurile din Java. BuildRecommendationService implementează interfața BuildRecommendationUseCase. Serviciul apelează RecommendationCatalogLoader.load și CollectionService.load, apoi creează un BuildRecommendationSolver și îi apelează metoda solve. Săgeata cu triunghi gol reprezintă realizarea interfeței. Săgețile deschise reprezintă dependențe.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #102640; }
+    .title { font-size: 61px; font-weight: 700; }
+    .kind { font-size: 28px; font-weight: 400; }
+    .class { font-size: 36px; font-weight: 700; }
+    .component { font-size: 32px; font-weight: 700; }
+    .method { font-family: Consolas, monospace; font-size: 31px; }
+    .method-small { font-family: Consolas, monospace; font-size: 29px; }
+    .relation { font-size: 28px; font-weight: 600; fill: #365474; }
+    .pale { fill: #e4eefb; }
+
+    .blue { fill: #164dbd; }
+    .teal { fill: #006d65; }
+    .white { fill: #fff; }
+    .outline { fill: none; stroke: #557193; stroke-width: 2.5; }
+    .line { fill: none; stroke: #486786; stroke-width: 3.5; stroke-dasharray: 14 9; }
+    .tip { fill: none; stroke: #486786; stroke-width: 3.5; stroke-linejoin: round; }
+    .summary { font-size: 33px; fill: #365474; }
+    .takeaway { font-size: 39px; font-weight: 700; fill: #164dbd; }
+  </style>
+
+  <rect width="1920" height="1080" fill="#f7f9fc"/>
+  <text class="title" x="90" y="106">Cum pregătește serviciul o recomandare?</text>
+
+  <g id="port">
+    <rect class="white" x="92" y="166" width="736" height="294"/>
+    <rect class="pale" x="92" y="166" width="736" height="119"/>
+    <path class="outline" d="M92 166H828V460H92Z M92 285H828"/>
+    <text class="kind" x="460" y="207" text-anchor="middle">«interface»</text>
+    <text class="class" x="460" y="258" text-anchor="middle">BuildRecommendationUseCase</text>
+    <g class="signature">
+      <text class="method" x="131" y="337">+ RecommendationResult recommend(</text>
+      <text class="method" x="199" y="382">UUID actor,</text>
+      <text class="method" x="199" y="427">RecommendationRequest request)</text>
+    </g>
+  </g>
+
+  <g id="service">
+    <rect class="white" x="1092" y="166" width="736" height="294"/>
+    <rect class="blue" x="1092" y="166" width="736" height="119"/>
+    <rect x="1092" y="166" width="736" height="294" fill="none" stroke="#164dbd" stroke-width="2.5"/>
+    <text class="kind white" x="1460" y="207" text-anchor="middle">Serviciu de aplicație</text>
+    <text class="class white" x="1460" y="258" text-anchor="middle">BuildRecommendationService</text>
+    <g class="signature">
+      <text class="method" x="1131" y="337">+ RecommendationResult recommend(</text>
+      <text class="method" x="1199" y="382">UUID actor,</text>
+      <text class="method" x="1199" y="427">RecommendationRequest request)</text>
+    </g>
+  </g>
+
+  <g id="realization">
+    <text class="relation" x="960" y="279" text-anchor="middle">implementează</text>
+    <path class="line" d="M1092 315H864"/>
+    <path d="M830 315L864 297V333Z" fill="#f7f9fc" stroke="#486786" stroke-width="3.5" stroke-linejoin="round"/>
+  </g>
+
+  <g id="dependencies">
+    <path class="line" d="M1162 460V542H364V656"/>
+    <path class="tip" d="M351 632L364 657L377 632"/>
+    <text class="relation" x="689" y="522" text-anchor="middle">încarcă datele versiunii</text>
+    <path class="line" d="M1320 460V599H960V656"/>
+    <path class="tip" d="M947 632L960 657L973 632"/>
+    <text class="relation" x="1138" y="581" text-anchor="middle">citește excluderile</text>
+    <path class="line" d="M1556 460V656"/>
+    <path class="tip" d="M1543 632L1556 657L1569 632"/>
+    <text class="relation" x="1585" y="543">creează instanța</text>
+    <text class="relation" x="1585" y="580">și apelează solve()</text>
+  </g>
+
+  <g id="catalog">
+    <rect class="white" x="92" y="660" width="544" height="193"/>
+    <rect class="pale" x="92" y="660" width="544" height="79"/>
+    <path class="outline" d="M92 660H636V853H92Z M92 739H636"/>
+    <text class="component" x="364" y="711" text-anchor="middle">RecommendationCatalogLoader</text>
+    <text class="method-small" x="119" y="784">+ RecommendationCatalog load(</text>
+    <text class="method-small" x="183" y="824">UUID versionId)</text>
+  </g>
+
+  <g id="collection">
+    <rect class="white" x="688" y="660" width="544" height="193"/>
+    <rect class="pale" x="688" y="660" width="544" height="79"/>
+    <path class="outline" d="M688 660H1232V853H688Z M688 739H1232"/>
+    <text class="component" x="960" y="711" text-anchor="middle">CollectionService</text>
+    <text class="method-small" x="715" y="784">+ CollectionExclusions load(</text>
+    <text class="method-small" x="779" y="824">UUID actor)</text>
+  </g>
+
+  <g id="solver">
+    <rect class="white" x="1284" y="660" width="544" height="193"/>
+    <rect x="1284" y="660" width="544" height="79" fill="#d9f3ec"/>
+    <path d="M1284 660H1828V853H1284Z M1284 739H1828" fill="none" stroke="#08796e" stroke-width="2.5"/>
+    <text class="component teal" x="1556" y="711" text-anchor="middle">BuildRecommendationSolver</text>
+    <text class="method-small" x="1311" y="804">+ RecommendationResult solve()</text>
+  </g>
+
+  <text class="summary" x="92" y="939">Algoritmul primește catalogul, cererea, limitele de calcul și excluderile din colecția jucătorului.</text>
+  <text class="takeaway" x="92" y="1006">Pot testa algoritmul în memorie, fără server web sau bază de date.</text>
+</svg>

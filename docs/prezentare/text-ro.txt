@@ -19,25 +19,16 @@ Am ales ca studiu de caz un joc din seria Sonic. Un jucător combină un pilot c
 Întrebarea pe care o urmăresc în lucrare este cum pot verifica dacă recomandarea respectă prioritățile utilizatorului, atunci când timpul de calcul este limitat.
 
 
-01:00 – 01:30   Clasamentul Wilson
+01:00 – 01:30   Autentificarea și alegerea pilotului
 
-Încep cu două configurații publice din mediul meu de dezvoltare. Pe care ar trebui să o afișez prima?
+Pot consulta configurațiile publice fără cont. Pentru a salva o variantă personală, apăs pe butonul de autentificare.
 
-Una are trei voturi favorabile din trei. Cealaltă are patruzeci din patruzeci și unu.
+Introduc numele de utilizator și parola, apoi intru în cont. Acum am acces la colecția mea.
 
-Dacă folosesc doar procentul, prima pare mai bună. Am ales limita inferioară a intervalului Wilson. Ea ține cont și de numărul voturilor, așa că a doua trece în față.
-
-
-01:30 – 02:00   Efectul mediului
-
-Pe lângă comparația directă, pot verifica ce se întâmplă într-o anumită situație din cursă.
-
-Am ales o configurație cu un accesoriu care se activează pe apă. Păstrez turul al doilea și schimb doar mediul.
-
-În acest exemplu, fiecare caracteristică primește douăzeci de puncte în plus. Separ aceste efecte temporare de valorile folosite pentru recomandare.
+Vreau să păstrez pilotul Tails, să aleg un vehicul de tip Boost și să folosesc un accesoriu pe care îl am deja.
 
 
-02:00 – 02:30   Colecția personală
+01:30 – 02:00   Colecția personală
 
 Pentru situația aceasta am introdus colecția personală. Aici pot să marchez ce am deblocat în joc.
 
@@ -46,7 +37,7 @@ Dacă scot un pilot din colecție, algoritmul îl exclude din recomandările mel
 Pot totuși să salvez manual o idee pentru mai târziu, chiar dacă îmi lipsesc anumite piese. Colecția restrânge doar căutarea automată.
 
 
-02:30 – 03:00   Editorul și restricțiile
+02:00 – 02:30   Tails și piesele compatibile
 
 Acum vreau să îmi construiesc propria variantă. În editor aleg versiunea jocului și păstrez configurația privată.
 
@@ -55,7 +46,7 @@ Selectez pilotul preferat și îl fixez. Algoritmul poate schimba piesele, dar t
 Aleg un tip de vehicul care folosește doar partea din față și cea din spate. Pentru alte tipuri, aplicația cere și anvelope.
 
 
-03:00 – 03:30   Modurile de selecție
+02:30 – 03:00   Recomandarea în editor
 
 Am implementat două moduri de alegere. În modul strict, primul criteriu la care două variante diferă decide între ele.
 
@@ -64,7 +55,7 @@ Am implementat două moduri de alegere. În modul strict, primul criteriu la car
 Aici aleg o toleranță de cinci la sută. Păstrez accesoriile actuale și pornesc calculul.
 
 
-03:30 – 04:00   Explicația recomandării
+03:00 – 03:30   Rezultatul și salvarea
 
 Înainte să accept propunerea, pot vedea ce piese a ales sistemul și ce punctaj obțin.
 
@@ -73,70 +64,88 @@ Deschid explicația. La fiecare pas văd cea mai bună valoare dintre opțiunile
 Aplic propunerea în editor. Am modificat doar schița. Eu decid dacă o salvez în cont sau dacă o public.
 
 
-04:00 – 04:30   Arhitectura aplicației
+03:30 – 04:00   În turul al doilea, pe apă
 
-Cum am implementat acest flux? Am construit interfața în React, cu TypeScript. Pe server folosesc Java și cadrul de dezvoltare Quarkus.
+Pe lângă comparația directă, pot verifica ce se întâmplă într-o anumită situație din cursă.
 
-Serviciul citește din baza de date catalogul versiunii alese și colecția utilizatorului. Algoritmul lucrează apoi în memorie.
+Am ales o configurație cu un accesoriu care se activează pe apă. Păstrez turul al doilea și schimb doar mediul.
 
-Pot testa astfel logica de selecție fără să pornesc serverul sau baza de date.
-
-
-04:30 – 05:00   Un al doilea site
-
-O decizie importantă a fost alegerea arhitecturii hexagonale. Să presupunem că un alt site vrea să afișeze primele trei configurații publice.
-
-Am pregătit o pagină separată care cere clasamentul prin interfața publică. Adaptorul web apelează serviciul printr-un port de intrare.
-
-Cele două site-uri afișează aceeași selecție. Regula de clasare rămâne într-un singur loc.
+În acest exemplu, fiecare caracteristică primește douăzeci de puncte în plus. Separ aceste efecte temporare de valorile folosite pentru recomandare.
 
 
-05:00 – 05:30   Înlocuirea sursei de știri
+04:00 – 04:30   Căutarea și votul
 
-În sens invers, cum pot schimba sursa de știri? Serviciul cere ultimele cinci articole printr-o interfață, numită port de ieșire.
+Am salvat configurația mea ca să o pot folosi mai târziu. Acum vreau să văd ce au construit ceilalți jucători.
 
-În aplicație, un adaptor le citește de pe platforma Steam. În test, îl înlocuiesc cu o sursă locală, fără să modific serviciul.
+În pagina comunității caut după titlu. Scriu Vector și deschid una dintre configurațiile găsite.
 
-Dacă Steam nu răspunde, aplicația semnalează indisponibilitatea știrilor. Schimbarea furnizorului ar necesita un alt adaptor.
-
-
-05:30 – 06:00   Autori și voturi
-
-În baza de date, prima schemă arată legătura dintre utilizatori și configurațiile lor. Un utilizator poate avea mai multe configurații, fiecare cu un singur autor.
-
-Pentru voturi, am impus o restricție de unicitate pe perechea formată din utilizator și configurație.
-
-Chiar dacă două cereri ajung aproape simultan, baza de date nu acceptă două voturi pentru aceeași pereche.
+Îi verific piesele și caracteristicile. Dacă îmi place, îi dau un vot favorabil. Scorul afișat crește cu un punct.
 
 
-06:00 – 06:30   Date pe versiuni
+04:30 – 05:00   Favoritele și copierea unei configurații
 
-A doua schemă răspunde la o întrebare diferită. Ce se întâmplă dacă jocul se actualizează și pilotul primește alte valori?
+Dacă vreau să revin la această configurație, o adaug la favorite. O pot găsi acum în lista mea, fără să repet căutarea.
 
-Păstrez identitatea pilotului, dar asociez valorile lui cu fiecare versiune în parte. Astfel, o configurație mai veche poate folosi în continuare datele versiunii sale.
+Pot să pornesc și de la ideea altui jucător. Deschid configurația salvată și aleg opțiunea de copiere.
 
-O valoare necunoscută rămâne necunoscută. Dacă aș înlocui-o cu zero, aș putea schimba rezultatul comparației.
-
-
-06:30 – 07:00   Cinci variante
-
-Ca să explic selecția, am luat cinci configurații dintr-un test. Literele din tabel reprezintă alternativele, iar numerele reprezintă puncte.
-
-Primul criteriu este impulsul de viteză, pe care îl voi numi turbo. În modul strict, varianta A câștigă cu o sută de puncte.
-
-Dacă accept o pierdere de cinci la sută, pragul devine nouăzeci și cinci.
+În editor am o schiță proprie. Pot schimba piesele fără să modific originalul.
 
 
-07:00 – 07:30   Filtrarea succesivă
+05:00 – 05:30   Voturile și clasamentul Wilson
 
-Varianta E are doar nouăzeci și patru de puncte la turbo, deci iese din calcul. Viteza ei foarte mare nu mai influențează alegerea.
+Încep cu două configurații publice din mediul meu de dezvoltare. Pe care ar trebui să o afișez prima?
 
-Dintre variantele rămase, cea mai mare viteză este o sută. Cu o toleranță de zece la sută, pragul este nouăzeci.
+Una are trei voturi favorabile din trei. Cealaltă are patruzeci din patruzeci și unu.
 
-Aplic aceeași regulă pentru accelerație și manevrabilitate. La final rămâne varianta D.
+Dacă folosesc doar procentul, prima pare mai bună. Am ales limita inferioară a intervalului Wilson. Ea ține cont și de numărul voturilor, așa că a doua trece în față.
 
 
-07:30 – 08:00   Reducerea căutării
+05:30 – 06:00   De la interfață la codul Java
+
+Am construit interfața în React, cu TypeScript. Pe server folosesc Java și cadrul de dezvoltare Quarkus.
+
+În diagrama de clase, serviciul de recomandare încarcă datele versiunii alese și află ce obiecte îi lipsesc jucătorului.
+
+Apoi transmite aceste date algoritmului. Acesta lucrează în memorie, așa că îl pot testa fără server sau bază de date.
+
+
+06:00 – 06:30   Arhitectura hexagonală
+
+Cum ar putea un alt site să afișeze primele trei configurații publice? Am pregătit o pagină independentă care cere clasamentul de la RingLab.
+
+Ambele pagini folosesc aceeași interfață publică. În arhitectura hexagonală, adaptorul web apelează serviciul printr-un port de intrare.
+
+Serviciul poate cere datele printr-un port de ieșire. Regula de clasare rămâne în aplicație.
+
+
+06:30 – 07:00   Sursa de știri și tratarea erorilor
+
+Un alt exemplu este pagina de știri. Serviciul cere ultimele cinci articole printr-o interfață.
+
+În aplicație, un adaptor le citește de pe platforma Steam. În test, îl înlocuiesc cu o sursă în memorie, fără să schimb serviciul.
+
+Dacă Steam nu răspunde, aplicația semnalează că știrile sunt indisponibile. Trecerea la alt furnizor ar necesita un nou adaptor.
+
+
+07:00 – 07:30   Voturi și date pe versiuni
+
+În baza de date, fiecare configurație are un autor. Pentru voturi, am impus o restricție de unicitate.
+
+Un utilizator poate avea un singur vot pentru aceeași configurație, chiar dacă trimite două cereri aproape simultan.
+
+Pentru fiecare pilot păstrez separat valorile din fiecare versiune a jocului. O valoare necunoscută rămâne necunoscută. Zero ar putea schimba rezultatul.
+
+
+07:30 – 08:00   Selecția prin praguri succesive
+
+În acest exemplu am cinci variante. În modul strict, varianta A câștigă cu o sută de puncte la turbo.
+
+În modul echilibrat accept o pierdere de cinci la sută. Pragul este nouăzeci și cinci. Varianta E este eliminată, indiferent de viteză.
+
+Recalculez fiecare prag folosind doar variantele rămase. La final câștigă varianta D.
+
+
+08:00 – 08:30   Reducerea căutării
 
 Pe cinci variante pot face toate comparațiile manual. Pe un catalog mare, fiecare piesă suplimentară poate genera multe combinații.
 
@@ -145,7 +154,7 @@ Pentru a reduce numărul de verificări, calculez cât de bun ar putea fi rezult
 Dacă nici în acest caz nu ating un prag obligatoriu, pot elimina întregul grup de variante.
 
 
-08:00 – 08:30   Verificarea prin enumerare
+08:30 – 09:00   Verificarea prin enumerare
 
 Cum verific dacă nu am eliminat tocmai soluția corectă? Am construit o metodă de referință care enumeră toate posibilitățile pe cataloage mici.
 
@@ -154,22 +163,13 @@ Am folosit două sute patruzeci de cataloage generate și câte două comparați
 Ambele metode folosesc aceleași reguli de calcul al punctelor.
 
 
-08:30 – 09:00   Limitele de calcul
+09:00 – 09:30   Când putem demonstra optimalitatea?
 
-Am analizat apoi ce se întâmplă pe catalogul complet, pentru cinci tipuri de vehicule. Căutarea se oprește la o sută de mii de pași sau după două secunde.
+Căutarea se oprește la o sută de mii de pași sau după două secunde.
 
-În testul local, când am păstrat accesoriile, algoritmul a demonstrat că soluția era optimă în toate cele cinci cazuri.
+Am testat cinci tipuri de vehicule. Când am păstrat accesoriile, algoritmul a demonstrat că soluția era optimă în toate cele cinci cazuri.
 
-Când i-am permis să schimbe și accesoriile, numărul combinațiilor a crescut.
-
-
-09:00 – 09:30   Interpretarea rezultatului
-
-În toate cele cinci căutări extinse, algoritmul a atins limita de pași. De fiecare dată a găsit o configurație validă, dar putea exista una mai bună.
-
-Această diferență contează pentru utilizator. Îi pot arăta ce opțiune are acum și câtă încredere poate avea în rezultat.
-
-Calculele includ efectele permanente pe care le-am analizat. Rezultatul unei curse depinde și de pilotaj.
+Când am permis schimbarea accesoriilor, fiecare căutare a atins limita de pași. Soluțiile erau valide, dar puteau exista variante mai bune.
 
 
 09:30 – 10:00   Contribuția și evaluarea propusă
