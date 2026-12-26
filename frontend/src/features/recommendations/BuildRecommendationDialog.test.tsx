@@ -45,6 +45,45 @@ it("blocks failed collection loads and revalidates every selected source before 
   expect(api).toHaveBeenCalledTimes(1);
 });
 
+it.each([
+  ["racers", "r"],
+  ["gadgets", "a"],
+  ["machines", "front-source"],
+] as const)("checks refreshed %s exclusions against the proposed setup", async (category, id) => {
+  const parts = catalog.parts.map(part => part.id === "f2" ? { ...part, sourceMachineId: "front-source" } : part);
+  const hook = renderHook(() => useBuildRecommendation(draft, emptyLocks(), "A", { ...catalog, parts }, applied));
+  await act(async () => { await hook.result.current.calculate(request); });
+  collection.refresh.mockResolvedValueOnce({
+    data: { ...collection.data, [category]: [id] },
+    revision: collection.revision,
+    identity: collection.identity,
+  });
+
+  await act(async () => { expect(await hook.result.current.apply()).toBe(false); });
+  expect(hook.result.current.error).toContain("no longer own");
+  expect(applied).not.toHaveBeenCalled();
+});
+
+it("rechecks the draft after waiting for the collection", async () => {
+  let finish!: (value: Awaited<ReturnType<typeof collection.refresh>>) => void;
+  collection.refresh.mockReturnValueOnce(new Promise(resolve => { finish = resolve; }));
+  const hook = renderHook(value => useBuildRecommendation(value, emptyLocks(), "A", catalog, applied), {
+    initialProps: draft,
+  });
+  await act(async () => { await hook.result.current.calculate(request); });
+  let pending!: Promise<boolean>;
+  act(() => { pending = hook.result.current.apply(); });
+
+  hook.rerender({ ...draft, frontPartId: "f2" });
+  await act(async () => {
+    finish({ data: collection.data, revision: collection.revision, identity: collection.identity });
+    expect(await pending).toBe(false);
+  });
+  expect(hook.result.current.error).toContain("stale");
+  expect(hook.result.current.busy).toBe(false);
+  expect(applied).not.toHaveBeenCalled();
+});
+
 it("invalidates proposals when collection changes during calculation", async () => {
   let resolve!: (value: RecommendationResult) => void;
   vi.mocked(api).mockReturnValue(new Promise(done => { resolve = done; }));
