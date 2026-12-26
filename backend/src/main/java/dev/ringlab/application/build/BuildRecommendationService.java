@@ -1,11 +1,10 @@
 package dev.ringlab.application.build;
 
-import dev.ringlab.port.in.BuildRecommendationUseCase;
-
 import dev.ringlab.application.ExternalServiceUnavailableException;
 import dev.ringlab.application.ValidationException;
 import dev.ringlab.application.collection.CollectionService;
 import dev.ringlab.domain.build.recommendation.*;
+import dev.ringlab.port.in.BuildRecommendationUseCase;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
 import java.time.Duration;
@@ -21,7 +20,8 @@ public class BuildRecommendationService implements BuildRecommendationUseCase {
   private final CollectionService collection;
   private final Semaphore calculations = new Semaphore(2);
 
-  /** No transaction spans the CPU search, even when invoked from another transactional caller. */
+  // Keep the search outside the database transactions that load its inputs.
+  @Override
   @Transactional(Transactional.TxType.NOT_SUPPORTED)
   public RecommendationResult recommend(UUID actor, RecommendationRequest request) {
     if (request == null) throw new ValidationException("Recommendation request is required");
@@ -29,7 +29,8 @@ public class BuildRecommendationService implements BuildRecommendationUseCase {
       throw new ExternalServiceUnavailableException("Recommendation capacity is busy. Try again shortly.");
     try {
       var snapshot = catalog.load(request.gameVersionId());
-      return new BuildRecommendationSolver(snapshot, request, BUDGET, collection.load(actor)).solve();
+      var exclusions = collection.load(actor);
+      return new BuildRecommendationSolver(snapshot, request, BUDGET, exclusions).solve();
     } catch (IllegalArgumentException invalid) {
       throw new ValidationException(invalid.getMessage());
     } finally {

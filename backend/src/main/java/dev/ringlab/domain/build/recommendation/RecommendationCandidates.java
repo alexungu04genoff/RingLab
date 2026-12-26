@@ -6,7 +6,6 @@ import dev.ringlab.domain.gamedata.*;
 import java.util.*;
 import static dev.ringlab.domain.build.recommendation.RecommendationCandidateOrder.IDS;
 
-/** Validates selections and prepares legal catalog choices and objective evaluations. */
 final class RecommendationCandidates {
   private final RecommendationStatsEvaluator evaluator;
   private final RecommendationCatalog catalog;
@@ -20,19 +19,48 @@ final class RecommendationCandidates {
     this.evaluator = new RecommendationStatsEvaluator(catalog, request);
   }
 
-  List<Racer> racers() {
+  record Choices(List<Racer> racers, List<UUID> fronts, List<UUID> rears,
+      List<UUID> tires, boolean needsTires) {
+    boolean hasLegalCompletion() {
+      return !racers.isEmpty() && !fronts.isEmpty() && !rears.isEmpty() && (!needsTires || !tires.isEmpty());
+    }
+
+    List<UUID> racerIds(RacingType type) {
+      return racers.stream().filter(racer -> racer.racingType() == type).map(Racer::id).toList();
+    }
+
+    // Unknown racer type is a separate group because passive effects can depend on it.
+    List<RacingType> racerTypes() {
+      return racers.stream().map(Racer::racingType).distinct()
+          .sorted(Comparator.nullsLast(Comparator.naturalOrder())).toList();
+    }
+  }
+
+  Choices choices() {
+    var locks = request.locked();
+    boolean needsTires = request.machineType() != RacingType.BOOST;
+    return new Choices(racers(), parts(MachinePartType.FRONT, locks.frontPartId()),
+        parts(MachinePartType.REAR, locks.rearPartId()),
+        needsTires ? parts(MachinePartType.TIRE, locks.tirePartId()) : List.of(), needsTires);
+  }
+
+  private List<Racer> racers() {
     return catalog.racers().values().stream()
         .filter(r -> availability.racerAvailable(r.id()))
         .filter(r -> request.locked().racerId() == null || r.id().equals(request.locked().racerId()))
         .sorted(Comparator.comparing(Racer::id, IDS)).toList();
   }
 
-  List<MachinePart> parts(MachinePartType slot, UUID locked) {
-    return catalog.parts().values().stream().filter(part -> part.type() == slot
-        && availability.machineAvailable(part.sourceMachineId())
-        && (locked == null || part.id().equals(locked)) && catalog.machines().containsKey(part.sourceMachineId())
-        && catalog.machines().get(part.sourceMachineId()).racingType() == request.machineType())
-        .sorted(Comparator.comparing(MachinePart::id, IDS)).toList();
+  private List<UUID> parts(MachinePartType slot, UUID locked) {
+    return catalog.parts().values().stream()
+        .filter(part -> part.type() == slot)
+        .filter(part -> locked == null || part.id().equals(locked))
+        .filter(part -> availability.machineAvailable(part.sourceMachineId()))
+        .filter(part -> {
+          var source = catalog.machines().get(part.sourceMachineId());
+          return source != null && source.racingType() == request.machineType();
+        })
+        .map(MachinePart::id).sorted(IDS).toList();
   }
 
   RecommendationStatsEvaluator.Evaluation effects(RacingType racerType, List<UUID> ids) {
@@ -48,9 +76,14 @@ final class RecommendationCandidates {
         selection.tirePartId(), catalog.racerStats(), catalog.partStats());
   }
 
+  boolean fitsPlate(List<UUID> gadgetIds) {
+    var costs = gadgetIds.stream().map(id -> catalog.gadgets().get(id).slotCost()).toList();
+    return GadgetPlate.canFit(costs);
+  }
+
   RacingType legalType(BuildSelection selection) {
     if (selection.racerId() == null || selection.frontPartId() == null || selection.rearPartId() == null
-        || !GadgetPlate.canFit(selection.gadgetIds().stream().map(id -> catalog.gadgets().get(id).slotCost()).toList())) return null;
+        || !fitsPlate(selection.gadgetIds())) return null;
     try {
       var type = MachineCompatibility.requireCompatible(id -> Optional.ofNullable(catalog.machines().get(id)),
           catalog.parts().get(selection.frontPartId()), catalog.parts().get(selection.rearPartId()),
@@ -73,7 +106,7 @@ final class RecommendationCandidates {
     requireKept("Tire", locks.tirePartId(), current.tirePartId());
     if (!current.gadgetIds().containsAll(locks.gadgetIds())) throw new IllegalArgumentException("Locked gadgets must be currently selected");
     if (request.gadgetScope() == GadgetRecommendationScope.KEEP_CURRENT) {
-      if (!GadgetPlate.canFit(current.gadgetIds().stream().map(id -> catalog.gadgets().get(id).slotCost()).toList()))
+      if (!fitsPlate(current.gadgetIds()))
         throw new IllegalArgumentException("Current gadgets have unknown/invalid costs or do not fit the two-row Gadget Plate. Edit the plate or choose Optimize unlocked.");
       if (current.gadgetIds().stream().anyMatch(id -> !availability.gadgetAvailable(id)))
         throw new IllegalArgumentException("Current gadgets include an unowned item. Edit the plate or choose Optimize unlocked.");
@@ -87,7 +120,7 @@ final class RecommendationCandidates {
       if (source == null || source.racingType() != request.machineType())
         throw new IllegalArgumentException("Locked " + part.type() + " is incompatible with " + request.machineType() + "; unlock it or choose its source machine type");
     }
-    if (!GadgetPlate.canFit(locks.gadgetIds().stream().map(id -> catalog.gadgets().get(id).slotCost()).toList()))
+    if (!fitsPlate(locks.gadgetIds()))
       throw new IllegalArgumentException("Locked gadgets have unknown/invalid costs or do not fit the two-row Gadget Plate");
   }
 
@@ -101,7 +134,8 @@ final class RecommendationCandidates {
       if (part == null) throw new IllegalArgumentException("Unknown " + slots.get(i) + " part ID");
       if (part.type() != slots.get(i)) throw new IllegalArgumentException("Part ID does not match the " + slots.get(i) + " slot");
     }
-    if (selection.gadgetIds().size() > 6 || new HashSet<>(selection.gadgetIds()).size() != selection.gadgetIds().size())
+    if (selection.gadgetIds().size() > GadgetPlate.TOTAL_CAPACITY
+        || new HashSet<>(selection.gadgetIds()).size() != selection.gadgetIds().size())
       throw new IllegalArgumentException("Select distinct gadget IDs (at most six)");
     if (!catalog.gadgets().keySet().containsAll(selection.gadgetIds())) throw new IllegalArgumentException("Unknown gadget ID");
   }

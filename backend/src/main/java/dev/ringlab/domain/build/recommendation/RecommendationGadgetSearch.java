@@ -42,7 +42,7 @@ final class RecommendationGadgetSearch {
       if (request.locked().gadgetIds().contains(gadget.id()) || !GadgetPlate.canFit(Collections.singletonList(gadget.slotCost()))) continue;
       var alone = candidates.effects(type, List.of(gadget.id()));
       if (!alone.eligible()) continue;
-      // Include secondary gains too. Only an all-five-zero new gadget can be omitted.
+      // A gain in a lower-priority stat can break a tie.
       if (request.current().gadgetIds().contains(gadget.id())
           || StatPriority.compare(alone.adjustments(), PassiveGadgetRules.ZERO, List.of(StatPriority.values())) != 0)
         optional.add(gadget.id());
@@ -53,9 +53,9 @@ final class RecommendationGadgetSearch {
   private void search(RacingType racerType, List<UUID> optional, int start, List<UUID> selected,
       BiConsumer<List<UUID>, BaseStats> visit) {
     budget.step();
-    if (!GadgetPlate.canFit(selected.stream().map(id -> catalog.gadgets().get(id).slotCost()).toList())) return;
+    if (!candidates.fitsPlate(selected)) return;
     var effects = candidates.effects(racerType, selected);
-    // For fixed types, adding gadgets cannot cure an effect outside the reviewed passive model.
+    // Adding gadgets cannot make an unsupported effect evaluable for these racing types.
     if (!effects.eligible()) return;
     visit.accept(ordered(selected), effects.adjustments());
     for (int index = start; index < optional.size(); index++) {

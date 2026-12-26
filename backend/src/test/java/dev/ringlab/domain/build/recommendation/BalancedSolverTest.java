@@ -65,6 +65,42 @@ class BalancedSolverTest {
     assertEquals(result.selection(),f.solve(f.request(f.current(),ORDER.subList(0,4),"5","10","25","50")).selection());
   }
 
+  @Test void strictAndBalancedUseTheSameRacersEvenWhenTheRacingTypeIsUnknown() {
+    var fixture = new Fixture();
+    fixture.racer(4, null, points(1, 2, 3, 4, 65));
+    var strict = new RecommendationRequest(id(1), fixture.type, ORDER, EMPTY, EMPTY);
+    var balanced = fixture.request(EMPTY, ORDER, "0", "0", "0", "0", "0");
+
+    var winner = fixture.solve(strict);
+    var filtered = fixture.solve(balanced);
+    assertEquals(ESTABLISHED, winner.outcome());
+    assertEquals(ESTABLISHED, filtered.outcome());
+    assertEquals(id(4), winner.selection().racerId());
+    assertEquals(winner.selection(), filtered.selection());
+    assertEquals(2, filtered.balanced().stages().getFirst().candidatesBefore());
+    assertEquals(1, filtered.balanced().stages().getFirst().candidatesAfter());
+  }
+
+  @Test void fivePercentLossAllowsBetterAccelerationButRejectsBoostBelowTheThreshold() {
+    var fixture = new Fixture();
+    fixture.racerStats.put(id(2), points(38, 51, 53, 29, 65));
+    fixture.racer(4, RacingType.SPEED, points(38, 58, 53, 29, 62));
+    fixture.racer(5, RacingType.SPEED, points(38, 80, 53, 29, 61));
+
+    var request = fixture.request(EMPTY, List.of(BOOST, ACCELERATION), "5", "0");
+    var result = fixture.solve(request);
+    assertEquals(ESTABLISHED, result.outcome());
+    assertEquals(id(4), result.selection().racerId());
+    var stages = result.balanced().stages();
+    assertEquals(2, stages.size());
+    assertEquals(0, new BigDecimal("61.75").compareTo(stages.getFirst().threshold()));
+    assertEquals(3, stages.getFirst().candidatesBefore());
+    assertEquals(2, stages.getFirst().candidatesAfter());
+    assertEquals(2, stages.getLast().candidatesBefore());
+    assertEquals(1, stages.getLast().candidatesAfter());
+    assertEquals(0, BigDecimal.valueOf(58).compareTo(stages.getLast().best()));
+  }
+
   @Test void exactBoundariesAndSignedBestAreNotRoundedOrClamped() {
     for(var best : List.of("100","-10","0")) {
       var f=new Fixture();

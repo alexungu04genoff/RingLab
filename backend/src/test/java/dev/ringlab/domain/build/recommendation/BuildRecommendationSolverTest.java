@@ -265,6 +265,24 @@ class BuildRecommendationSolverTest {
     assertInvalid(f, request(selection(Collections.nCopies(7, PassiveGadgetRules.id(52))), EMPTY, RacingType.SPEED), "distinct gadget");
   }
 
+  @Test void keptAndLockedGadgetsMustFitBothRowsEvenWhenTheTotalCostIsSix() {
+    var fixture = new Fixture();
+    fixture.addGadget(45, 3);
+    fixture.addGadget(46, 2);
+    fixture.addGadget(47, 1);
+    var current = selection(List.of(PassiveGadgetRules.id(45), PassiveGadgetRules.id(46), PassiveGadgetRules.id(47)));
+    var kept = new RecommendationRequest(VERSION, RacingType.SPEED, ORDER, current, EMPTY);
+    var locked = request(current, current, RacingType.SPEED);
+
+    assertEquals(current.gadgetIds(), solve(fixture, kept).selection().gadgetIds());
+    assertEquals(current.gadgetIds(), solve(fixture, locked).selection().gadgetIds());
+
+    fixture.addGadget(45, 2);
+    fixture.addGadget(47, 2);
+    assertInvalid(fixture, kept, "Current gadgets");
+    assertInvalid(fixture, locked, "Locked gadgets");
+  }
+
   @Test void plateUsesTwoRowsAndRetainsUtilityWithoutAddingUselessGadgets() {
     var f = new Fixture(); f.addGadget(45, 2); f.addGadget(46, 2); f.addGadget(47, 2);
     var ids = List.of(PassiveGadgetRules.id(45), PassiveGadgetRules.id(46), PassiveGadgetRules.id(47));

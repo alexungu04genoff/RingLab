@@ -8,7 +8,6 @@ import java.util.function.LongSupplier;
 import static dev.ringlab.domain.build.recommendation.RecommendationResult.Outcome.*;
 import dev.ringlab.domain.build.recommendation.RecommendationSearchBudget.SearchLimit;
 
-/** Orchestrates validated, bounded Strict or Balanced search and its unchanged result explanations. */
 public final class BuildRecommendationSolver {
   public record Budget(long maxWork, Duration time) {
     public Budget {
@@ -16,6 +15,7 @@ public final class BuildRecommendationSolver {
         throw new IllegalArgumentException("Search budget must be positive");
     }
   }
+
   private final RecommendationCatalog catalog;
   private final RecommendationRequest request;
   private final RecommendationSearchBudget budget;
@@ -24,7 +24,6 @@ public final class BuildRecommendationSolver {
   private final RecommendationGadgetSearch gadgets;
   private final Set<String> restrictions = new LinkedHashSet<>();
   private BaseStats currentStats;
-  private BalancedRecommendationSearch balanced;
 
   public BuildRecommendationSolver(RecommendationCatalog catalog, RecommendationRequest request, Budget budget) {
     this(catalog, request, budget, System::nanoTime);
@@ -55,47 +54,62 @@ public final class BuildRecommendationSolver {
     if (!PassiveGadgetRules.VERSION.equals(catalog.version().version()))
       return result(UNAVAILABLE, "Recommendation requires the reviewed Ver. " + PassiveGadgetRules.VERSION
           + " ruleset. The selected patch has not been changed.");
+    describeRestrictions();
+    try {
+      budget.step();
+      evaluateCurrentBuild();
+      var choices = candidates.choices();
+      if (!choices.hasLegalCompletion()) {
+        return result(NO_LEGAL_COMPLETION, "No legal catalog completion exists for the chosen machine type and locks.");
+      }
+      return switch (request.mode()) {
+        case STRICT -> searchStrict(choices);
+        case BALANCED -> searchBalanced(choices);
+      };
+    } catch (SearchLimit reached) {
+      if (order.best() != null) return result(BEST_FOUND, explanation(false));
+      return result(LIMIT_WITHOUT_CANDIDATE,
+          "Search limit reached before a fully evaluated candidate was found. This does not establish infeasibility.");
+    }
+  }
+
+  private void evaluateCurrentBuild() {
+    var current = request.current();
+    var type = candidates.legalType(current);
+    if (type == null) return;
+    var evaluation = candidates.evaluate(current, type);
+    if (!evaluation.eligible()) return;
+
+    currentStats = evaluation.total();
+    if (type == request.machineType() && candidates.available(current)) order.seed(current, currentStats);
+  }
+
+  private RecommendationResult searchStrict(RecommendationCandidates.Choices choices) {
+    var search = new StrictRecommendationSearch(catalog, request, candidates, gadgets, order, budget, restrictions);
+    if (!search.search(choices)) {
+      return result(UNAVAILABLE, "Legal machine parts exist, but required slots lack fully verified base stats for this patch.");
+    }
+    if (order.best() == null) {
+      return result(UNAVAILABLE, "Legal completions exist, but no fully evaluable passive-stat candidate is available with these locks.");
+    }
+    return result(ESTABLISHED, explanation(true));
+  }
+
+  private RecommendationResult searchBalanced(RecommendationCandidates.Choices choices) {
+    var search = new BalancedRecommendationSearch(catalog, request, gadgets, order, budget, restrictions);
+    var stages = search.search(choices);
+    if (order.best() == null) {
+      return result(UNAVAILABLE, "Legal completions exist, but no complete supported passive candidate can be evaluated. Check the selected patch, parts and kept/locked gadgets.");
+    }
+    return result(ESTABLISHED, explanation(true), stages);
+  }
+
+  private void describeRestrictions() {
     restrictions.add("Only fully known base contributions and the closed reviewed additive passive model compete; unreviewed effects are excluded.");
     restrictions.add(request.gadgetScope() == GadgetRecommendationScope.KEEP_CURRENT
         ? "Current gadgets were kept. Their passive effects are recalculated for each proposed type."
         : "Unlocked gadgets were optimized for reviewed passive stat effects. They may be added, removed or replaced; utility, scenario effects and race strategy are not valued.");
     restrictions.add("Race-time, conditional and utility effects are not the objective. Current gadget costs and the complete two-row plate are used.");
-    try {
-      budget.step();
-      var currentType = candidates.legalType(request.current());
-      if (currentType != null) {
-        var evaluation = candidates.evaluate(request.current(), currentType);
-        if (evaluation.eligible()) {
-          currentStats = evaluation.total();
-          if (currentType == request.machineType() && candidates.available(request.current())) order.seed(request.current(), currentStats);
-        }
-      }
-
-      // Check feasibility before data completeness: unknown contributions are not an empty legal catalog.
-      var racers = candidates.racers();
-      var fronts = candidates.parts(MachinePartType.FRONT, request.locked().frontPartId());
-      var rears = candidates.parts(MachinePartType.REAR, request.locked().rearPartId());
-      var tires = request.machineType() == RacingType.BOOST ? List.<MachinePart>of()
-          : candidates.parts(MachinePartType.TIRE, request.locked().tirePartId());
-      if (racers.isEmpty() || fronts.isEmpty() || rears.isEmpty()
-          || (request.machineType() != RacingType.BOOST && tires.isEmpty()))
-        return result(NO_LEGAL_COMPLETION, "No legal catalog completion exists for the chosen machine type and locks.");
-      if (request.mode() == RecommendationMode.BALANCED) {
-        balanced = new BalancedRecommendationSearch(catalog,request,gadgets,order,budget,restrictions);
-        balanced.search(racers, fronts, rears, tires);
-        return order.best() == null ? result(UNAVAILABLE, "Legal completions exist, but no complete supported passive candidate can be evaluated. Check the selected patch, parts and kept/locked gadgets.")
-            : result(ESTABLISHED, explanation(true));
-      }
-      if (!new StrictRecommendationSearch(catalog, request, candidates, gadgets, order, budget, restrictions)
-          .search(racers, fronts, rears, tires))
-        return result(UNAVAILABLE, "Legal machine parts exist, but required slots lack fully verified base stats for this patch.");
-      return order.best() == null ? result(UNAVAILABLE, "Legal completions exist, but no fully evaluable passive-stat candidate is available with these locks.")
-          : result(ESTABLISHED, explanation(true));
-    } catch (SearchLimit reached) {
-      return result(order.best() == null ? LIMIT_WITHOUT_CANDIDATE : BEST_FOUND, order.best() == null
-          ? "Search limit reached before a fully evaluated candidate was found. This does not establish infeasibility."
-          : explanation(false));
-    }
   }
 
   private String explanation(boolean complete) {
@@ -117,25 +131,32 @@ public final class BuildRecommendationSolver {
   }
 
   private RecommendationResult result(RecommendationResult.Outcome outcome, String reason) {
+    return result(outcome, reason, List.of());
+  }
+
+  private RecommendationResult result(RecommendationResult.Outcome outcome, String reason, List<BalancedStage> stages) {
     if (outcome == UNAVAILABLE && PassiveGadgetRules.VERSION.equals(catalog.version().version())) {
-      var required = request.gadgetScope() == GadgetRecommendationScope.KEEP_CURRENT
-          ? request.current().gadgetIds() : request.locked().gadgetIds();
-      var unsupported = required.stream().filter(id -> catalog.rules().forGadget(id).stream()
-          .anyMatch(rule -> rule.kind() == GadgetEffectRule.Kind.UNSUPPORTED))
-          .map(id -> catalog.gadgets().get(id).name()).toList();
-      if (!unsupported.isEmpty()) reason = String.join(", ", unsupported)
-          + (unsupported.size() == 1 ? " has an effect" : " have effects") + " RingLab cannot evaluate yet. "
-          + (request.gadgetScope() == GadgetRecommendationScope.KEEP_CURRENT
-              ? "Remove the listed gadgets or choose Optimize unlocked gadgets."
-              : "Unlock or remove the listed gadgets before calculating again.");
+      reason = unavailableReason(reason);
     }
+    var details = request.mode() == RecommendationMode.BALANCED
+        ? new RecommendationResult.BalancedDetails(outcome == ESTABLISHED, stages) : null;
     var best = order.best();
     return new RecommendationResult(outcome, best == null ? null : best.selection(), currentStats,
         best == null ? null : best.stats(), outcome == ESTABLISHED && best != null && best.selection().equals(request.current()),
         reason, List.copyOf(restrictions), catalog.rules().passiveRuleset(), PassiveStatsCalculator.ARITHMETIC_NOTE,
-        budget.work(), budget.elapsedMillis(),
-        request.mode() != RecommendationMode.BALANCED ? null : new RecommendationResult.BalancedDetails(
-            outcome == ESTABLISHED, outcome == ESTABLISHED && balanced != null ? balanced.stages() : List.of()));
+        budget.work(), budget.elapsedMillis(), details);
   }
 
+  private String unavailableReason(String fallback) {
+    var unsupported = request.fixedGadgets().stream()
+        .filter(id -> catalog.rules().forGadget(id).stream().anyMatch(rule -> rule.kind() == GadgetEffectRule.Kind.UNSUPPORTED))
+        .map(id -> catalog.gadgets().get(id).name()).toList();
+    if (unsupported.isEmpty()) return fallback;
+
+    String action = request.gadgetScope() == GadgetRecommendationScope.KEEP_CURRENT
+        ? "Remove the listed gadgets or choose Optimize unlocked gadgets."
+        : "Unlock or remove the listed gadgets before calculating again.";
+    return String.join(", ", unsupported) + (unsupported.size() == 1 ? " has an effect" : " have effects")
+        + " RingLab cannot evaluate yet. " + action;
+  }
 }
