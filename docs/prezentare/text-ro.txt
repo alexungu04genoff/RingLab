@@ -1,0 +1,181 @@
+﻿RingLab
+Text pentru prezentarea lucrării de licență
+
+00:00 – 00:30   Ideea lucrării
+
+Bună ziua! Pentru lucrarea mea de licență propun RingLab, o aplicație web pentru un joc de curse.
+
+Imaginați-vă că puteți alege între două mașini. Prima e mai rapidă, iar a doua e mai ușor de controlat în curbe.
+
+Câtă viteză ați accepta să pierdeți pentru un control mai bun? De la această întrebare am pornit când am construit sistemul de recomandare.
+
+
+00:30 – 01:00   Problema jucătorului
+
+Am ales ca studiu de caz un joc din seria Sonic. Un jucător combină un pilot cu piese de vehicul și accesorii.
+
+Împreună, aceste alegeri formează o configurație. Unele piese sunt incompatibile, iar altele pot lipsi din colecția jucătorului.
+
+Întrebarea pe care o urmăresc în lucrare este cum pot verifica dacă recomandarea respectă prioritățile utilizatorului, atunci când timpul de calcul este limitat.
+
+
+01:00 – 01:30   Clasamentul Wilson
+
+Încep cu două configurații publice din mediul meu de dezvoltare. Pe care ar trebui să o afișez prima?
+
+Una are trei voturi favorabile din trei. Cealaltă are patruzeci din patruzeci și unu.
+
+Dacă folosesc doar procentul, prima pare mai bună. Am ales limita inferioară a intervalului Wilson. Ea ține cont și de numărul voturilor, așa că a doua trece în față.
+
+
+01:30 – 02:00   Efectul mediului
+
+Pe lângă comparația directă, pot verifica ce se întâmplă într-o anumită situație din cursă.
+
+Am ales o configurație cu un accesoriu care se activează pe apă. Păstrez turul al doilea și schimb doar mediul.
+
+În acest exemplu, fiecare caracteristică primește douăzeci de puncte în plus. Separ aceste efecte temporare de valorile folosite pentru recomandare.
+
+
+02:00 – 02:30   Colecția personală
+
+Pentru situația aceasta am introdus colecția personală. Aici pot să marchez ce am deblocat în joc.
+
+Dacă scot un pilot din colecție, algoritmul îl exclude din recomandările mele. Îl pot adăuga din nou oricând.
+
+Pot totuși să salvez manual o idee pentru mai târziu, chiar dacă îmi lipsesc anumite piese. Colecția restrânge doar căutarea automată.
+
+
+02:30 – 03:00   Editorul și restricțiile
+
+Acum vreau să îmi construiesc propria variantă. În editor aleg versiunea jocului și păstrez configurația privată.
+
+Selectez pilotul preferat și îl fixez. Algoritmul poate schimba piesele, dar trebuie să păstreze pilotul.
+
+Aleg un tip de vehicul care folosește doar partea din față și cea din spate. Pentru alte tipuri, aplicația cere și anvelope.
+
+
+03:00 – 03:30   Modurile de selecție
+
+Am implementat două moduri de alegere. În modul strict, primul criteriu la care două variante diferă decide între ele.
+
+În modul echilibrat pot accepta o pierdere mică la primul criteriu, pentru a obține un rezultat mai bun la următorul.
+
+Aici aleg o toleranță de cinci la sută. Păstrez accesoriile actuale și pornesc calculul.
+
+
+03:30 – 04:00   Explicația recomandării
+
+Înainte să accept propunerea, pot vedea ce piese a ales sistemul și ce punctaj obțin.
+
+Deschid explicația. La fiecare pas văd cea mai bună valoare dintre opțiunile rămase, pragul minim și câte variante îl respectă.
+
+Aplic propunerea în editor. Am modificat doar schița. Eu decid dacă o salvez în cont sau dacă o public.
+
+
+04:00 – 04:30   Arhitectura aplicației
+
+Cum am implementat acest flux? Am construit interfața în React, cu TypeScript. Pe server folosesc Java și cadrul de dezvoltare Quarkus.
+
+Serviciul citește din baza de date catalogul versiunii alese și colecția utilizatorului. Algoritmul lucrează apoi în memorie.
+
+Pot testa astfel logica de selecție fără să pornesc serverul sau baza de date.
+
+
+04:30 – 05:00   Un al doilea site
+
+O decizie importantă a fost alegerea arhitecturii hexagonale. Să presupunem că un alt site vrea să afișeze primele trei configurații publice.
+
+Am pregătit o pagină separată care cere clasamentul prin interfața publică. Adaptorul web apelează serviciul printr-un port de intrare.
+
+Cele două site-uri afișează aceeași selecție. Regula de clasare rămâne într-un singur loc.
+
+
+05:00 – 05:30   Înlocuirea sursei de știri
+
+În sens invers, cum pot schimba sursa de știri? Serviciul cere ultimele cinci articole printr-o interfață, numită port de ieșire.
+
+În aplicație, un adaptor le citește de pe platforma Steam. În test, îl înlocuiesc cu o sursă locală, fără să modific serviciul.
+
+Dacă Steam nu răspunde, aplicația semnalează indisponibilitatea știrilor. Schimbarea furnizorului ar necesita un alt adaptor.
+
+
+05:30 – 06:00   Autori și voturi
+
+În baza de date, prima schemă arată legătura dintre utilizatori și configurațiile lor. Un utilizator poate avea mai multe configurații, fiecare cu un singur autor.
+
+Pentru voturi, am impus o restricție de unicitate pe perechea formată din utilizator și configurație.
+
+Chiar dacă două cereri ajung aproape simultan, baza de date nu acceptă două voturi pentru aceeași pereche.
+
+
+06:00 – 06:30   Date pe versiuni
+
+A doua schemă răspunde la o întrebare diferită. Ce se întâmplă dacă jocul se actualizează și pilotul primește alte valori?
+
+Păstrez identitatea pilotului, dar asociez valorile lui cu fiecare versiune în parte. Astfel, o configurație mai veche poate folosi în continuare datele versiunii sale.
+
+O valoare necunoscută rămâne necunoscută. Dacă aș înlocui-o cu zero, aș putea schimba rezultatul comparației.
+
+
+06:30 – 07:00   Cinci variante
+
+Ca să explic selecția, am luat cinci configurații dintr-un test. Literele din tabel reprezintă alternativele, iar numerele reprezintă puncte.
+
+Primul criteriu este impulsul de viteză, pe care îl voi numi turbo. În modul strict, varianta A câștigă cu o sută de puncte.
+
+Dacă accept o pierdere de cinci la sută, pragul devine nouăzeci și cinci.
+
+
+07:00 – 07:30   Filtrarea succesivă
+
+Varianta E are doar nouăzeci și patru de puncte la turbo, deci iese din calcul. Viteza ei foarte mare nu mai influențează alegerea.
+
+Dintre variantele rămase, cea mai mare viteză este o sută. Cu o toleranță de zece la sută, pragul este nouăzeci.
+
+Aplic aceeași regulă pentru accelerație și manevrabilitate. La final rămâne varianta D.
+
+
+07:30 – 08:00   Reducerea căutării
+
+Pe cinci variante pot face toate comparațiile manual. Pe un catalog mare, fiecare piesă suplimentară poate genera multe combinații.
+
+Pentru a reduce numărul de verificări, calculez cât de bun ar putea fi rezultatul dacă aș alege cele mai favorabile piese rămase.
+
+Dacă nici în acest caz nu ating un prag obligatoriu, pot elimina întregul grup de variante.
+
+
+08:00 – 08:30   Verificarea prin enumerare
+
+Cum verific dacă nu am eliminat tocmai soluția corectă? Am construit o metodă de referință care enumeră toate posibilitățile pe cataloage mici.
+
+Am folosit două sute patruzeci de cataloage generate și câte două comparații pentru fiecare. În toate cele patru sute optzeci de comparații, metodele au ales aceeași configurație.
+
+Ambele metode folosesc aceleași reguli de calcul al punctelor.
+
+
+08:30 – 09:00   Limitele de calcul
+
+Am analizat apoi ce se întâmplă pe catalogul complet, pentru cinci tipuri de vehicule. Căutarea se oprește la o sută de mii de pași sau după două secunde.
+
+În testul local, când am păstrat accesoriile, algoritmul a demonstrat că soluția era optimă în toate cele cinci cazuri.
+
+Când i-am permis să schimbe și accesoriile, numărul combinațiilor a crescut.
+
+
+09:00 – 09:30   Interpretarea rezultatului
+
+În toate cele cinci căutări extinse, algoritmul a atins limita de pași. De fiecare dată a găsit o configurație validă, dar putea exista una mai bună.
+
+Această diferență contează pentru utilizator. Îi pot arăta ce opțiune are acum și câtă încredere poate avea în rezultat.
+
+Calculele includ efectele permanente pe care le-am analizat. Rezultatul unei curse depinde și de pilotaj.
+
+
+09:30 – 10:00   Contribuția și evaluarea propusă
+
+Revin la problema jucătorului. Găsește o configurație populară, dar îi lipsesc două piese. Ce poate folosi din ce are deja?
+
+Contribuția mea este o metodă de selecție pe care o pot verifica și explica, integrată într-o aplicație funcțională.
+
+În continuare, aș compara timpul de alegere cu și fără recomandări și aș verifica dacă jucătorii înțeleg compromisurile. Vă mulțumesc!
