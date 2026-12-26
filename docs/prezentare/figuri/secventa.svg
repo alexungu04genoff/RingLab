@@ -29,7 +29,6 @@
   <rect width="1920" height="1080" fill="#f7f9fc"/>
   <text class="title" x="90" y="106">Ce se întâmplă dacă Steam nu răspunde?</text>
 
-  <!-- The API lifeline includes the REST resource and the exception mapper. -->
   <g>
     <rect x="90" y="156" width="204" height="99" fill="#102640"/>
     <text class="head" x="192" y="216">Client web</text>
@@ -58,7 +57,6 @@
   <text class="request" x="1465" y="446">latest(appId, 5, 200)</text>
   <path class="call" d="M1270 460H1660"/>
 
-  <!-- The operands share the same participants. Only one result is returned. -->
   <path d="M90 488H204V527L182 546H90Z" fill="#e1ebfa" stroke="#728aa6" stroke-width="2.5"/>
   <text x="122" y="528" font-size="32" font-weight="bold">alt</text>
   <text class="guard" x="235" y="535" style="fill:#007369">[răspuns valid]</text>

@@ -16,13 +16,31 @@ Un jucător găsește o configurație populară, dar îi lipsesc două piese. Ce
 | 03:30–04:00 | Se schimbă rezultatul pe apă? | În turul al doilea, schimbă mediul și urmărește [efectele temporare](../scenario-preview-evidence.md). |
 | 04:00–05:00 | Ce pot face cu o configurație publică? | Caută „Vector”, votează, adaugă configurația la favorite și creează o copie editabilă prin opțiunea Remix. Originalul rămâne intact. |
 | 05:00–05:30 | De ce trei voturi favorabile din trei nu garantează primul loc? | [Clasamentul Wilson](../ranking-qa.md) plasează 40 de voturi favorabile din 41 înaintea celor 3 din 3. |
-| 05:30–06:00 | Ce cod se execută la recomandare? | [Fluxul unei cereri](figuri/arhitectura.png) și [diagrama de clase UML](figuri/clase.svg) arată datele necesare algoritmului. |
+| 05:30–06:00 | Ce cod se execută la recomandare? | [Traseul recomandării](figuri/traseu.svg) și [diagrama de clase UML](figuri/clase.svg) arată datele necesare algoritmului. |
 | 06:00–06:30 | Cum poate un al doilea site să afișeze clasamentul? | [Interfața publică](figuri/api.png) și [arhitectura hexagonală](figuri/hexagon.svg) explică rolul celor două porturi. |
 | 06:30–07:00 | Ce se întâmplă dacă Steam nu răspunde? | [Portul de ieșire](figuri/port-stiri.png) și [diagrama de secvență UML](figuri/secventa.svg) prezintă sursa de test, răspunsul normal și eroarea 503. |
 | 07:00–07:30 | Ce garantează baza de date? | [Două fragmente din schema PostgreSQL](figuri/baza-de-date.png). Cel mult un vot pentru fiecare pereche de utilizator și configurație. Statistici distincte pentru fiecare versiune. |
-| 07:30–08:30 | Cum se schimbă alegerea când accept o pierdere mică? | [Cinci variante](figuri/algoritm.png) și [calculul pragurilor](../balanced-auto-builder.md). Un grup cu cel mult 70 + 24 de puncte poate fi eliminat dacă pragul este 95. |
+| 07:30–08:30 | Cum se schimbă alegerea când accept o pierdere mică? | [Cinci variante fictive](figuri/algoritm.png) și [calculul pragurilor](../balanced-auto-builder.md). Un grup cu cel mult 70 + 24 de puncte poate fi eliminat dacă pragul este 95. |
 | 08:30–09:30 | Cum verific rezultatul și când rămâne incert? | [Comparația cu enumerarea completă](figuri/validare.png) și efectul limitei de calcul. |
 | 09:30–10:00 | Ce beneficiu ar trebui măsurat la utilizatori? | Timpul de alegere și capacitatea de a explica un compromis. |
+
+## De la editor la cod
+
+![Traseul unei recomandări pentru Tails](figuri/traseu.svg)
+
+Recomandarea, aplicarea și salvarea sunt trei operații distincte. [Schema generală](figuri/arhitectura.png) arată legătura dintre interfața React, serviciile Java și baza de date. Tabelul urmărește cererea pentru Tails.
+
+| Pas | Unde mă uit | Ce verific |
+| --- | --- | --- |
+| 1. Cererea | [`calculate()`](../../frontend/src/features/recommendations/useBuildRecommendation.ts) | Editorul trimite versiunea jocului, selecția, piesele fixate și prioritățile prin `POST /api/build-recommendations`. |
+| 2. Identitatea | [`BuildRecommendationRestResource`](../../backend/src/main/java/dev/ringlab/adapter/in/rest/build/BuildRecommendationRestResource.java) | Adaptorul citește identitatea din sesiune și apelează portul [`BuildRecommendationUseCase`](../../backend/src/main/java/dev/ringlab/port/in/BuildRecommendationUseCase.java). |
+| 3. Datele | [`BuildRecommendationService`](../../backend/src/main/java/dev/ringlab/application/build/BuildRecommendationService.java) | Serviciul încarcă datele versiunii și excluderile jucătorului. Căutarea se desfășoară în memorie, în afara tranzacțiilor de citire. |
+| 4. Compatibilitatea | [`RecommendationCandidates`](../../backend/src/main/java/dev/ringlab/domain/build/recommendation/RecommendationCandidates.java) | Cele două moduri de căutare folosesc aceleași opțiuni. Un vehicul de tip Boost are două piese. Pentru accesorii, [`GadgetPlate`](../../backend/src/main/java/dev/ringlab/domain/build/GadgetPlate.java) verifică ambele rânduri de câte trei locuri. |
+| 5. Alegerea | [`BuildRecommendationSolver.solve()`](../../backend/src/main/java/dev/ringlab/domain/build/recommendation/BuildRecommendationSolver.java) | Modul [strict](../../backend/src/main/java/dev/ringlab/domain/build/recommendation/StrictRecommendationSearch.java) compară criteriile în ordine. Modul [echilibrat](../../backend/src/main/java/dev/ringlab/domain/build/recommendation/BalancedRecommendationSearch.java) filtrează variantele după câte un prag. |
+| 6. Aplicarea | [`apply()`](../../frontend/src/features/recommendations/useBuildRecommendation.ts) | Editorul verifică din nou colecția și schița. Dacă datele s-au schimbat, cere recalcularea. Altfel, [actualizează schița](../../frontend/src/features/recommendations/recommendation.ts). |
+| 7. Salvarea | [`saveBuild()`](../../frontend/src/pages/BuildEditor.tsx) | Pentru o configurație nouă, editorul trimite `POST /api/builds`. [Serviciul](../../backend/src/main/java/dev/ringlab/application/build/BuildService.java) verifică datele și apelează portul de persistență. |
+
+**De ce nu ajunge să însumez costurile accesoriilor?** Un accesoriu trebuie să încapă pe un singur rând. Trei accesorii de câte două locuri lasă câte un loc liber pe fiecare rând după primele două alegeri. Ultimul accesoriu nu încape. Accesoriile cu costurile 3, 2 și 1 ocupă aceleași șase locuri și se potrivesc.
 
 ## Exemplul din editor
 
@@ -36,7 +54,7 @@ Un jucător găsește o configurație populară, dar îi lipsesc două piese. Ce
 | Manevrabilitate | 53 | 0% | 53 | 2 | 2 |
 | Putere | 29 | 0% | 29 | 2 | 2 |
 
-Configurația aleasă obține 62 la turbo, peste pragul de 61,75. La egalitate, algoritmul aplică regulile de departajare din [specificația modului echilibrat](../balanced-auto-builder.md). În previzualizare, trecerea pe apă în turul al doilea ridică viteza de la 38 la 58. Efectul depinde de scenariu și se aplică separat de calculul recomandării.
+Configurația aleasă obține 62 la turbo, peste pragul de 61,75. Dintre cele două variante rămase, algoritmul alege pe baza criteriilor active, în ordinea inițială. Dacă punctajele sunt identice, prima [regulă de departajare](../balanced-auto-builder.md) favorizează varianta cu mai puține modificări. În previzualizare, trecerea pe apă în turul al doilea ridică viteza de la 38 la 58. Efectul depinde de scenariu și se aplică separat de calculul recomandării.
 
 ## Arhitectura hexagonală în două exemple
 
@@ -46,7 +64,7 @@ Configurația aleasă obține 62 la turbo, peste pragul de 61,75. La egalitate, 
 node docs/prezentare/clasament.mjs
 ```
 
-Deschide [pagina independentă](http://127.0.0.1:15495/) și compară primele trei poziții cu cele de pe pagina principală. Serverul paginii citește [clasamentul public](../community-top-builds.md) prin `GET /api/community/top-builds`, fără autentificare sau acces la baza de date. Afișează ordinea primită. În RingLab, adaptorul REST apelează portul de intrare. Clasamentul se bazează pe voturi. Oprește pagina cu Ctrl+C.
+Deschide [pagina independentă](http://127.0.0.1:15495/) și compară primele trei poziții cu cele de pe pagina principală. Serverul paginii citește [clasamentul public](../community-top-builds.md) prin `GET /api/community/top-builds`, fără autentificare sau acces la baza de date. Afișează ordinea primită. În RingLab, adaptorul REST apelează portul de intrare. Oprește pagina cu Ctrl+C.
 
 **O sursă nouă.** În [testul serviciului de știri](../../backend/src/test/java/dev/ringlab/application/news/GameNewsServiceTest.java), o implementare în memorie preia rolul adaptorului Steam prin portul de ieșire `GameNewsRepository`. Serviciul rămâne același. Dacă Steam nu răspunde, aplicația semnalează indisponibilitatea știrilor. Pentru trecerea automată la alt furnizor ar trebui implementate un adaptor și o regulă de comutare.
 
@@ -55,9 +73,3 @@ Deschide [pagina independentă](http://127.0.0.1:15495/) și compară primele tr
 - [Testul de selecție](../../backend/src/test/java/dev/ringlab/domain/build/recommendation/BalancedSolverTest.java) compară algoritmul cu enumerarea completă pe 240 de cataloage mici generate reproductibil, cu două seturi de toleranțe pentru fiecare. Metodele aleg aceeași configurație în toate cele 480 de comparații. Ambele folosesc aceleași reguli de calcul al punctelor, deci testul verifică selecția.
 - În [măsurătorile locale din 3 octombrie 2026](../validation.md), pe versiunea 1.4.1, algoritmul a demonstrat că soluția era optimă în 5 din 5 căutări cu accesoriile păstrate. Când a putut schimba și accesoriile nefixate, toate cele cinci căutări au găsit soluții valide și au atins limita de 100 000 de pași. Pentru aceste cazuri, optimalitatea rămâne nedemonstrată.
 - Un studiu cu utilizatori ar putea compara aceeași sarcină cu și fără recomandări, alternând ordinea între participanți. Aș măsura timpul până la o alegere validă și aș cere fiecărui participant să explice ce a sacrificat și ce a câștigat. Acest studiu rămâne de făcut.
-
-## Refactorizări de evaluat după prezentare
-
-1. În [BuildResponseAssembler](../../backend/src/main/java/dev/ringlab/adapter/in/rest/build/BuildResponseAssembler.java), măsoară numărul de interogări SQL pentru o pagină de rezultate. Dacă apar citiri repetate, încarcă în lot autorii, piloții, piesele, accesoriile și versiunile. Păstrează ordinea și verificarea accesului la configurațiile din care provin variantele derivate.
-2. În [BuildDetails](../../frontend/src/pages/BuildDetails.tsx), separă votarea de copierea configurației. Reține adresa paginii înainte de a cere statisticile. Testează schimbarea paginii în timpul cererii, inclusiv cazul unei configurații devenite private.
-3. În [ScenarioPreview](../../frontend/src/features/stats/ScenarioPreview.tsx), separă încărcarea catalogului de reguli de afișarea comenzilor și verifică dacă pagina poate reutiliza datele deja încărcate. Păstrează anularea cererilor, reîncercarea după eroare și diferența dintre o valoare necunoscută și zero.

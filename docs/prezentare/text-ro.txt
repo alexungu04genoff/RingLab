@@ -1,4 +1,4 @@
-﻿RingLab
+RingLab
 Text pentru prezentarea lucrării de licență
 
 00:00 – 00:30   Ideea lucrării
@@ -21,11 +21,11 @@ Am ales ca studiu de caz un joc din seria Sonic. Un jucător combină un pilot c
 
 01:00 – 01:30   Autentificarea și alegerea pilotului
 
-Pot consulta configurațiile publice fără cont. Pentru a salva o variantă personală, apăs pe butonul de autentificare.
+Oricine poate consulta configurațiile publice. Ca să îmi salvez propriile alegeri, mă autentific.
 
-Introduc numele de utilizator și parola, apoi intru în cont. Acum am acces la colecția mea.
+După autentificare, aplicația poate ține cont de colecția mea. Aleg un exemplu concret.
 
-Vreau să păstrez pilotul Tails, să aleg un vehicul de tip Boost și să folosesc un accesoriu pe care îl am deja.
+Îl păstrez pe Tails și vreau un vehicul de tip Boost. Ce piese pot folosi împreună cu accesoriul meu preferat?
 
 
 01:30 – 02:00   Colecția personală
@@ -73,13 +73,13 @@ Am ales o configurație cu un accesoriu care se activează pe apă. Păstrez tur
 În acest exemplu, fiecare caracteristică primește douăzeci de puncte în plus. Separ aceste efecte temporare de valorile folosite pentru recomandare.
 
 
-04:00 – 04:30   Căutarea și votul
+04:00 – 04:30   Votul și scorul net
 
-Am salvat configurația mea ca să o pot folosi mai târziu. Acum vreau să văd ce au construit ceilalți jucători.
+Caut după titlu o configurație pentru Vector. Vreau să văd ce combinații de piese au ales alți jucători.
 
-În pagina comunității caut după titlu. Scriu Vector și deschid una dintre configurațiile găsite.
+Deschid primul rezultat. Scorul net reprezintă diferența dintre voturile favorabile și cele negative.
 
-Îi verific piesele și caracteristicile. Dacă îmi place, îi dau un vot favorabil. Scorul afișat crește cu un punct.
+Clasamentul folosește formula Wilson. Aici, votul meu ridică scorul net de la douăzeci și doi la douăzeci și trei.
 
 
 04:30 – 05:00   Favoritele și copierea unei configurații
@@ -100,13 +100,13 @@ Una are trei voturi favorabile din trei. Cealaltă are patruzeci din patruzeci �
 Dacă folosesc doar procentul, prima pare mai bună. Am ales limita inferioară a intervalului Wilson. Ea ține cont și de numărul voturilor, așa că a doua trece în față.
 
 
-05:30 – 06:00   De la interfață la codul Java
+05:30 – 06:00   Cum ajunge recomandarea în editor
 
-Am construit interfața în React, cu TypeScript. Pe server folosesc Java și cadrul de dezvoltare Quarkus.
+Ce se întâmplă când cer o recomandare pentru Tails? Editorul React trimite cererea către serverul Java.
 
-În diagrama de clase, serviciul de recomandare încarcă datele versiunii alese și află ce obiecte îi lipsesc jucătorului.
+Serviciul citește catalogul versiunii alese și află ce obiecte îi lipsesc jucătorului. Transmite aceste date algoritmului.
 
-Apoi transmite aceste date algoritmului. Acesta lucrează în memorie, așa că îl pot testa fără server sau bază de date.
+Căutarea are loc în memorie. Pot testa algoritmul separat, fără să pornesc serverul sau baza de date.
 
 
 06:00 – 06:30   Arhitectura hexagonală
@@ -136,13 +136,13 @@ Un utilizator poate avea un singur vot pentru aceeași configurație, chiar dac�
 Pentru fiecare pilot păstrez separat valorile din fiecare versiune a jocului. O valoare necunoscută rămâne necunoscută. Zero ar putea schimba rezultatul.
 
 
-07:30 – 08:00   Selecția prin praguri succesive
+07:30 – 08:00   Cinci variante fictive și pragurile de selecție
 
-În acest exemplu am cinci variante. În modul strict, varianta A câștigă cu o sută de puncte la turbo.
+Trec de la exemplul lui Tails la cinci variante fictive. În modul strict, A câștigă cu o sută la turbo.
 
-În modul echilibrat accept o pierdere de cinci la sută. Pragul este nouăzeci și cinci. Varianta E este eliminată, indiferent de viteză.
+Cu o toleranță de cinci la sută, pragul este nouăzeci și cinci. Varianta E are doar nouăzeci și patru și iese din calcul.
 
-Recalculez fiecare prag folosind doar variantele rămase. La final câștigă varianta D.
+În modul echilibrat, fiecare prag depinde de variantele rămase. La final câștigă D.
 
 
 08:00 – 08:30   Reducerea căutării
@@ -172,10 +172,10 @@ Am testat cinci tipuri de vehicule. Când am păstrat accesoriile, algoritmul a 
 Când am permis schimbarea accesoriilor, fiecare căutare a atins limita de pași. Soluțiile erau valide, dar puteau exista variante mai bune.
 
 
-09:30 – 10:00   Contribuția și evaluarea propusă
+09:30 – 10:00   Contribuția lucrării și evaluarea propusă
 
-Revin la problema jucătorului. Găsește o configurație populară, dar îi lipsesc două piese. Ce poate folosi din ce are deja?
+Pentru Tails am păstrat accesoriul ales. Am obținut șaizeci și două de puncte la turbo, cu trei sub maxim.
 
-Contribuția mea este o metodă de selecție pe care o pot verifica și explica, integrată într-o aplicație funcțională.
+Am construit un algoritm care explică alegerea și arată când nu poate demonstra că a găsit soluția optimă.
 
-În continuare, aș compara timpul de alegere cu și fără recomandări și aș verifica dacă jucătorii înțeleg compromisurile. Vă mulțumesc!
+Aș măsura cât de repede aleg jucătorii, cu și fără recomandări, și dacă pot explica decizia. Vă mulțumesc!

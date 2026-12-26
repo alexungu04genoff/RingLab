@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="titlu descriere">
+  <title id="titlu">Cum ajunge o recomandare în editor?</title>
+  <desc id="descriere">Editorul trimite preferințele jucătorului. Serviciul încarcă datele versiunii și excluderile din colecție. Algoritmul compară în memorie 144 de combinații și alege o configurație cu 62 de puncte la turbo. Aplicarea schimbă schița. Salvarea trimite o cerere separată către server.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #112945; }
+      .headline { font-size: 64px; font-weight: 700; letter-spacing: -1.6px; }
+      .kicker { font-weight: 700; font-size: 23px; letter-spacing: 2.4px; fill: #2351ba; }
+      .title { font-size: 37px; font-weight: 700; letter-spacing: -.5px; }
+      .body { font-size: 30px; }
+      .small { font-size: 26px; fill: #455e78; }
+      .code { font: 26px Consolas, monospace; fill: #164ab2; }
+      .num { font-weight: 700; font-size: 26px; fill: #ffffff; text-anchor: middle; }
+      .white { fill: #ffffff; }
+      .green { fill: #02695d; }
+      .mint { fill: #77f0cd; }
+      .light { fill: #cbdaee; }
+      .strong { font-weight: 700; }
+      .call, .return { stroke: #2357c8; stroke-width: 5; fill: none; marker-end: url(#arrow); }
+      .return { stroke: #007d69; marker-end: url(#back); }
+      .panel { fill: #ffffff; stroke: #c8d6e8; stroke-width: 2; }
+    </style>
+    <marker id="arrow" markerWidth="22" markerHeight="22" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 12 12"><path d="M0 0L12 6L0 12Z" fill="#2357c8"/></marker>
+    <marker id="back" markerWidth="22" markerHeight="22" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 12 12"><path d="M0 0L12 6L0 12Z" fill="#007d69"/></marker>
+  </defs>
+  <rect width="1920" height="1080" fill="#f6f9fd"/>
+  <text x="74" y="70" class="kicker">RINGLAB   /   VERSIUNEA 1.4.1</text>
+  <text x="1845" y="70" class="small" text-anchor="end">React și TypeScript   ·   Java 21 și Quarkus   ·   PostgreSQL și Flyway</text>
+  <text x="70" y="152" class="headline">Cum ajunge o recomandare în editor?</text>
+  <g id="cerere">
+    <rect x="72" y="215" width="494" height="330" rx="18" class="panel"/>
+    <circle cx="128" cy="275" r="26" fill="#2357c8"/><text x="128" y="284" class="num">1</text>
+    <text x="176" y="287" class="title">Editorul React</text>
+    <text x="106" y="359" class="body">Fixez Tails și Sea Dog Kit.</text>
+    <text x="106" y="405" class="body">Aleg vehiculul de tip Boost.</text>
+    <text x="106" y="451" class="body">La turbo accept o pierdere</text>
+    <text x="106" y="492" class="body">de cel mult 5%.</text>
+  </g>
+  <path class="call" d="M566 375H651"/>
+  <g id="aplicatie">
+    <rect x="655" y="215" width="540" height="330" rx="18" class="panel"/>
+    <circle cx="711" cy="275" r="26" fill="#2357c8"/><text x="711" y="284" class="num">2</text>
+    <text x="759" y="287" class="title">Serverul Java</text>
+    <text x="689" y="344" class="code">POST /api/build-recommendations</text>
+    <text x="689" y="405" class="body">Identifică jucătorul din sesiune.</text>
+    <text x="689" y="451" class="body">Citește catalogul versiunii și</text>
+    <text x="689" y="492" class="body">excluderile din colecția lui.</text>
+  </g>
+  <path class="call" d="M1195 375H1280"/>
+  <g id="domeniu">
+    <rect x="1284" y="215" width="564" height="526" rx="18" fill="#102c50"/>
+    <circle cx="1340" cy="275" r="26" fill="#77f0cd"/><text x="1340" y="284" class="num" style="fill:#102c50">3</text>
+    <text x="1388" y="287" class="title white">Algoritmul</text>
+    <text x="1321" y="344" class="code mint">BalancedRecommendationSearch</text>
+    <text x="1321" y="408" class="body white">Combinații inițiale</text><text x="1808" y="408" text-anchor="end" class="body white strong">144</text>
+    <path d="M1321 427H1808" stroke="#3b5572" stroke-width="2"/>
+    <text x="1321" y="469" class="body white">Turbo ≥ 61,75</text><text x="1808" y="469" text-anchor="end" class="body mint strong">84</text>
+    <text x="1321" y="524" class="body white">Accelerație ≥ 58</text><text x="1808" y="524" text-anchor="end" class="body mint strong">3</text>
+    <text x="1321" y="579" class="body white">Viteză ≥ 38</text><text x="1808" y="579" text-anchor="end" class="body mint strong">2</text>
+    <path d="M1321 605H1808" stroke="#3b5572" stroke-width="2"/>
+    <text x="1321" y="654" class="small light">Ambele variante trec și ultimele</text>
+    <text x="1321" y="695" class="small light">două praguri. Urmează departajarea.</text>
+  </g>
+  <g id="raspuns">
+    <path class="return" d="M1284 649H323Q304 649 304 668V766"/>
+    <text x="797" y="624" class="body green strong" text-anchor="middle">Quad Copter + Jaws Rocket</text>
+    <text x="797" y="700" class="body green" text-anchor="middle">Turbo 62   ·   Pragul este 65 × 0,95 = 61,75</text>
+  </g>
+  <g id="aplicare">
+    <rect x="72" y="770" width="762" height="225" rx="18" fill="#e1f4ee" stroke="#a8d9cb" stroke-width="2"/>
+    <circle cx="128" cy="831" r="26" fill="#007d69"/><text x="128" y="840" class="num">4</text>
+    <text x="176" y="844" class="title green">Aplic în editor</text>
+    <text x="106" y="910" class="body">Editorul verifică din nou colecția.</text>
+    <text x="106" y="954" class="body">Se schimbă doar schița din browser.</text>
+  </g>
+  <path class="call" d="M834 882H1015"/>
+  <g id="salvare">
+    <rect x="1019" y="770" width="829" height="225" rx="18" class="panel"/>
+    <circle cx="1075" cy="831" r="26" fill="#2357c8"/><text x="1075" y="840" class="num">5</text>
+    <text x="1123" y="844" class="title">Salvez configurația privată</text>
+    <text x="1053" y="910" class="code">POST /api/builds</text>
+    <text x="1053" y="954" class="body">Serverul verifică și scrie datele în PostgreSQL.</text>
+  </g>
+</svg>
