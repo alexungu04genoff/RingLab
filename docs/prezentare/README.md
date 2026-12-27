@@ -4,6 +4,12 @@ Un jucător vrea să păstreze pilotul preferat și acceptă să piardă cel mul
 
 Întrebarea lucrării este cum putem verifica dacă recomandarea respectă ordinea priorităților și toleranțele jucătorului când timpul de calcul este limitat. Jocul de curse oferă un studiu de caz cu restricții de compatibilitate, date care se schimbă între versiuni și multe combinații posibile.
 
+## Prezentarea pe scurt
+
+[RingLab pe scurt](pe-scurt.html) păstrează cele 17 capitole ale scenariului actualizat, cu valorile numerice scrise în cifre. Secțiunile despre verificarea algoritmului și limitele căutării se pot deschide separat. Cele 3 clipuri arată colecția personală, crearea configurației pentru Tails și copierea unei configurații publice. Cele 2 diagrame explică voturile și sursa de rezervă pentru anunțuri.
+
+Rulează `node docs/prezentare/exporta-ghid.mjs --scurt` pentru a crea fișierul independent `RingLab-pe-scurt.html`. Clipurile sunt incluse și se pot reda fără internet. Pentru versiunea de 5 pagini, tipărește în PDF din Chrome la scară 100%, pe A4, fără anteturile și subsolurile browserului. PDF-ul păstrează captura aplicației și diagramele. Capitolele 15 și 16 apar doar în HTML.
+
 ## Ghidul vizual
 
 [Ghidul în 17 capitole](ghid-vizual.html) păstrează textul scenariului actualizat. Capturile se pot mări, iar cele cinci clipuri fără sunet arată explorarea și copierea configurațiilor, gestionarea colecției, crearea unei configurații cu Tails, recomandarea și votul. În capitolul 13, cititorul poate modifica pierderea admisă la viteză și urmări cum se schimbă alegerea.

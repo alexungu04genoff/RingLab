@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RingLab | Alegerea unei configurații de cursă</title>
+<style>
+:root {
+  --ink:#172b32;
+  --green:#006654;
+  --muted:#4b6170;
+  --rule:#dbe3df;
+  --sans:"Segoe UI",sans-serif;
+}
+* { box-sizing:border-box }
+body { margin:0 auto; padding:0 24px; max-width:818px; font:20px/1.62 Georgia,serif; color:var(--ink); background:#fffefa }
+h1 { font:normal clamp(33px,4vw,48px)/1.13 Georgia,serif; letter-spacing:-1.3px; margin:0 0 .75em }
+h2 { font:650 clamp(23px,2.4vw,30px)/1.24 var(--sans); letter-spacing:-.65px; margin:1.35em 0 18px; text-wrap:balance }
+h2:first-child { margin-top:0 }
+details { border-bottom:1px solid var(--rule) }
+details:first-of-type { margin-top:1.55em; border-top:1px solid var(--rule) }
+summary { font:600 1rem/1.5 var(--sans); color:var(--green); padding:.85em 0; cursor:pointer }
+details[open] summary { padding-bottom:0 }
+p { margin:.75em 0; text-wrap:pretty }
+button,header,footer,figure { font-family:var(--sans) }
+code { font:.88em/1.35 Consolas,"Courier New",monospace }
+.mast,dialog header,footer { display:flex; align-items:center; justify-content:space-between; gap:1em }
+.mast { margin-top:1.5rem; border-bottom:1px solid var(--rule); padding:0 0 1rem; font-size:15px; flex-wrap:wrap }
+.mast span { color:var(--muted); font-weight:600 }
+nav { display:flex; flex-wrap:wrap; gap:.3em 1.4em }
+a { color:var(--green); text-underline-offset:.25em; text-decoration-thickness:1px }
+a:hover { text-decoration-thickness:2px }
+section { padding:2.6rem 0 3rem }
+section+section { border-top:1px solid var(--rule) }
+footer { display:none }
+figure { margin:1em 0 1.1em }
+.screen img { display:block; width:100%; height:auto; aspect-ratio:2.08; object-fit:cover; object-position:top; border-radius:5px }
+button { color:inherit; font-size:1rem; border:0; cursor:pointer }
+button:focus-visible,a:focus-visible { outline:3px solid #d48716; outline-offset:4px }
+.watch { display:inline-flex; align-items:center; gap:12px; color:white; background:var(--green); text-align:left; font-weight:600; padding:.78em 1.08em; border-radius:5px; line-height:1.35; max-width:100% }
+.watch::before { content:""; border-left:11px solid; border-top:7px solid transparent; border-bottom:7px solid transparent }
+.watch:hover { background:#003f35 }
+.watch time { font-variant-numeric:tabular-nums; font-weight:400; color:#e4fffa; font-size:.93em; margin-left:.4em }
+dialog { width:min(94vw,150vh,1460px); max-width:100%; max-height:98dvh; border:0; padding:0; border-radius:8px; background:#0f1f29; color:white }
+dialog::backdrop { background:#0e1e2adc }
+dialog header { padding:.65rem 1rem; font-size:1rem; line-height:1.3; font-weight:600 }
+dialog .close { background:none; padding:.42rem .65rem; border:1px solid #789197; border-radius:4px }
+dialog video { display:block; width:100%; aspect-ratio:16/9; max-height:78dvh; background:#000 }
+dialog p { padding:0 1.2em; font-family:var(--sans) }
+body:has(dialog[open]) { overflow:hidden }
+.variants { padding:.28em 1em; margin:1em 0; border-left:3px solid var(--green) }
+.variants p { margin:.14em 0 }
+.relation,.hex { display:grid; align-items:center; text-align:center; font-size:18px; line-height:1.4; margin:1.3em auto; color:var(--ink) }
+.relation { grid-template-columns:1fr .44fr 1.4fr .44fr 1fr }
+.relation>div,.gate,.sources>div { padding:.63em .35em; border:1px solid #9aafaf; border-radius:4px }
+figure b,figure code,figure div span {display:block}
+figure code { margin-top:.15em }
+figure div span { font-size:.87em }
+.central,.gate { background:#e7f3ef; color:#004d40; border-color:#58968a!important }
+.link { display:flex; justify-content:space-between; font-size:.87em; font-weight:600; margin-top:-1.6em; padding:0 .45em .2em; border-bottom:1.5px solid var(--green) }
+.hex { grid-template-columns:1.02fr .2fr 1.08fr .28fr 1fr }
+.hex .core { position:relative; padding:2.4em .4em; color:white }
+.core svg { position:absolute; inset:0; width:100%; height:100%; fill:var(--ink); z-index:-1 }
+.arrow { border-top:2px solid var(--green); position:relative }
+.arrow:after { content:""; position:absolute; top:-5px; right:1px; width:7px; height:7px; border-right:2px solid var(--green); border-top:2px solid var(--green); transform:rotate(45deg) }
+.fork { width:100%; height:100%; stroke:var(--green); stroke-width:2; fill:none }
+.sources { display:grid; gap:.66em }
+.sources>div { padding:.5em .25em }
+@media screen and (max-width:780px) {
+  .hex,.relation { font-size:clamp(14px,2.25vw,17px) }
+}
+@media screen and (max-width:630px) {
+  body { padding:0 18px; font-size:18px }
+  .mast { margin-top:1rem; gap:.65em; font-size:14px }
+  nav { gap:.7em }
+  section { padding:1.8rem 0 2.2rem }
+  .watch { font-size:.88rem; padding:.85em .9em; gap:10px }
+  .watch time { margin-left:auto }
+  .relation,.hex { display:flex; flex-direction:column; font-size:16px }
+  .relation>div,.hex .core,.gate { width:min(100%,240px) }
+  .link { margin:0 0 0 1.65em; height:2.55em; width:1.65em; flex-direction:column; border-left:1.5px solid var(--green); border-bottom:0; line-height:1.25; padding:0 .5em }
+  .hex .core { padding:2em .5em }
+  .arrow {width:25px; transform:rotate(90deg); margin:13px 0}
+  .fork { display:none }
+  .sources { width:100%; grid-template-columns:1fr 1fr; gap:12px; position:relative; margin-top:1.7em }
+  .sources:before { content:""; height:.85em; position:absolute; left:24%; right:24%; bottom:100%; border:1.5px solid var(--green); border-bottom:0 }
+  .sources:after { content:""; height:.87em; position:absolute; left:50%; bottom:calc(100% + .85em); border-left:1.5px solid var(--green) }
+  .sources>div { display:flex; flex-direction:column; justify-content:center }
+}
+@page { size:A4; margin:0 }
+@media print {
+  * { print-color-adjust:exact; -webkit-print-color-adjust:exact }
+  body { max-width:none; padding:0; margin:0; background:white; font-size:11.5pt; line-height:1.37; overflow:visible!important }
+  .mast,.watch,dialog,details { display:none!important }
+  section { position:relative; height:296.6mm; padding:17mm 18mm 20mm; break-after:page }
+  section+section { border:0 }
+  section:last-child { break-after:auto }
+  h1 { font-size:34pt; margin-bottom:.62em }
+  h2 { font-size:17pt; margin:1em 0 .48em }
+  p { margin:.58em 0 }
+  #joc { font-size:12.5pt; line-height:1.44 }
+  #joc h2 { font-size:18pt }
+  #comunitate { font-size:11pt }
+  #exemplu { font-size:11pt; line-height:1.31 }
+  #exemplu h2 { margin:.82em 0 .4em }
+  #exemplu h2:first-child { margin-top:0 }
+  #exemplu p { margin:.46em 0 }
+  .screen { width:82%; margin:.8em auto }
+  .screen img { border-radius:1mm }
+  .hex,.relation { font-size:11pt; margin:.9em 0 }
+  .variants { margin:.62em 0; padding-block:.1em }
+  #exemplu .variants p { margin:.14em 0 }
+  footer { display:flex; position:absolute; left:18mm; right:18mm; bottom:10mm; padding-top:2.4mm; font-size:10pt; font-weight:600; color:var(--muted); border-top:1px solid var(--rule) }
+}
+</style>
+</head>
+<body>
+<header class="mast">
+  <span>Lucrare de licență</span>
+  <nav aria-label="Cuprins">
+    <a href="#joc">Jocul</a>
+    <a href="#piese">Configurația</a>
+    <a href="#comunitate">Comunitatea</a>
+    <a href="#cod">Arhitectura</a>
+    <a href="#exemplu">Algoritmul</a>
+  </nav>
+</header>
+<main>
+<section id="joc" aria-labelledby="cap-1">
+  <h1>RingLab</h1>
+  <h2 id="cap-1">Ce este o configurație?</h2>
+  <p>Bună ziua! Pentru lucrarea mea de licență am dezvoltat RingLab, o aplicație web în care jucătorii pot crea și compara configurații pentru un joc de curse. Pot căuta și configurații publicate de alți jucători, pe care apoi le pot copia și adapta.</p>
+  <p>Am ales ca studiu de caz <i>Sonic Racing: CrossWorlds</i>. În acest joc, 2 jucători pot alege același personaj și totuși să aibă vehicule care se comportă foarte diferit pe circuit.</p>
+  <p>De exemplu, îl aleg ca pilot pe Tails, unul dintre personajele jocului. Aleg apoi piesele vehiculului și adaug accesorii în limita spațiului disponibil. Pilotul, piesele și accesoriile formează împreună o configurație.</p>
+  <p>Fiecare configurație are 5 caracteristici, exprimate în puncte. Acestea sunt viteza maximă, accelerația, manevrabilitatea, puterea și capacitatea de a încărca bonusul turbo. Pentru exemplul de azi mă interesează primele 2. Viteza maximă îmi spune cât de repede poate merge vehiculul, iar accelerația îmi spune cât de repede prinde viteză.</p>
+  <h2 id="cap-2">Câtă viteză aș sacrifica pentru o accelerație mai bună?</h2>
+  <p>Să spunem că păstrez același pilot și schimb o singură piesă. Câștig 5 puncte la accelerație, dar pierd 3 puncte la viteză. Merită schimbarea?</p>
+  <p>Pe un circuit cu multe viraje, frânez des și vreau să prind din nou viteză cât mai repede. Pentru asta, sunt dispus să pierd cel mult 5% din punctajul maxim la viteză.</p>
+  <p>Cu 2 variante în față, pot face comparația imediat. Când am sute de combinații, devine greu să verific pentru fiecare în parte dacă piesele sunt compatibile și dacă le-am deblocat în joc.</p>
+  <p>De aici am pornit în lucrarea mea. Cum poate aplicația să îmi recomande o configurație care să respecte preferințele mele? Și cum pot verifica dacă a făcut alegerea corectă?</p>
+  <footer><span>RingLab</span><span>1 / 5</span></footer>
+</section>
+<section id="piese" aria-labelledby="cap-3">
+  <h2 id="cap-3">Ce pot face după autentificare?</h2>
+  <p>Încep cu pagina pe care o vede orice vizitator. Pot să caut o configurație pentru Tails și să văd ce piese a folosit alt utilizator.</p>
+  <p>Să presupunem că îmi place configurația, dar îmi lipsește una dintre piese. Mă autentific ca să pot lucra pe o copie și să salvez propria variantă. Configurația publicată de celălalt utilizator rămâne neschimbată.</p>
+  <h2 id="cap-4">Ce am în colecție?</h2>
+  <p>În colecția personală marchez ce am deblocat în joc. De exemplu, dacă debifez piesa care îmi lipsește, aplicația o va exclude din recomandările mele. Același lucru este valabil pentru piloți și accesorii.</p>
+  <p>Pot totuși să salvez manual o idee de configurație pe care vreau să o încerc mai târziu. Colecția limitează doar ce poate alege automat algoritmul.</p>
+  <button class="watch" data-file="ghid/inventar-scurt.mp4" aria-haspopup="dialog">
+    <span>Colecția personală</span><time datetime="PT22S">0:22</time>
+  </button>
+  <h2 id="cap-5">Cum păstrez pilotul și accesoriul preferat?</h2>
+  <p>În editor aleg versiunea jocului și păstrez configurația privată. Îl fixez pe Tails ca pilot, adaug accesoriul Sea Dog Kit și aleg opțiunea de păstrare a accesoriilor actuale. Astfel, algoritmul poate schimba piesele, dar trebuie să păstreze pilotul și accesoriul.</p>
+  <p>Aleg un vehicul de tip Boost. Pentru acest tip am nevoie doar de partea din față și de cea din spate. La celelalte tipuri de vehicule trebuie să aleg și anvelope.</p>
+  <h2 id="cap-6">Cum stabilesc prioritățile?</h2>
+  <p>Pun viteza maximă pe primul loc și accelerația pe al doilea.</p>
+  <p>În modul strict, aleg configurația cu cel mai mare punctaj la viteză. Dacă 2 configurații au același punctaj la viteză, o aleg pe cea care accelerează mai repede.</p>
+  <p>În modul echilibrat, pot să renunț la câteva puncte de viteză pentru o accelerație mai bună. Pentru exemplul de azi aleg acest mod.</p>
+  <p>La viteză introduc 5%. La accelerație las 0%, pentru că vreau cea mai bună accelerație dintre variantele rămase. Bifez opțiunea „Ignore” pentru celelalte 3 caracteristici și pornesc căutarea.</p>
+  <h2 id="cap-7">Cum citesc și salvez recomandarea?</h2>
+  <p>Înainte să aplic recomandarea, văd ce piese a ales sistemul și câte puncte obțin la fiecare caracteristică. Pot urmări câte variante au trecut de pragul de viteză și câte au rămas după ce algoritmul a comparat accelerația.</p>
+  <p>Aplic propunerea în editor. Am modificat doar schița. Pot să modific în continuare orice element al configurației propuse de algoritm. Aleg apoi dacă o salvez ca privată sau o public.</p>
+  <button class="watch" data-file="ghid/tails-scurt.mp4" aria-haspopup="dialog">
+    <span>Crearea unei configurații pentru Tails</span><time datetime="PT49S">0:49</time>
+  </button>
+  <footer><span>RingLab</span><span>2 / 5</span></footer>
+</section>
+<section id="comunitate" aria-labelledby="cap-8">
+  <h2 id="cap-8">Ce pot face cu o configurație publică?</h2>
+  <p>Revin la configurațiile publice. Pot să caut după titlu, să filtrez după pilot și să ordonez rezultatele în funcție de evaluările comunității.</p>
+  <figure class="screen">
+    <img src="ghid/explorare.png" width="1920" height="1080" alt="Rezultatele căutării după „Vector” în RingLab.">
+  </figure>
+  <p>Deschid o configurație și îi dau un vot favorabil. Scorul afișat crește cu 1 punct. El reprezintă diferența dintre voturile favorabile și cele negative.</p>
+  <p>Tot aici pot să las un comentariu, să adaug configurația la favorite sau să lucrez pe o copie.</p>
+  <button class="watch" data-file="ghid/vector-scurt.mp4" aria-haspopup="dialog">
+    <span>Căutare, vot și copiere</span><time datetime="PT39S">0:39</time>
+  </button>
+  <h2 id="cap-9">De ce apare prima o configurație cu 1 vot negativ?</h2>
+  <p>Cum stabilesc însă ordinea în clasament? Am 2 exemple din mediul meu de dezvoltare. Prima configurație a primit 3 voturi, toate favorabile. A doua a primit 41 de voturi, dintre care 40 favorabile.</p>
+  <p>Dacă m-aș uita doar la procent, prima ar câștiga cu 100%. Dacă următorul vot este negativ, procentul ei scade de la 100% la 75%. În cazul celei de-a doua configurații, 1 vot negativ în plus ar duce la o scădere de la aproximativ 98% la 95%.</p>
+  <p>Diferența se explică prin mărimea eșantionului, adică numărul de voturi pe care se bazează fiecare procent. În primul caz avem doar 3 voturi, iar în al doilea avem 41.</p>
+  <p>De aceea folosesc limita inferioară a intervalului de încredere Wilson. Ea ține cont atât de proporția voturilor favorabile, cât și de mărimea eșantionului. În acest exemplu, configurația cu 40 de voturi favorabile din 41 apare prima.</p>
+  <h2 id="cap-10">Cum poate un alt site să afișeze clasamentul?</h2>
+  <p>Am pregătit o pagină independentă care afișează primele 3 configurații publice din RingLab. Ea cere clasamentul prin interfața publică a aplicației, adică prin API.</p>
+  <p>Aici se vede un principiu al arhitecturii hexagonale. Separ regulile aplicației de modul în care comunică ea cu exteriorul.</p>
+  <p>Un adaptor web primește cererea și apelează serviciul printr-o interfață, numită port de intrare. Serviciul obține datele printr-un port de ieșire și stabilește ordinea.</p>
+  <p>Astfel, ambele pagini folosesc același clasament. Celălalt site nu are nevoie de acces la baza mea de date și nici de propria implementare a calculului Wilson.</p>
+  <footer><span>RingLab</span><span>3 / 5</span></footer>
+</section>
+<section id="cod" aria-labelledby="cap-11">
+  <h2 id="cap-11">Ce se întâmplă dacă Steam nu răspunde?</h2>
+  <p>Un alt exemplu este modul în care RingLab afișează informații despre schimbările din joc. În mod normal, aplicația preia aceste anunțuri de pe Steam, platforma prin care se distribuie jocul.</p>
+  <p>Ce se întâmplă dacă Steam nu răspunde? RingLab poate afișa ultima copie salvată în PostgreSQL. Utilizatorul vede și data salvării, ca să știe cât de recente sunt informațiile.</p>
+  <p>Indiferent de sursă, serviciul din RingLab cere cel mult 5 anunțuri, începând cu cel mai recent. În cod, interfața care definește această cerere se numește <code>GameNewsRepository</code>.</p>
+  <figure class="hex" role="img" aria-label="GameNewsService cere anunțurile prin portul GameNewsRepository. Adaptorul de comutare încearcă întâi Steam. Dacă serviciul nu este disponibil, citește copia din PostgreSQL.">
+    <div class="core">
+      <svg viewBox="0 0 220 144" preserveAspectRatio="none" aria-hidden="true"><path d="M110 2 218 32V112L110 142 2 112V32Z"/></svg>
+      <b>Aplicație</b><code>GameNewsService</code>
+    </div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="gate"><b>Port de ieșire</b><code>GameNewsRepository</code></div>
+    <svg class="fork" viewBox="0 0 60 160" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 80H24V40H57M24 80V120H57M49 34L57 40 49 46M49 114L57 120 49 126"/>
+    </svg>
+    <div class="sources">
+      <div><b>Steam</b><span>Sursa principală</span></div>
+      <div><b>PostgreSQL</b><span>Ultima copie salvată</span></div>
+    </div>
+  </figure>
+  <p>Am 2 adaptoare care respectă același contract. Unul citește de pe Steam, celălalt din PostgreSQL. Ambele returnează o listă de obiecte de tip <code>GameNewsItem</code>. Fiecare conține un identificator, un titlu, un link și data publicării. Data salvării copiei se transmite separat, în headerul răspunsului HTTP.</p>
+  <p>Un al treilea adaptor decide la ce sursă să apeleze. Încearcă mai întâi Steam și, dacă acesta nu răspunde, cere copia din baza de date. Astfel, am putut adăuga o sursă de rezervă fără să modific serviciul, interfața sau modelul de date.</p>
+  <h2 id="cap-12">Voturile și versiunile jocului în PostgreSQL</h2>
+  <p>Am dezvoltat interfața în React, cu TypeScript, iar pe server folosesc Java și Quarkus. În PostgreSQL păstrez și configurațiile, comentariile și voturile. Am impus o restricție de unicitate pe perechea formată din utilizator și configurație. Astfel, chiar dacă un utilizator trimite 2 cereri aproape simultan, votul lui se numără o singură dată.</p>
+  <figure class="relation" role="img" aria-label="Un utilizator poate vota mai multe configurații, iar o configurație poate primi voturi de la mai mulți utilizatori. În tabelul votes, perechea user_id și build_id este unică.">
+    <div><b>Utilizatori</b><code>users</code></div>
+    <span class="link"><span>1</span><span>*</span></span>
+    <div class="central"><b>Voturi</b><code>votes</code><span>user_id, build_id, value</span></div>
+    <span class="link"><span>*</span><span>1</span></span>
+    <div><b>Configurații</b><code>builds</code></div>
+  </figure>
+  <p>După o actualizare a jocului, aceeași piesă poate avea alt punctaj. De aceea păstrez statisticile piloților și ale pieselor, precum și regulile pentru accesorii, în funcție de versiunea jocului.</p>
+  <p>Dacă o valoare lipsește, o păstrez ca necunoscută. Înlocuirea ei automată cu 0 ar putea schimba recomandarea.</p>
+  <footer><span>RingLab</span><span>4 / 5</span></footer>
+</section>
+<section id="exemplu" aria-labelledby="cap-13">
+  <h2 id="cap-13">Cum alege algoritmul între 3 variante?</h2>
+  <p>Revin la întrebarea de la început. Merită să pierd 3 puncte la viteză ca să câștig 5 la accelerație?</p>
+  <p>Să luăm un exemplu cu cifre simple. Am 3 variante compatibile și toate piesele sunt în colecția mea.</p>
+  <div class="variants">
+    <p>Prima are 60 de puncte la viteză și 40 la accelerație.</p>
+    <p>A doua are 57 la viteză și 45 la accelerație.</p>
+    <p>A treia are 56 la viteză și 50 la accelerație.</p>
+  </div>
+  <p>În modul strict, aleg prima variantă. E cea mai rapidă.</p>
+  <p>În modul echilibrat, primul pas este să aflu cât pot pierde la viteză. Maximul este 60. 5% din 60 înseamnă 3 puncte. Scad 3 din 60 și obțin pragul de 57.</p>
+  <p>Al doilea pas este să elimin tot ce se află sub acest prag. A treia variantă are doar 56 de puncte. Chiar dacă accelerează cel mai repede, pierde prea mult la viteză.</p>
+  <p>În ultimul pas compar accelerația celor 2 variante rămase. Prima are 40 de puncte, iar a doua are 45. O aleg pe a doua.</p>
+  <p>Față de prima variantă, câștig 5 puncte la accelerație și pierd doar 3 la viteză. Mă încadrez exact în limita de 5%.</p>
+  <h2 id="cap-14">Cum evit să verific fiecare combinație?</h2>
+  <p>Cum procedez când am sute de combinații? Păstrez pragul de 57 de puncte la viteză și aleg o piesă pentru partea din față a vehiculului.</p>
+  <p>Să presupunem că, indiferent ce piesă aș monta în spate, pot ajunge la cel mult 56 de puncte. Mai are rost să încerc fiecare combinație?</p>
+  <p>Pot elimina dintr-o dată toate variantele care folosesc acea piesă din față. Știu deja că niciuna nu ajunge la 57.</p>
+  <details>
+    <summary id="cap-15">Cum verific dacă am eliminat variantele corecte?</summary>
+    <p>Cum verific dacă, încercând să economisesc timp, am eliminat tocmai soluția corectă?</p>
+    <p>Pentru asta, am creat 240 de cataloage mici de test. Prin catalog înțeleg lista de piloți, vehicule, piese și accesorii disponibile într-o versiune a jocului, împreună cu punctajele și regulile lor. Colecția personală îmi spune ce a deblocat jucătorul din acel catalog.</p>
+    <p>Am scris și o metodă de referință care încearcă toate combinațiile valide. Tocmai de aceea am ales cataloage mici, ca să pot verifica fiecare posibilitate într-un timp rezonabil.</p>
+    <p>Pentru fiecare catalog am făcut 2 comparații. Prima dată am variat toleranțele, iar a doua oară le-am fixat pe toate la 0. În toate cele 480 de comparații, metodele au ales aceeași configurație.</p>
+    <p>Ambele metode calculează punctajele la fel. Așadar, testul verifică selecția. Datele despre joc trebuie verificate separat.</p>
+  </details>
+  <details>
+    <summary id="cap-16">Când pot spune că am găsit cea mai bună variantă?</summary>
+    <p>Cât timp las algoritmul să caute? Am stabilit 2 limite. Căutarea se oprește de îndată ce au trecut 2 secunde sau s-au efectuat 100.000 de pași de calcul.</p>
+    <p>Am testat toate cele 5 tipuri de vehicule. Când am păstrat accesoriile deja alese, algoritmul a putut confirma, în toate cele 5 cazuri, că nu exista o variantă mai bună după criteriile stabilite.</p>
+    <p>Când i-am permis să schimbe și accesoriile, numărul de combinații a crescut. În toate cele 5 cazuri am atins limita de pași.</p>
+    <p>În această situație, jucătorul primește cea mai bună variantă găsită până atunci. Printre combinațiile rămase ar putea exista una mai bună.</p>
+  </details>
+  <h2 id="cap-17">Care este contribuția lucrării?</h2>
+  <p>La început am întrebat dacă merită să pierd 3 puncte la viteză ca să câștig 5 la accelerație. În exemplul nostru, da. Am obținut o accelerație mai bună și am respectat limita de 5% stabilită de jucător.</p>
+  <p>Contribuția mea principală este sistemul de recomandare. Jucătorul poate vedea de ce a fost aleasă o configurație, iar eu pot verifica rezultatul și pot preciza când algoritmul a găsit soluția optimă.</p>
+  <p>Am folosit React și TypeScript pentru interfața în care jucătorul își stabilește prioritățile și urmărește selecția. Pe server am implementat algoritmul în Java, folosind Quarkus pentru aplicația web. Datele sunt stocate în PostgreSQL.</p>
+  <p>Ce îmi permite arhitectura hexagonală să fac în continuare? Să presupunem că SEGA ar pune la dispoziție un API oficial cu toate statisticile piloților și ale pieselor, pentru fiecare versiune a jocului.</p>
+  <p>Aș scrie un adaptor care să transforme datele primite de la SEGA în formatul pe care RingLab îl folosește deja. De exemplu, dacă SEGA ar numi punctajul pentru viteză „topSpeed”, adaptorul ar prelua valoarea și ar pune-o în câmpul „speed” din modelul meu.</p>
+  <p>Cât timp adaptorul respectă același contract, pot schimba sursa statisticilor fără să modific modelul de date, algoritmul de recomandare sau interfața pe care o folosește jucătorul.</p>
+  <p>Vă mulțumesc!</p>
+  <footer><span>RingLab</span><span>5 / 5</span></footer>
+</section>
+</main>
+<dialog aria-labelledby="film-title">
+  <header><span id="film-title"></span><button type="button" class="close">Închide</button></header>
+  <video controls playsinline muted preload="none"></video>
+  <p role="status" hidden>Clipul nu a putut fi redat. Deschide fișierul HTML în Chrome sau Edge.</p>
+</dialog>
+<script>
+const player = document.querySelector('dialog');
+const film = player.querySelector('video');
+const message = player.querySelector('[role=status]');
+for (const button of document.querySelectorAll('.watch')) {
+  button.addEventListener('click', () => {
+    const title = button.querySelector('span').textContent;
+    document.getElementById('film-title').textContent = title;
+    film.setAttribute('aria-label', title);
+    message.hidden = true;
+    film.src = button.dataset.file;
+    player.showModal();
+    film.play().catch(error => {
+      if (error.name === 'NotSupportedError') message.hidden = false;
+    });
+  });
+}
+film.addEventListener('error', () => { message.hidden = false; });
+player.querySelector('.close').addEventListener('click', () => player.close());
+player.addEventListener('click', event => {
+  if (event.target === player) player.close();
+});
+player.addEventListener('close', () => {
+  film.pause();
+  film.removeAttribute('src');
+  film.load();
+});
+</script>
+</body>
+</html>
