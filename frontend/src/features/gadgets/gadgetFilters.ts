@@ -10,7 +10,6 @@ export interface GadgetFilters {
 
 export const emptyGadgetFilters: GadgetFilters = { slots: [], effects: [], types: [], acquisition: [] };
 
-/** OR within each group; an empty group does not restrict the results. */
 export function matchesGadgetFilters(metadata: ReturnType<typeof gadgetPresentation>, filters: GadgetFilters) {
   return (filters.slots.length === 0 || (metadata.slotCost !== null && filters.slots.includes(metadata.slotCost)))
     && (filters.effects.length === 0 || filters.effects.some(kind => metadata.effectKinds.includes(kind)))

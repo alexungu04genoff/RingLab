@@ -63,7 +63,6 @@ public class PasswordResetService implements PasswordResetUseCase {
     try {
       sender.sendReset(user.get().email(), publicBaseUrl + "/reset-password?token=" + raw, expiresAt);
     } catch (RuntimeException failure) {
-      // Roll back replacement; the REST boundary keeps the public response generic.
       throw new ExternalServiceUnavailableException("Password reset email delivery failed");
     }
   }

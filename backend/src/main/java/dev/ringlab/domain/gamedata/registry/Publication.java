@@ -2,7 +2,6 @@ package dev.ringlab.domain.gamedata.registry;
 
 import java.util.List;
 
-/** Lossless v1 publication values. Exact decimals remain strings, including arbitrary precision. */
 public record Publication(String schemaVersion, long revision, Long parentRevision, String publishedAt,
                           Publisher publishedBy, String changeSummary, String checksum, Dataset dataset) {
     public record Publisher(String id, String displayName) {}

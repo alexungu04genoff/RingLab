@@ -3,7 +3,6 @@ package dev.ringlab.domain.gamedata;
 import java.util.List;
 import java.util.UUID;
 
-/** Fixed reviewed snapshot effects only; accumulating effects await complete evidence. */
 public record ScenarioEffectRule(UUID gadgetId, String effectId, String label, Condition condition,
     BaseStats adjustment, String explanation, List<String> sources) {
   public enum Field { LAP, VEHICLE_FORM, RINGS_HELD, LANDING_BOOST_ACTIVE, DISTANCE_TO_FINISH }
@@ -16,7 +15,6 @@ public record ScenarioEffectRule(UUID gadgetId, String effectId, String label, C
     Condition(Field field) { this.field = field; }
     public Field field() { return field; }
 
-    /** null deliberately means unknown, not false. */
     public Boolean matches(ScenarioContext context) {
       return switch (this) {
         case LAP_ONE -> context.lap() == null ? null : context.lap() == 1;

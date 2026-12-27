@@ -74,7 +74,7 @@ class BaseStatsServiceTest {
         partReads.merge(patch, 1, Integer::sum);
         return patch.equals(version) ? Map.of(front, ones(), rear, ones(), tire, ones()) : Map.of();
       }
-    }, null); // Any attempt to reconstruct catalog references fails this test.
+    }, null);
     var a = saved(version, tire); var b = saved(other, null);
     var page = new ArrayList<Build>();
     page.add(a); page.add(b);
@@ -86,7 +86,7 @@ class BaseStatsServiceTest {
     assertEquals(racerReads, partReads);
     assertThrows(UnsupportedOperationException.class, () -> result.clear());
     pageService.buildPage(List.of(a));
-    assertEquals(2, racerReads.get(version)); // No cache survives page requests.
+    assertEquals(2, racerReads.get(version));
   }
 
   @Test

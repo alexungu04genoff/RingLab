@@ -68,7 +68,6 @@ it.each(["racers", "machines", "gadgets"] as const)("rejects real %s changes ret
   const hook = mount();
   await waitFor(() => expect(hook.result.current.collection.status).toBe("ready"));
   await act(async () => { await hook.result.current.recommendation.calculate(request); });
-  // Even an unrelated item changes the population and can change the optimum.
   vi.mocked(api).mockResolvedValueOnce({ ...empty, [category]: ["unrelated"] });
   await act(async () => { expect(await hook.result.current.recommendation.apply()).toBe(false); });
   expect(hook.result.current.recommendation.error).toContain("Collection settings changed");

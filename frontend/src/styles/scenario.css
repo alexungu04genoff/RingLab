@@ -1,4 +1,3 @@
-/* Optional, ephemeral race context; existing passive bars remain the default. */
 .scenario-preview { margin-block: 1rem; padding-block: 1rem; border-block: 1px solid var(--border, #303746); min-width: 0; }
 .scenario-heading { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; justify-content: space-between; }
 .scenario-heading h3 { margin: 0; font-size: .875rem; }

@@ -18,13 +18,11 @@ public class PasswordResetDbAdapter implements PasswordResetRepository {
 
   public Optional<User> lockUser(UUID userId) {
     var user = em.find(UserDbEntity.class, userId, LockModeType.PESSIMISTIC_WRITE);
-    // A prior email lookup may already have loaded this entity before the lock was acquired.
     if (user != null) em.refresh(user, LockModeType.PESSIMISTIC_WRITE);
     return Optional.ofNullable(user).map(mapper::toDomain);
   }
 
   public Optional<PasswordResetToken> byHash(String hash) {
-    // Scalar projection avoids a stale managed token after waiting for the account lock.
     return em.createQuery("select new dev.ringlab.domain.auth.PasswordResetToken(t.userId, t.tokenHash, t.createdAt, t.expiresAt) from PasswordResetTokenDbEntity t where t.tokenHash = :hash", PasswordResetToken.class)
         .setParameter("hash", hash).getResultStream().findFirst();
   }

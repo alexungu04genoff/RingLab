@@ -4,7 +4,6 @@ import dev.ringlab.domain.gamedata.ScenarioContext;
 import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 
-/** Validate JSON numbers before conversion; Integer coercion could silently truncate fractions. */
 public record ScenarioContextRequest(
     @DecimalMin("1") @DecimalMax("3") @Digits(integer=1,fraction=0) BigDecimal lap,
     ScenarioContext.VehicleForm vehicleForm,

@@ -9,7 +9,6 @@ export function StatLegend({ scenario = false }: { scenario?: boolean }) {
   </div>;
 }
 
-/** Geometry only: all endpoints and adjustments come from the API. */
 export function StatBar({ base, racer, machine, passive, gadgetDelta, scenario, scenarioDelta, maximum = 100, description }: {
   base: number | null; racer: number | null; machine: number | null;
   passive: number | null; gadgetDelta: number | null;

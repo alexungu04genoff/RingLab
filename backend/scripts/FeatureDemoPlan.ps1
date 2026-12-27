@@ -1,4 +1,3 @@
-# Additional teaching loadouts for SeedDemoData.ps1. No writes or scenario state.
 function Add-CurrentFeatureDemos($Plan,$Catalog) {
   $optimizer=Get-OptimizerDemoPlan $Catalog
   $Plan.users+=@($optimizer.users|Where-Object key -notin $Plan.users.key)
@@ -12,7 +11,6 @@ function Add-CurrentFeatureDemos($Plan,$Catalog) {
   $definitions=@(
     @{key='quick';name='Quick Starter + Sea Dog';ids=@((Id 45),(Id 15));note='Try Scenario Preview with Lap 1 and Water form separately, then enable both conditions together to see how multiple active effects combine. Each effect is calculated separately; their simultaneous stat combination is currently unverified and shown as partial.'},
     @{key='super';name='Super Slow Starter: final lap';ids=@((Id 48));note='In Scenario Preview compare Lap 2 with Lap 3. The reviewed final-lap bonus is +60 to each stat; displayed totals are not capped at 100.'},
-    # Retain the old water fixture identity, repurposed so there is one Starter/Sea Dog demo.
     @{key='water';name='Invincible Finish — Near the finish';ids=@((Id 4));note='Try Scenario Preview within 300 metres of the finish. Invincibility becomes active without adding stat points.'},
     @{key='flight';name='Ace Pilot: flight form';ids=@((Id 17));note='Compare Normal with Flight in Scenario Preview. Flight applies +20 to each stat; ring rewards remain separate utility.'},
     @{key='all-rounder';name='All-Rounder: either transformation';ids=@((Id 18));note='Try Normal, Water and Flight. Either transformed form applies +20 to each stat; terrain utility is separate.'},

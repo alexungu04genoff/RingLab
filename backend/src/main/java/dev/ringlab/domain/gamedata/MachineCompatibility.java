@@ -5,7 +5,6 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Function;
 
-/** Shared compatibility rule. Missing slots are allowed; callers decide completeness. */
 public final class MachineCompatibility {
   private MachineCompatibility() {}
 

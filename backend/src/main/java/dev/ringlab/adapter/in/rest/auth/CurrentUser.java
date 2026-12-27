@@ -24,13 +24,11 @@ public class CurrentUser {
       throw new AuthenticationException("Account unavailable");
     }
     Object claim = jwt.getClaim("authVersion");
-    // Pre-versioning JWTs are version 0, valid only until the first password reset.
     String version = claim == null ? "0" : claim.toString();
     accounts.validateSession(id, version);
     return id;
   }
 
-  /** The JWT extension rejects invalid bearer tokens; anonymous public reads have no subject. */
   public UUID optionalId() {
     return jwt.getSubject() == null ? null : id();
   }

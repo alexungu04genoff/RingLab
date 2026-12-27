@@ -13,7 +13,6 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-/** Small, version-specific reviewed table. See docs/passive-gadget-sources.md. */
 public final class PassiveGadgetRules {
   public static final String VERSION = "1.4.1";
   public static final String RULESET = "crossworlds-1.4.1-passive-2026-09-28.5";
@@ -28,13 +27,10 @@ public final class PassiveGadgetRules {
     return UUID.fromString("70000000-0000-4000-8000-" + String.format("%012d", suffix));
   }
   public static List<GadgetEffectRule> forGadget(UUID id) { return RULES.getOrDefault(id, List.of()); }
-  /** Pairwise evidence only: never implies that other kits or effects share a stacking group. */
   public static boolean verifiedStack(GadgetEffectRule first, GadgetEffectRule second) {
     if (first.gadgetId().equals(second.gadgetId())) return false;
     if (first.stackingGroup() != null && first.stackingGroup().equals(second.stackingGroup())) return true;
     if (!first.effectId().equals("stats") || !second.effectId().equals("stats")) return false;
-    // Executed reference calculator with its actual gadget_041/gadget_080 records in both orders.
-    // See docs/passive-gadget-sources.md; recovery remains a separate, excluded effect.
     return first.gadgetId().equals(id(55)) && second.gadgetId().equals(id(34))
         || first.gadgetId().equals(id(34)) && second.gadgetId().equals(id(55));
   }
@@ -97,8 +93,6 @@ public final class PassiveGadgetRules {
         "Faster Level 1 drift charging and knockback while drifting are race-time effects, not five-stat point adjustments.",
         List.of("https://sonic.fandom.com/wiki/Gadget_(Sonic_Racing%3A_CrossWorlds)"), null));
 
-    // Reviewed utility effects contribute zero passive points. A race-time speed boost,
-    // charge rate or ring reward is not an always-active Speed/Boost stat adjustment.
     extra(rules,id(1),CONDITIONAL,"Air-trick invincibility","Requires air tricks; no trick or landing event is assumed.",null);
     extra(rules,id(2),CONDITIONAL,"Landing boost","Requires accelerating on landing; no landing boost is assumed.",null);
     extra(rules,id(3),CONDITIONAL,"Homing-item protection","Consumes held items on a homing hit; no hit is assumed.",null);

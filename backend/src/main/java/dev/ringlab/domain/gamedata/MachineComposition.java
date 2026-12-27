@@ -2,7 +2,6 @@ package dev.ringlab.domain.gamedata;
 
 import java.util.List;
 
-/** RingLab's current CrossWorlds machine policy; never applied to racer types. */
 public final class MachineComposition {
   private MachineComposition() {}
 

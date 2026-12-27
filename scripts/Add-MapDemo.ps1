@@ -1,4 +1,3 @@
-# Optional local fixture. Uses the normal API and never modifies existing builds.
 [CmdletBinding()]
 param(
     [string]$ApiBase = 'http://127.0.0.1:8080/api',
@@ -13,9 +12,9 @@ $ApiBase = $ApiBase.TrimEnd('/')
 $headers = @{ Authorization = "Bearer $Token" }
 $author = Invoke-RestMethod "$ApiBase/auth/me" -Headers $headers
 $maps = Invoke-RestMethod "$ApiBase/maps"
-$first = 'a0000000-0000-4000-8000-000000000001' # E-Stadium
-$second = 'a0000000-0000-4000-8000-000000000002' # Rainbow Garden
-$crossworld = 'a0000000-0000-4000-8000-000000000030' # Sky Road
+$first = 'a0000000-0000-4000-8000-000000000001'
+$second = 'a0000000-0000-4000-8000-000000000002'
+$crossworld = 'a0000000-0000-4000-8000-000000000030'
 foreach ($id in @($first, $second, $crossworld)) {
     if ($id -notin $maps.id) { throw "Required verified map is unavailable: $id" }
 }

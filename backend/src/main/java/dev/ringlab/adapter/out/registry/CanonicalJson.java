@@ -9,7 +9,6 @@ import java.nio.charset.*;
 import java.security.*;
 import java.util.*;
 
-/** Restricted RFC 8785 profile; deliberately independent of Jackson's output escaping defaults. */
 public final class CanonicalJson {
     public static final long MAX_INTEGER = 9007199254740991L;
     public static final ObjectMapper MAPPER = JsonMapper.builder()

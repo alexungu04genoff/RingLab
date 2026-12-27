@@ -13,7 +13,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class CommunityRestResourceTest {
   @Test void conditionalResponsesDoNotProjectOrCalculateSnapshotEntries() {
-    // Even an entry that cannot be projected is safe on the conditional-response path.
     var entry = new CommunitySnapshot.Entry(null, null, null, null, null, null, null,
         List.of(), null, null, null, List.of());
     var snapshot = new CommunitySnapshot(UUID.randomUUID(), Instant.EPOCH, List.of(entry));

@@ -76,8 +76,8 @@ class BuildRecommendationSolverTest {
 
   @Test void scenarioFactsDoNotAffectPassiveResultsAtAnyWorkBoundaryOrClockTick() {
     var f = new Fixture();
-    f.addGadget(45, 1); // New conditional gadgets must still be omitted in PASSIVE.
-    f.racerStats.put(OTHER, f.racerStats.get(RACER)); // Retain the current racer on equal stats.
+    f.addGadget(45, 1);
+    f.racerStats.put(OTHER, f.racerStats.get(RACER));
     for (var mode : RecommendationMode.values()) for (var current : List.of(EMPTY, selection(List.of()))) {
       var configuration = mode == RecommendationMode.BALANCED
           ? BalancedConfigurationTest.config(ORDER, "0", "0", "0", "0", "0") : null;
@@ -119,7 +119,6 @@ class BuildRecommendationSolverTest {
       assertEquals(current,retained.selection());
       assertEquals(points(58,105,27,54,32),retained.currentStats());
       assertEquals(retained.currentStats(),retained.recommendedStats());
-      // Starting from no gadgets exercises search-prefix pruning, not just the existing baseline.
       var discovered = solve(f,new RecommendationRequest(VERSION,RacingType.ACCELERATION,ORDER,
           selection(List.of()),selection(List.of()),mode,config,GadgetRecommendationScope.OPTIMIZE_UNLOCKED));
       assertEquals(ESTABLISHED,discovered.outcome());
@@ -292,7 +291,6 @@ class BuildRecommendationSolverTest {
     assertEquals(retained, solve(f, request(retained, EMPTY, RacingType.SPEED)).selection());
     var reduced = solve(f, request(selection(ids), EMPTY, RacingType.SPEED));
     assertEquals(2, reduced.selection().gadgetIds().size()); assertNull(reduced.currentStats());
-    // Enumerate all feasible subsets independently: same values and change count, then stable ID order.
     var currentOrder = List.of(ids.get(2), ids.get(1), ids.get(0));
     var tied = solve(f, request(selection(currentOrder), EMPTY, RacingType.SPEED));
     var feasible = new ArrayList<List<UUID>>();
@@ -424,7 +422,6 @@ class BuildRecommendationSolverTest {
     result = new BuildRecommendationSolver(f.snapshot(), request,
         new BuildRecommendationSolver.Budget(1, Duration.ofSeconds(1)),
         () -> ticks.getAndIncrement() * 1_000_000).solve();
-    // Work exhaustion short-circuits the clock check; result timing still reads it once.
     assertEquals(1, result.work()); assertEquals(2, result.elapsedMillis()); assertEquals(3, ticks.get());
     var now = new AtomicLong(10_000_000);
     var delayed = new BuildRecommendationSolver(f.snapshot(), request,

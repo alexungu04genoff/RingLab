@@ -15,7 +15,6 @@ import java.util.*;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Exact synthetic facts travel through JSON, the REST adapter, application and domain. */
 class BuildRecommendationContractTest {
   private final ObjectMapper json = new ObjectMapper();
   private static final UUID VERSION = id(1), ACTOR = id(2), MACHINE = id(3), FRONT = id(4), REAR = id(5);
@@ -42,7 +41,6 @@ class BuildRecommendationContractTest {
       assertEquals(2, body.at("/balanced/stages/1/candidatesBefore").asLong());
       assertEquals(1, body.at("/balanced/stages/1/candidatesAfter").asLong());
       assertEquals(0, body.at("/recommendedStats/boost").decimalValue().compareTo(new BigDecimal("95")));
-      // C's 94.99 Boost cannot enter the second stage, despite its higher Speed.
       assertEquals(20, body.at("/balanced/stages/1/best").intValue());
     }
   }

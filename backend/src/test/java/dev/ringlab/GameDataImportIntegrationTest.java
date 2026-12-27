@@ -277,7 +277,6 @@ class GameDataImportIntegrationTest {
         UUID.fromString("50000000-0000-0000-0000-000000000001"))).findFirst().orElseThrow();
   }
 
-  // A future complete snapshot must explicitly carry unknowns, not copy fabricated values.
   private List<CatalogRow<StatRow>> completeParts(List<CatalogRow<StatRow>> rows) {
     var result = new ArrayList<>(rows);
     for (var part : canonical.parts()) if (rows.stream().noneMatch(r -> r.value().itemId().equals(part.value().id())))

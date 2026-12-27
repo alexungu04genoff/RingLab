@@ -36,7 +36,6 @@ public class CommunitySelectionService {
         BuildRanking.comparator(BuildSort.BEST_RATED, summaries, releaseDates)).toList();
     var entries = new CommunitySnapshotAssembler(builds, users, stats, game, versions);
     var selected = new ArrayList<CommunitySnapshot.Entry>();
-    // Hydrate at most 50 candidates at a time, stopping as soon as three eligible builds are found.
     for (int offset = 0; offset < ranked.size() && selected.size() < SELECTION_SIZE; offset += HYDRATION_BATCH_SIZE) {
       var batch = ranked.subList(offset, Math.min(offset + HYDRATION_BATCH_SIZE, ranked.size()));
       var hydrated = index(builds.findAll(batch.stream().map(BuildRanking.Candidate::id).toList()), Build::id);

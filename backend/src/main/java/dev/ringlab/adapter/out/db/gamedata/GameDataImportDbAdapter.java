@@ -11,7 +11,6 @@ import java.util.*;
 import java.util.function.Function;
 import javax.sql.DataSource;
 
-/** A short-lived JDBC command session, independent of Quarkus/Flyway startup. */
 public final class GameDataImportDbAdapter implements GameDataImportRepository, GameDataSnapshotReader {
   private final DataSource dataSource;
 
@@ -36,7 +35,6 @@ public final class GameDataImportDbAdapter implements GameDataImportRepository, 
       try {
         try (var statement = connection.createStatement()) {
           statement.execute("SET LOCAL lock_timeout = '10s'");
-          // Serializes this importer only. Normal build/catalog reads are not locked.
           statement.execute("SELECT pg_advisory_xact_lock(1380731202)");
         }
         var plan = prepare.apply(load(connection));
@@ -53,7 +51,6 @@ public final class GameDataImportDbAdapter implements GameDataImportRepository, 
   }
 
   private IllegalStateException databaseFailure(SQLException e) {
-    // JDBC connection messages can contain URLs or credentials. Keep console diagnostics safe.
     return new IllegalStateException("Database operation failed (SQLSTATE " + e.getSQLState()
         + "). Check database access/schema/constraints and run plan again before retrying; a lost COMMIT response can leave the outcome uncertain.");
   }
@@ -83,7 +80,6 @@ public final class GameDataImportDbAdapter implements GameDataImportRepository, 
 
   private Map<UUID, List<CatalogRow<StatRow>>> readStats(Connection c, String table, String id) throws SQLException {
     var result = new LinkedHashMap<UUID, List<CatalogRow<StatRow>>>();
-    // Table and column names are internal constants, never file values.
     try (var statement = c.createStatement(); var r = statement.executeQuery("SELECT " + id
         + ",game_version_id,speed,acceleration,handling,power,boost FROM " + table + " ORDER BY game_version_id," + id)) {
       while (r.next()) {

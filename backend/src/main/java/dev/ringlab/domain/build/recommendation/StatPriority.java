@@ -17,7 +17,6 @@ public enum StatPriority {
     };
   }
 
-  /** Exact lexicographic comparison; only fully known vectors may compete. */
   public static int compare(BaseStats left, BaseStats right, List<StatPriority> order) {
     for (var stat : order) {
       int difference = stat.value(left).compareTo(stat.value(right));

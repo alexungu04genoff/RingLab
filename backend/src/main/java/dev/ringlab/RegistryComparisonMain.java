@@ -9,11 +9,9 @@ import java.time.Duration;
 import java.util.Map;
 import org.postgresql.ds.PGSimpleDataSource;
 
-/** One-shot composition root. Does not start Quarkus, Flyway, servers or background polling. */
 public final class RegistryComparisonMain {
   private RegistryComparisonMain() {}
   public static void main(String[] args) {
-    // Standalone execution still uses the logging provider shipped in Quarkus's boot libraries.
     System.setProperty("java.util.logging.manager", "org.jboss.logmanager.LogManager");
     System.exit(run(args, System.getenv()));
   }

@@ -21,7 +21,6 @@ import dev.ringlab.domain.gamedata.RaceMap;
 import dev.ringlab.adapter.in.rest.build.response.MapRecommendationsResponse;
 import lombok.RequiredArgsConstructor;
 
-/** Enriches persisted builds with the public author, catalog, provenance and vote response. */
 @ApplicationScoped
 @RequiredArgsConstructor
 class BuildResponseAssembler {
@@ -52,7 +51,6 @@ class BuildResponseAssembler {
     return assemble(build, summary, build.recommendedMapIds().isEmpty() ? List.of() : game.listRaceMaps());
   }
 
-  /** Load the bounded map catalog once per response page, never once per map/card. */
   List<BuildResponse> assembleAll(List<Build> items, Map<UUID, VoteSummary> summaries) {
     var maps = items.stream().anyMatch(build -> !build.recommendedMapIds().isEmpty())
         ? game.listRaceMaps() : List.<RaceMap>of();

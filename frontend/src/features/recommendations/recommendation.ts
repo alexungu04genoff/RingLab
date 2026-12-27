@@ -52,7 +52,6 @@ export function validBalanced(priorities: RacingType[], ignored: RacingType[], l
       && Number(losses[stat]) >= 0 && Number(losses[stat]) < 100);
 }
 
-/** Display only: the server evaluates exact floors and the complete objective. */
 export function signedStatChange(before: number | null, after: number | null): string {
   if (before === null || after === null) return "Unavailable";
   const change = before > 0 ? (after - before) / before * 100 : after - before;
@@ -107,7 +106,6 @@ export function preservesLocks(selection: RecommendationSelection, locked: Recom
     && locked.gadgetIds.every(id => selection.gadgetIds.includes(id));
 }
 
-/** Merge only calculated fields; all author content, maps, patch and provenance come from the live draft. */
 export function applyRecommendation(draft: BuildDraft, locked: RecommendationSelection, snapshotIdentity: string,
   request: RecommendationRequest, result: RecommendationResult, catalog: RecommendationCatalog): BuildDraft {
   if (recommendationIdentity(draft, locked) !== snapshotIdentity)

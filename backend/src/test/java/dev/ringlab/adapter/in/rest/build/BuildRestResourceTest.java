@@ -28,7 +28,6 @@ class BuildRestResourceTest {
         return new Page(List.of(), 24);
       }
     };
-    // A null cache also ensures explicit exclusions never consult a later server snapshot.
     var resource = new BuildRestResource(builds, null, null, null, null);
     var page = resource.list(null, null, null, null, null, null, "true", true, List.of(winner), "rated", 2, 12, false, "false", "ALL");
     assertEquals(24, page.total());

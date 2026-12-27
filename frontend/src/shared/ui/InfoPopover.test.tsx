@@ -63,7 +63,6 @@ it("removes shared prose from card bodies while retaining each effect and showin
 it.each([320, 375])("keeps the popover placement inside a %ipx mobile viewport, including after resize", async width => {
   vi.spyOn(window, "innerWidth", "get").mockReturnValue(width);
   vi.spyOn(window, "innerHeight", "get").mockReturnValue(568);
-  // jsdom has no layout; supply rendered sizes to exercise edge placement.
   vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
     const isPanel = this.classList.contains("info-popover");
     return { left: isPanel ? 0 : width - 60, top: isPanel ? 0 : 520,

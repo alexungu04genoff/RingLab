@@ -14,7 +14,6 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import static dev.ringlab.domain.build.recommendation.RecommendationResult.Outcome.*;
 
-/** Real canonical facts with a small bounded search, independent expected identities/costs. */
 class Phase5bCatalogTest {
   private static final GameDataSet DATA = RuleFixtures.DATA;
   private static final UUID AMIGO = UUID.fromString("81000000-0000-4000-8000-000000000001");
@@ -85,7 +84,6 @@ class Phase5bCatalogTest {
       if (rule.kind() == GadgetEffectRule.Kind.UNSUPPORTED) {
         assertEquals(PassiveStatsResult.Coverage.PARTIAL,result.coverage());
         assertEquals(PassiveStatsResult.Status.UNSUPPORTED,result.effects().getFirst().status());
-        // Presentation retains the known subtotal, explicitly PARTIAL; the solver must reject it.
         assertEquals(base.total(),result.adjusted());
       } else {
         assertEquals(PassiveStatsResult.Coverage.CALCULATED,result.coverage());
@@ -155,7 +153,7 @@ class Phase5bCatalogTest {
       assertEquals(ESTABLISHED,optimized.outcome());
       assertTrue(optimized.selection().gadgetIds().contains(SUBSTITUTE));
       assertTrue(GadgetPlate.canFit(optimized.selection().gadgetIds().stream().map(id -> catalog.gadgets().get(id).slotCost()).toList()));
-      assertEquals(ids,legacy.gadgetIds()); // Requests and saved identities are never repaired in place.
+      assertEquals(ids,legacy.gadgetIds());
     }
   }
 

@@ -25,7 +25,6 @@ public class CollectionDbAdapter implements CollectionRepository {
   }
 
   public void setOwned(UUID userId, CollectionCategory category, UUID itemId, boolean owned) {
-    // Serialize updates for an account, including opposite concurrent updates to an absent row.
     entityManager.createNativeQuery("SELECT id FROM users WHERE id = :actor FOR UPDATE")
         .setParameter("actor", userId).getSingleResult();
     String sql = owned ? "DELETE FROM " + table(category) + " WHERE user_id = :actor AND item_id = :item"

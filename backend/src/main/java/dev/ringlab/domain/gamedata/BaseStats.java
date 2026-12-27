@@ -4,7 +4,6 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.function.Function;
 
-/** Base contributions only; null means unknown, including an absent historical record. */
 public record BaseStats(BigDecimal speed, BigDecimal acceleration, BigDecimal handling,
                         BigDecimal power, BigDecimal boost) {
   public static final BaseStats ZERO = new BaseStats(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO,

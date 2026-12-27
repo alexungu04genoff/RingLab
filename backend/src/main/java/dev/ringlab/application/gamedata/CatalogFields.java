@@ -6,7 +6,6 @@ import dev.ringlab.domain.gamedata.importing.GameDataRuleSet.*;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** Named fields used for readable differences and deterministic approval fingerprints. */
 final class CatalogFields {
   static Map<String, Object> racer(Racer r) {
     return fields("id", r.id(), "name", r.name(), "racing_type", r.racingType(), "image_path", r.imagePath());

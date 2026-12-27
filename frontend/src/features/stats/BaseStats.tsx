@@ -91,7 +91,6 @@ export function DraftStats({ draft, version, warning, persistedPath, loadedResul
 }) {
   const path = buildStatsPath(draft);
   const passivePath = persistedPath ?? passiveStatsPath({ ...draft, gadgetIds: draft.gadgetIds ?? [] });
-  // Remount on selection changes so an earlier response cannot flash as the new setup's stats.
   return <>{!version ? <StatsRequest key={path} path={path} version={null} warning={warning} saved={!!persistedPath} />
       : loadedResult ? <PassiveResult result={loadedResult} basePath={path} version={version.version} warning={warning} />
       : <PassiveRequest key={passivePath} path={passivePath} basePath={path} version={version?.version ?? null} warning={warning} />}</>;

@@ -29,7 +29,6 @@ final class RecommendationCandidates {
       return racers.stream().filter(racer -> racer.racingType() == type).map(Racer::id).toList();
     }
 
-    // Unknown racer type is a separate group because passive effects can depend on it.
     List<RacingType> racerTypes() {
       return racers.stream().map(Racer::racingType).distinct()
           .sorted(Comparator.nullsLast(Comparator.naturalOrder())).toList();

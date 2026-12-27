@@ -6,7 +6,6 @@ import dev.ringlab.domain.gamedata.RacingType;
 import dev.ringlab.domain.gamedata.MachinePart;
 import dev.ringlab.port.out.GameDataRepository;
 
-/** Checks supplied parts only; publishing separately requires a complete setup. */
 public final class MachineCompatibility {
   private MachineCompatibility() {}
 

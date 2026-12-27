@@ -5,7 +5,6 @@ import jakarta.ws.rs.container.ContainerResponseContext;
 import jakarta.ws.rs.container.ContainerResponseFilter;
 import jakarta.ws.rs.ext.Provider;
 
-/** Persisted build responses can lose public access at any time, including their child resources. */
 @Provider
 public class BuildCacheControlFilter implements ContainerResponseFilter {
   @Override

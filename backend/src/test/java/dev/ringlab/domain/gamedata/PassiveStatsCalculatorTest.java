@@ -41,8 +41,6 @@ class PassiveStatsCalculatorTest {
 
   @Test void all56ZeroPassiveGadgetsWorkAcrossEveryRacerAndMachineType() {
     var utilityIds = new ArrayList<UUID>();
-    // Catalog identities reviewed against the Gadget List; includes conditional utility
-    // and All-Rounder's transformation-only stats, never an active race-state bonus.
     for (int n : new int[] {1,2,3,4,5,6,7,8,9,10,14,15,17,18,19,21,22,27,28,29,30,31,32,33,35,36,39,40,41,42,43,44,45,46,47,48,51})
       utilityIds.add(id(n));
     for (String value : List.of("82005d0f-575b-5350-934f-fb108d306a21", "966f8792-a6af-576f-885c-697a33064497",
@@ -94,7 +92,6 @@ class PassiveStatsCalculatorTest {
   }
 
   @Test void everyTunerUsesMachineTypeIncludingAllVerifiedPenaltiesAndNonMatchingValues() {
-    // Independent fixtures transcribed from the original Gadget List (1.4), corroborated by atwiki /45.
     int[][] expected = {{20,-4,0,0,0},{20,-2,0,0,-2},{0,20,-4,0,0},{0,20,-2,0,-2},
         {0,0,20,-4,0},{-2,0,20,-2,0},{0,-4,0,20,0},{0,-2,-2,20,0},{-4,0,0,0,20},{-2,0,0,-2,20}};
     var types = new RacingType[] {SPEED,ACCELERATION,HANDLING,POWER,BOOST};
@@ -143,7 +140,6 @@ class PassiveStatsCalculatorTest {
       }
     }
     assertEquals(points(0,0,0,-5,7),calculate(BOOST,POWER,11).adjustments());
-    // The ring-theft variant does not affect the kit's known +7 Handling / -5 Speed.
     assertEquals(CONDITIONAL,calculate(HANDLING,POWER,13).effects().getLast().status());
   }
 
@@ -166,7 +162,6 @@ class PassiveStatsCalculatorTest {
     assertEquals(points(102,40,43,78,41),result.adjusted());
     assertTrue(result.effects().stream().allMatch(effect -> effect.status() == APPLIED));
     assertEquals(result.adjusted(),PassiveStatsCalculator.calculate(dev.ringlab.importing.RuleFixtures.snapshot(), base,"1.4.1",POWER,SPEED,gadgets.reversed(),true).adjusted());
-    // The same gadgets on an Acceleration machine use different bonuses and penalties.
     var acceleration = PassiveStatsCalculator.calculate(dev.ringlab.importing.RuleFixtures.snapshot(), base,"1.4.1",POWER,ACCELERATION,gadgets,true);
     assertEquals(CALCULATED,acceleration.coverage());
     assertEquals(points(16,40,-6,16,-2),acceleration.adjustments());

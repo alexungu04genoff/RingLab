@@ -25,7 +25,6 @@ const build: Build = { id: "build", title: "Test setup", description: "", author
   createdAt: "2026-01-01", updatedAt: "2026-01-01" };
 
 beforeEach(() => {
-  // jsdom does not implement native modal behavior; browser checks cover focus trapping/Escape.
   Object.defineProperty(HTMLDialogElement.prototype, "showModal", { configurable: true,
     value: function (this: HTMLDialogElement) { this.open = true; } });
   Object.defineProperty(HTMLDialogElement.prototype, "close", { configurable: true,

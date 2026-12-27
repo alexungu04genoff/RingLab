@@ -3,7 +3,6 @@ package dev.ringlab.domain.build.recommendation;
 import java.math.BigDecimal;
 import java.util.*;
 
-/** Active sacrifices are below 100%; legacy 100% values normalize to explicit Ignore. */
 public record BalancedConfiguration(Map<StatPriority, BigDecimal> maximumLossPercent, List<StatPriority> ignored) {
   public BalancedConfiguration {
     if (maximumLossPercent == null || ignored == null
@@ -22,7 +21,6 @@ public record BalancedConfiguration(Map<StatPriority, BigDecimal> maximumLossPer
     ignored = List.copyOf(exclusions);
   }
 
-  /** Also accepts the old active-only priority list plus ignored tail. */
   public List<StatPriority> completeOrder(List<StatPriority> priorities) {
     if (new HashSet<>(priorities).size() != priorities.size())
       throw new IllegalArgumentException("Each priority must appear once");

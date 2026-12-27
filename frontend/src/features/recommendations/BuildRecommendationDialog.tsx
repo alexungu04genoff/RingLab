@@ -50,7 +50,6 @@ export function BuildRecommendationDialog({ draft, locks, context, catalog, vers
       const controls = [...event.currentTarget.querySelectorAll<HTMLElement>("button, a[href], input, select, textarea, summary, [tabindex]")]
         .filter(control => {
           if (control.tabIndex < 0 || control.matches(":disabled") || control.closest("[hidden]")) return false;
-          // Closed details expose only their summary to keyboard navigation.
           for (let parent = control.parentElement; parent; parent = parent.parentElement) {
             if (parent.matches("details:not([open])") && !parent.querySelector(":scope > summary")?.contains(control)) return false;
           }

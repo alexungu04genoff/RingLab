@@ -6,7 +6,6 @@ import { defaultPriorities, lockTypeConflict, validPriorities, validBalanced, re
 import type { RecommendationSelection, RecommendationCatalog } from "./recommendation";
 import type { BaseStats, BuildDraft, BuildStatsResult, GameVersion, RacingType } from "../../shared/types";
 
-/** Settings and eligibility for a recommendation against a captured draft (presentation and convenience only). */
 export function useRecommendationConfiguration(draft: BuildDraft, locks: RecommendationSelection,
   catalog: RecommendationCatalog, version: GameVersion | null, referenceStats?: BuildStatsResult | null) {
   const collection = useCollection();
@@ -27,7 +26,6 @@ export function useRecommendationConfiguration(draft: BuildDraft, locks: Recomme
   const [ignored, setIgnored] = useState<RacingType[]>([]);
   const [losses, setLosses] = useState<Record<RacingType, string>>({ SPEED: "0", ACCELERATION: "0", HANDLING: "0", BOOST: "0", POWER: "0" });
   const [reference] = useState(() => ({ ...draft, gadgetIds: [...draft.gadgetIds] }));
-  // Freeze the selected patch ID, but allow its catalog entry to finish loading.
   const referenceVersion = version?.id === reference.gameVersionId ? version : null;
   const [referenceIdentity] = useState(() => recommendationIdentity(draft, locks));
   const passiveReference = referenceStats?.passive;

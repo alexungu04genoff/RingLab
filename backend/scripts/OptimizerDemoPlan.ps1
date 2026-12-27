@@ -1,4 +1,3 @@
-# One frozen, real catalog example. Selection discovery belongs in bounded tests, never seeding.
 function Get-OptimizerDemoPlan($Catalog) {
   $fixture=Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'optimizer-miku-balanced-v1.json')|ConvertFrom-Json
   $racer=@($Catalog.racers|Where-Object id -eq $fixture.racerId)

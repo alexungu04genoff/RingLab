@@ -9,7 +9,6 @@ import java.util.Optional;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 
-/** Provides catalog reads at the application boundary without adding catalog policy. */
 @ApplicationScoped
 @RequiredArgsConstructor
 public class GameDataQueryService implements GameDataQueryUseCase {

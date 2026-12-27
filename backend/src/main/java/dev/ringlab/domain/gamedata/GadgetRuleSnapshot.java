@@ -3,7 +3,6 @@ package dev.ringlab.domain.gamedata;
 import java.util.*;
 import java.util.stream.Collectors;
 
-/** Detached facts, ordered exactly as published. Calculators never load their own inputs. */
 public record GadgetRuleSnapshot(GameVersion version, String passiveRuleset, String scenarioRuleset,
     Map<UUID, List<GadgetEffectRule>> passive, List<ScenarioEffectRule> scenario,
     Set<EffectKey> scenarioUtilities) {

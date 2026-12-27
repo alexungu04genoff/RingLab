@@ -5,7 +5,6 @@ import dev.ringlab.domain.gamedata.GadgetRuleSnapshot.EffectKey;
 import java.util.*;
 import java.util.stream.Collectors;
 
-/** Source-aware import rows; URLs remain separate relational rows until snapshot assembly. */
 public record GameDataRuleSet(CatalogRow<Metadata> metadata, List<CatalogRow<PassiveFact>> passive,
     List<CatalogRow<ScenarioFact>> scenario, List<CatalogRow<Source>> sources) {
   public enum EffectType { PASSIVE, SCENARIO }

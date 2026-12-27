@@ -7,7 +7,6 @@ import jakarta.persistence.EntityManager;
 import java.time.Instant;
 import java.util.UUID;
 
-/** Explicit authenticated fixture for catalog tests; not a registration/verification test. */
 final class VerifiedUserFixture {
   private VerifiedUserFixture() {}
 

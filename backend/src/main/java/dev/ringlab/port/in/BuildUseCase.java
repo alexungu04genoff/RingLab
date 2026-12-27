@@ -47,7 +47,6 @@ public interface BuildUseCase {
       this(title, description, racerId, frontPartId, rearPartId, tirePartId, gameVersionId,
           remixedFromBuildId, gadgetIds, recommendedMapIds, null);
     }
-    /** Null map selection means unspecified: default on create, preserve on edit. */
     public Draft(String title, String description, UUID racerId, UUID frontPartId,
         UUID rearPartId, UUID tirePartId, UUID gameVersionId, UUID remixedFromBuildId,
         List<UUID> gadgetIds) {

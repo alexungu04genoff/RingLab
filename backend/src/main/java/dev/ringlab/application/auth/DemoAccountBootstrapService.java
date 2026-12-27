@@ -16,7 +16,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 
-/** Explicit development fixture support. This bean is absent from production builds. */
 @ApplicationScoped
 @UnlessBuildProfile("prod")
 public class DemoAccountBootstrapService implements DemoAccountUseCase {

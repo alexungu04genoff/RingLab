@@ -8,7 +8,6 @@ import java.util.*;
 import java.util.concurrent.*;
 import java.util.regex.Pattern;
 
-/** Loopback SMTP capture shared by in-process and packaged authentication contracts. */
 public class VerificationMailResource implements QuarkusTestResourceLifecycleManager {
   private static final Map<String, String> TOKENS = new ConcurrentHashMap<>();
   private static final Pattern TOKEN = Pattern.compile("token=([A-Za-z0-9_-]{43})");
@@ -84,7 +83,6 @@ public class VerificationMailResource implements QuarkusTestResourceLifecycleMan
         }
       }
     } catch (IOException ignored) {
-      // Idle pooled connections may close during resource shutdown.
     }
   }
 

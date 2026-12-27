@@ -50,7 +50,6 @@ public class CommentService implements CommentUseCase {
     try {
       builds.lockPublic(c.buildId());
     } catch (NotFoundException unavailable) {
-      // A hidden parent and an unknown comment have the same direct-delete contract.
       throw NotFoundException.missing("Comment");
     }
     ForbiddenException.requireOwner(c.authorId(), actor);

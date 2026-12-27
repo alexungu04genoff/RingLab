@@ -29,8 +29,6 @@ class BalancedCatalogIntegrationTest {
     var version = game.listGameVersions().stream().filter(v -> v.version().equals("1.4.1")).findFirst().orElseThrow();
     var catalog = loader.load(version.id());
     var miku = catalog.racers().values().stream().filter(r -> r.name().equals("Hatsune Miku")).findFirst().orElseThrow();
-    // Bounded discovery uses actual stock BOOST pairs, empty/Boost Tuner 1/2 plates, at most 30 references.
-    // It never writes a build or mutates catalog facts. The seed definition is frozen separately.
     int evaluated = 0;
     var boards = catalog.machines().values().stream().filter(m -> m.racingType() == RacingType.BOOST)
         .sorted(Comparator.comparing(Machine::name)).limit(10).toList();

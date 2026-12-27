@@ -13,7 +13,6 @@ final class BalancedRecommendationSearch {
   private record Group(RacingType type, List<List<Component>> slots, List<BaseStats> minimum,
       List<BaseStats> maximum, long[] counts) {
     static Group of(RacingType type, List<List<Component>> slots) {
-      // Index i describes all ways to fill slots i to the end of the build.
       int size = slots.size();
       var minimum = new ArrayList<>(Collections.nCopies(size + 1, BaseStats.ZERO));
       var maximum = new ArrayList<>(Collections.nCopies(size + 1, BaseStats.ZERO));
@@ -93,7 +92,6 @@ final class BalancedRecommendationSearch {
       floors.put(pass.target, floor);
       retainSurvivor(pass.maximum);
 
-      // The next pass counts survivors and finds the next maximum in one traversal.
       var survivors = scan(groups, remaining);
       stages.add(new BalancedStage(pass.target, loss, best, floor, pass.count, survivors.count));
       pass = survivors;
@@ -102,7 +100,6 @@ final class BalancedRecommendationSearch {
   }
 
   private void retainSurvivor(Candidate maximum) {
-    // The maximum meets its own threshold even if the next pass runs out of time.
     if (order.best() == null || !survives(order.best().stats())) {
       order.clear();
       order.consider(maximum);
@@ -110,7 +107,6 @@ final class BalancedRecommendationSearch {
   }
 
   private Pass scan(List<Group> groups, Iterator<StatPriority> remaining) {
-    // After the last threshold, compare survivors in their original priority order.
     var target = remaining.hasNext() ? remaining.next() : null;
     var pass = new Pass(target);
     var priorities = target == null ? request.activePriorities() : List.of(target);
@@ -145,8 +141,6 @@ final class BalancedRecommendationSearch {
 
     var lower = BaseStats.sum(List.of(partial, group.minimum().get(slot)));
     if (survives(lower)) {
-      // With fixed types and gadgets, slot contributions add independently. Count the whole
-      // subtree and evaluate only its best completion, keeping current IDs on ties.
       var candidate = complete(best, slot, partial, ids, selected);
       pass.include(candidate, group.counts()[slot]);
       order.consider(candidate);

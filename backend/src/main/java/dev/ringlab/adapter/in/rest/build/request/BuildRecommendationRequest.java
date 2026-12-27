@@ -13,7 +13,6 @@ public record BuildRecommendationRequest(@NotNull UUID gameVersionId, @NotNull R
     @NotNull @Size(max = 5) List<@NotNull StatPriority> priorities,
     @NotNull @Valid Selection current, @NotNull @Valid Selection locked,
     RecommendationMode mode, @Valid Balanced balanced, GadgetRecommendationScope gadgetScope) {
-  /** Removed objective fields must not silently change a client's requested calculation. */
   @JsonAnySetter
   public void rejectUnknownField(String name, Object value) {
     throw new IllegalArgumentException("Unsupported recommendation field: " + name

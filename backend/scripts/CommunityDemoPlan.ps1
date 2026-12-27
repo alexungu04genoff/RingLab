@@ -1,4 +1,3 @@
-# Pure demo planning: no network, database, or filesystem writes.
 function Get-ControlledDemoTitle([string]$Title) {
   if($Title -match '^\[Demo · [^\]]+\] '){return $Title}
   if($Title -match '^(.*?) \[Top 3 Demo\]$'){return "[Demo · Ranking] $($Matches[1])"}
@@ -116,7 +115,6 @@ function Get-CommunityDemoPlan {
     'community-sonic-1'=[pscustomobject]@{title='[DEMO] A morning garage experiment';description='Same votes, patch, and posting time as "Another morning garage experiment". Build IDs provide a stable final order.';upvotes=3;downvotes=1;caseTime='2026-09-18T12:00:00Z';patch='latest'}
     'community-sonic-2'=[pscustomobject]@{title='[DEMO] Another morning garage experiment';description='Same votes, patch, and posting time as "A morning garage experiment". This pair demonstrates a stable order when all visible ranking factors tie.';upvotes=3;downvotes=1;caseTime='2026-09-18T12:00:00Z';patch='latest'}
   }
-  # The Explore UI requests 20 comments per page. These totals expose exact page boundaries.
   $commentFixtures=[ordered]@{
     'shadow-laps'=[pscustomobject]@{title='[Comment Demo] 21 comments — first overflow';comments=21;description='This discussion has 21 comments so the final comment appears on page 2.'}
     'sonic-boost'=[pscustomobject]@{title='[Comment Demo] 40 comments — two full pages';comments=40;description='This discussion has 40 comments and fills exactly two pages.'}
@@ -168,7 +166,6 @@ function Get-CommunityDemoPlan {
   $boardIndexes=@((Invoke-DemoShuffle (0..($BuildCount-1)) $random)|Select-Object -First $boardCount)
   $olderCount=[Math]::Round($BuildCount*.10,[MidpointRounding]::AwayFromZero);if($olderCount -lt 1){$olderCount=1}
   $olderIndexes=@((Invoke-DemoShuffle @(0..($BuildCount-1) | Where-Object { $blueprints[$_].key -ne 'sonic-speed' }) $random)|Select-Object -First $olderCount);$latest=$versions[0];$older=@($versions|Select-Object -Skip 1)
-  # These themes use catalog names and costs, never assumed effects or stat bonuses.
   $themes=@(
     @{ label='ring route'; names=@('Ring Engine','Ring Doubler','Route Planner Bounty','Ring Mercy','130 Ring Limit','Ring Evolution') },
     @{ label='drift practice'; names=@('Ultimate Charge','Perfect Charge Boost','Drift Charge Kit','Friction Drift','Spin Drift','Drift Spinner Kit') },
@@ -250,7 +247,6 @@ function Get-CommunityDemoPlan {
     if($b.ordinal % 3 -ne 0){$description+=" Keeping $($selected[0].name) with $($selected[1].name) for this version of the loadout."}
     $recommendedMaps=@()
     if($ExpandedCommunity){
-      # Preferences belong only to this explicit synthetic fixture refresh, never real builds.
       if($b.ordinal % 4 -ne 0 -or $b.key -in @('sonic-speed','community-blaze-1','community-metalhead-1')){
         $mapOffset=$b.ordinal-[int][Math]::Floor($b.ordinal/4)
         $recommendedMaps=@(0..($b.ordinal%3) | ForEach-Object { $maps[($mapOffset+$_*13)%$maps.Count] } | Sort-Object id -Unique)
@@ -310,8 +306,6 @@ function Get-CommunityDemoPlan {
       $description="$($fixture.description) $setup";$targetComments=$fixture.comments
     }
     if($ExpandedCommunity){
-      # Nine dedicated loadouts demonstrate the passive-rule scenarios. Ordinary
-      # community builds use the same valid selections without QA labels or prose.
       if($gadgetDemo -and !$demonstratedGadgetScenarios.ContainsKey($gadgetDemo) -and $title -notmatch '\[(?:[^\]]*Demo|DEMO)\]'){
         $title="[$gadgetDemo Demo] $shortRacer - $($selected.name -join ' + ')"
         if(!$selected.Count){$title="[Base Stats Demo] $shortRacer without gadgets"}
@@ -335,7 +329,6 @@ function Get-CommunityDemoPlan {
       }
       continue
     }
-    # A visible Sonic entry is an explicit editorial fixture, not a ranking rule.
     if($b.key -eq 'sonic-speed'){$attention=65}
     if($ExpandedCommunity -and $b.key -eq 'community-blaze-1'){$attention=64}
     if($ExpandedCommunity -and $b.key -eq 'community-metalhead-1'){$attention=62}

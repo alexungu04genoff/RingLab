@@ -6,7 +6,6 @@ import dev.ringlab.domain.gamedata.importing.GameDataRuleSet.*;
 import java.sql.*;
 import java.util.*;
 
-/** Shared JDBC row mapping for administrative imports and detached runtime snapshots. */
 final class GameDataRuleStorage {
   private static final String PASSIVE_COLUMNS = "gadget_id,effect_id,position,kind,subject,required_racing_type,matching_speed,matching_acceleration,matching_handling,matching_power,matching_boost,nonmatching_speed,nonmatching_acceleration,nonmatching_handling,nonmatching_power,nonmatching_boost,label,explanation,stacking_group,scenario_stat_potential";
   private static final String SCENARIO_COLUMNS = "gadget_id,effect_id,position,condition,speed,acceleration,handling,power,boost,label,explanation";
@@ -65,7 +64,6 @@ final class GameDataRuleStorage {
         r.getBigDecimal(prefix + "power"), r.getBigDecimal(prefix + "boost"));
   }
   private <T> List<CatalogRow<T>> rows(Connection c, String table, UUID version, RowReader<T> reader) throws SQLException {
-    // Table names are private constants; external values are always parameters.
     String order = table.equals("gadget_rule_sets") ? "game_version_id" : "game_version_id,gadget_id,effect_id" + (table.endsWith("sources") ? ",position" : "");
     try (var statement = c.prepareStatement("SELECT * FROM " + table + (version == null ? "" : " WHERE game_version_id=?") + " ORDER BY " + order)) {
       if (version != null) statement.setObject(1, version);

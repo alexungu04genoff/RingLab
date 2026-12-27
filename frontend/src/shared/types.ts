@@ -126,7 +126,6 @@ export interface Build {
   mapRecommendations: MapRecommendations;
   createdAt: string;
   updatedAt: string;
-  // Older public-only API responses may omit these fields.
   visibility?: BuildVisibility;
   firstPublishedAt?: string | null;
   score: number;

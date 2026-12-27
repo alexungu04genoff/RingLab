@@ -10,7 +10,6 @@ import org.junit.jupiter.api.Test;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
 
-/** Run only against a disposable database; each test creates disposable verified accounts. */
 @QuarkusTest
 class CollectionIntegrationTest {
   @Inject EntityManager em;
@@ -67,7 +66,6 @@ class CollectionIntegrationTest {
       request.put("gadgetScope", "OPTIMIZE_UNLOCKED");
       var response = given().auth().oauth2(demo).contentType("application/json").body(request).post("/api/build-recommendations")
           .then().statusCode(200).body("currentStats", notNullValue()).extract().jsonPath();
-      // A bounded Balanced search may legitimately exhaust its budget; any returned candidate must be owned.
       if (response.get("selection") != null) {
         org.junit.jupiter.api.Assertions.assertNotEquals(racer.id().toString(), response.getString("selection.racerId"));
         org.junit.jupiter.api.Assertions.assertFalse(response.getList("selection.gadgetIds", String.class).contains(gadget.toString()));

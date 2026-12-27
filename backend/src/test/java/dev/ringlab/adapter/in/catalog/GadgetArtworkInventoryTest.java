@@ -10,7 +10,6 @@ import java.util.*;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Offline catalog-to-asset contract. The reviewed ledger makes any artwork gap an explicit change. */
 class GadgetArtworkInventoryTest {
   private static final Path PUBLIC = Path.of("../frontend/public").toAbsolutePath().normalize();
   private static final Set<String> REVIEWED_MISSING = Set.of();
@@ -51,7 +50,6 @@ class GadgetArtworkInventoryTest {
       assertTrue(bytes.length >= 30, path);
       assertEquals("RIFF", new String(bytes, 0, 4, StandardCharsets.US_ASCII), path);
       assertEquals("WEBPVP8X", new String(bytes, 8, 8, StandardCharsets.US_ASCII), path);
-      // The reviewed originals use WebP's extended header: alpha flag and 24-bit canvas sizes minus one.
       assertNotEquals(0, bytes[20] & 0x10, "Missing transparency: " + path);
       assertEquals(576, canvasSize(bytes, 24), path);
       assertEquals(512, canvasSize(bytes, 27), path);

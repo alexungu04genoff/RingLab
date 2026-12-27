@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { emptyLocks } from "./recommendation";
 import type { RecommendationSelection } from "./recommendation";
 
-/** Locks and popup state belong to one route/authentication context, at every viewport size. */
 export function useEditorRecommendationLocks(context: string) {
   const [lockState, setLockState] = useState({ context, value: emptyLocks() });
   const locks = lockState.context === context ? lockState.value : emptyLocks();

@@ -52,7 +52,6 @@ function Invoke-RingLabApi {
   $request=@{Uri="$($BaseUrl.TrimEnd('/'))/api$Path";Method=$Method;Headers=$headers;TimeoutSec=30}
   if($null -ne $Body){$request.ContentType='application/json';$request.Body=$Body|ConvertTo-Json -Depth 20}
   for($attempt=0;;$attempt++){
-    # Leave room in the shared loopback rate limit for normal browser traffic.
     $remaining=$RequestIntervalMilliseconds-($requestClock.ElapsedMilliseconds-$script:lastRequestMilliseconds)
     if($remaining -gt 0){Start-Sleep -Milliseconds $remaining}
     $script:lastRequestMilliseconds=$requestClock.ElapsedMilliseconds
@@ -115,7 +114,6 @@ function Set-LocalFixtureTimestamp($Database,[string]$BuildId,[string]$OwnerId,[
   }
   $created=$CreatedAt.ToUniversalTime().ToString('o')
   $updated=$UpdatedAt.ToUniversalTime().ToString('o')
-  # Exact original timestamps prevent a concurrent edit from being retimestamped.
   $sql="UPDATE builds SET created_at = '$CaseTime'::timestamptz, updated_at = '$CaseTime'::timestamptz, first_published_at = '$CaseTime'::timestamptz WHERE id = '$BuildId'::uuid AND author_id = '$OwnerId'::uuid AND visibility = 'PUBLIC' AND first_published_at = created_at AND created_at = '$created'::timestamptz AND updated_at = '$updated'::timestamptz RETURNING id;"
   $changed=@(& docker compose -f $Database.compose exec -T postgres psql -X -q -U ringlab -d $Database.name -Atc $sql)
   if($LASTEXITCODE -ne 0 -or $changed.Count -ne 1 -or $changed[0] -ne $BuildId) {
@@ -174,7 +172,6 @@ function Get-ActualRequest($Build,[switch]$WithoutMaps) {
 
 function Get-ControlledFixtureRequest($Definition,$Current) {
   $request=Get-ActualRequest $Current
-  # Classification comes from the stable plan key, never the current row's title.
   if($Definition.title -notmatch '^\[Demo · [^\]]+\] '){return $request}
   $request.title=$Definition.title
   if($Definition.key -in @('feature-quick-v1','feature-water-v1')){
@@ -188,7 +185,6 @@ function Read-State {
   if(Test-Path $StatePath){
     $state=Get-Content -Raw -LiteralPath $StatePath|ConvertFrom-Json
     if($state.schemaVersion -ne 1){throw 'Unsupported seed-state schema; preserve the manifest and review it before continuing.'}
-    # V1 fingerprints cover request fields only, so family removal does not invalidate ownership.
     return $state
   }
   [pscustomobject]@{schemaVersion=1;users=@();builds=@();votes=@();comments=@()}
@@ -263,7 +259,6 @@ foreach($b in $plan.builds){
     continue
   }
   $buildIds[$b.key]=[string]$actual.id;$actualFingerprint=Get-Fingerprint (Get-ActualRequest $actual)
-  # Accept an old manifest only if all pre-map fields still match and no maps were added manually.
   if($actual.mapRecommendations.mode -eq 'ALL' -and $record.fingerprint -eq (Get-Fingerprint (Get-ActualRequest $actual -WithoutMaps))){$record.fingerprint=$actualFingerprint}
   if($actual.author.username -cne "ringlab_demo_$($b.owner)") {throw "Fixture owner mismatch: $($b.key)"}
   if($b.caseTime -and $record.caseTime -and $actual.createdAt -ne $record.caseTime){
@@ -276,7 +271,6 @@ foreach($b in $plan.builds){
     if($b.fixtureKind){$desired.title=$b.title;$desired.description=$b.description}
   } else {$desired=Get-Request $b $buildIds}
   $desiredFingerprint=Get-Fingerprint $desired
-  # Remix origin is immutable in BuildService.edit. Never claim that refresh adds provenance.
   $desired.remixedFromBuildId=if($actual.remixedFrom){$actual.remixedFrom.id}else{$null}
   $desiredFingerprint=Get-Fingerprint $desired
   $actions+=[pscustomobject]@{key=$b.key;action=if($desiredFingerprint -eq $actualFingerprint){'retain'}else{'update'};reason='trusted managed record';id=$actual.id;before=$actualFingerprint}
@@ -285,7 +279,6 @@ if($ProfessorDemoOnly){
   foreach($action in @($actions|Where-Object action -eq 'add')){$action.action='conflict';$action.reason='professor fixture refresh never creates missing records'}
 }
 if($OptimizerDemoOnly){
-  # Existing manual edits are never replaced by this narrowly scoped operation.
   foreach($action in @($actions|Where-Object action -eq 'update')){
     $action.action='conflict';$action.reason='optimizer template already exists; retain its selections and manual edits'
   }
@@ -309,7 +302,6 @@ if(!$Apply){
   return [pscustomobject]@{plan=$plan;actions=$actions}
 }
 
-# Compare the API identities with the proven local database before any mutation.
 $sql="select json_build_object('builds',(select coalesce(json_agg(b),'[]') from builds b),'gadgets',(select coalesce(json_agg(g),'[]') from build_gadgets g),'votes',(select coalesce(json_agg(v),'[]') from votes v),'comments',(select coalesce(json_agg(c),'[]') from comments c));"
 $beforeJson=& docker compose -f $database.compose exec -T postgres psql -U ringlab -d $database.name -Atc $sql
 if($LASTEXITCODE -ne 0){throw 'Could not read the verified local database before apply.'}
@@ -363,7 +355,6 @@ foreach($b in $plan.builds){
     }
     Save-State $state
   } else {$preserveEngagement=$false}
-  # Keep publication/timestamp guards out of the existing content fingerprint contract.
   if($action.action -eq 'add'){$request.visibility='PUBLIC';$actual=Invoke-RingLabApi POST '/builds' $request $sessions[$b.owner].token}else{if(!$Refresh -and !$NormalizeControlledFixtures){continue};$request.expectedUpdatedAt=$current.updatedAt;$actual=Invoke-RingLabApi PUT "/builds/$($action.id)" $request $sessions[$b.owner].token}
   $buildIds[$b.key]=[string]$actual.id;$fingerprint=Get-Fingerprint (Get-ActualRequest $actual)
   $storedCaseTime=if($action.action -eq 'add'){$null}else{$previous.caseTime}

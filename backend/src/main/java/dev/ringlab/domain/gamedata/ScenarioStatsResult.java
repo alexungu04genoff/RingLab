@@ -13,7 +13,6 @@ public record ScenarioStatsResult(PassiveStatsResult passive, BaseStats adjustme
   }
   public ScenarioStatsResult { effects = List.copyOf(effects); }
 
-  /** Only report the assumption when both effects survived the interaction policy. */
   public List<ScenarioAssumption> assumptions() {
     var applied = effects.stream().filter(e -> e.status() == Status.ACTIVE_AND_APPLIED).toList();
     for (int i = 0; i < applied.size(); i++) for (int j = i + 1; j < applied.size(); j++) {

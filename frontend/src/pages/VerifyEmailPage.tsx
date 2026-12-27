@@ -5,7 +5,6 @@ import { api, json } from "../shared/api/api";
 export function VerifyEmailPage() {
   const [params, setParams] = useSearchParams();
   const token = params.get("token");
-  // StrictMode replays effects; share the request, but subscribe separately each time.
   const attempts = useRef(new Map<string, Promise<unknown>>());
   const clearedAfterSuccess = useRef(false);
   const [state, setState] = useState<"verifying" | "success" | "error">("verifying");

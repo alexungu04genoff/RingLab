@@ -7,7 +7,6 @@ import dev.ringlab.domain.gamedata.importing.GameDataSet;
 import java.nio.file.Path;
 import java.util.Optional;
 
-/** Unit-test facts come from the canonical CSVs; the frozen oracle remains independent. */
 public final class RuleFixtures {
   public static final GameDataSet DATA = new GameDataCsvReader().read(Path.of("../game-data"));
   private static final GadgetRuleSnapshot SNAPSHOT = DATA.ruleSets().getFirst().snapshot(DATA.versions().stream()

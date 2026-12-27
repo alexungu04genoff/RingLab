@@ -11,7 +11,6 @@ import java.util.Base64;
 import java.util.Comparator;
 import java.util.Map;
 
-/** Supplies an ephemeral RSA key pair to the packaged application process. */
 public class JwtKeysTestResource implements QuarkusTestResourceLifecycleManager {
   private Path directory;
 

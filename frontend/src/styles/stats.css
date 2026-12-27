@@ -1,4 +1,3 @@
-/* The same nullable stat block is used for catalog, preview and comparisons. */
 .base-stats { margin-block: 1rem; }
 .base-stats h3 { margin-bottom: .35rem; }
 .base-stats > .muted { margin: 0 0 .75rem; }

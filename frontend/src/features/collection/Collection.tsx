@@ -40,7 +40,6 @@ export function CollectionProvider({ children }: { children: ReactNode }) {
   const live = useRef(key); live.current = key;
   const sequence = useRef(0);
   const pending = useRef(false);
-  // Updated before refresh resolves, so Apply never waits for a React render to see a real change.
   const revision = useRef(0);
   const confirmed = useRef<CollectionSnapshot | null>(null);
   const inFlight = useRef<{ key: string; sequence: number; promise: Promise<CollectionSnapshot> } | null>(null);
@@ -85,7 +84,6 @@ export function CollectionProvider({ children }: { children: ReactNode }) {
     if (user && !loading && !sessionError) void refresh().catch(() => {});
     return () => { sequence.current++; };
   }, [key, loading, sessionError]);
-  // Refresh private presentation after another tab/device changes the account's collection.
   useEffect(() => {
     const focus = () => { if (!pending.current && user) void refresh().catch(() => {}); };
     window.addEventListener("focus", focus);

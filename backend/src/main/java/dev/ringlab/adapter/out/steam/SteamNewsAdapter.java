@@ -42,7 +42,6 @@ public class SteamNewsAdapter implements GameNewsRepository {
         try {
           news.add(newsItem(items.get(index)));
         } catch (IllegalArgumentException | java.time.DateTimeException invalid) {
-          // Upstream exception messages can contain URLs or response content.
           log.warnf("Skipped malformed Steam news item at position %d (%s)",
               index + 1, invalid.getClass().getSimpleName());
         }

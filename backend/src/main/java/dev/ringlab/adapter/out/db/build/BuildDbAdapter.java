@@ -38,7 +38,6 @@ public class BuildDbAdapter implements BuildRepository {
 
   public Optional<Build> findForUpdate(UUID id) {
     var entity = em.find(BuildDbEntity.class, id, jakarta.persistence.LockModeType.PESSIMISTIC_WRITE);
-    // Refresh an entity that may already have been read earlier in this transaction.
     if (entity != null) em.refresh(entity, jakarta.persistence.LockModeType.PESSIMISTIC_WRITE);
     return Optional.ofNullable(mapper.toDomain(entity));
   }
@@ -72,7 +71,6 @@ public class BuildDbAdapter implements BuildRepository {
     if (filter.visibility() != null)
       predicates.add(criteriaBuilder.equal(build.get("visibility"), filter.visibility()));
     if (filter.mapId() != null) {
-      // Set-based predicates never multiply candidate rows, counts or pagination.
       var selected = criteriaBuilder.isMember(filter.mapId(), build.<java.util.Set<UUID>>get("recommendedMapIds"));
       predicates.add(filter.includeAllMaps()
           ? criteriaBuilder.or(selected, criteriaBuilder.isEmpty(build.get("recommendedMapIds")))

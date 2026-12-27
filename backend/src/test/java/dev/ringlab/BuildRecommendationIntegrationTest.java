@@ -37,7 +37,7 @@ class BuildRecommendationIntegrationTest {
         post(token, body).statusCode(200).body("alreadyBest", equalTo(true)).body("currentStats", notNullValue());
       }
       var token = VerifiedUserFixture.createToken(em);
-      var plate = List.of(PassiveGadgetRules.id(52), PassiveGadgetRules.id(22)); // passive + utility
+      var plate = List.of(PassiveGadgetRules.id(52), PassiveGadgetRules.id(22));
       var current = empty(); current.put("gadgetIds", plate);
       var body = configured(mode, "SPEED", current, empty());
       Map<String,Object> found = post(token, body).statusCode(200).body("outcome", equalTo("ESTABLISHED"))

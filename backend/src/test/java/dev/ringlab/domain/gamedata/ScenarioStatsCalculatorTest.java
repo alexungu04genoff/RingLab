@@ -31,7 +31,6 @@ class ScenarioStatsCalculatorTest {
   private ScenarioContext form(ScenarioContext.VehicleForm form) { return new ScenarioContext(null,form,null,null,null); }
 
   @Test void everyReviewedLapBonusUsesTheSourceValueAndExactLap() {
-    // SEGA 1.4.1 + Yoshister current table: ordinary +20; super +60, every stat.
     int[][] cases = {{45,1,20},{47,1,60},{46,3,20},{48,3,60}};
     for (int[] fixture : cases) {
       var baseline = passive(id(fixture[0]));
@@ -48,7 +47,6 @@ class ScenarioStatsCalculatorTest {
   }
 
   @Test void everyTransformationRuleUsesFormNotMapsOrMachineType() {
-    // SEGA + original/builder mode rows: +20 to all five, no accumulation.
     for (int gadget : new int[]{15,17,18}) {
       for (var form : ScenarioContext.VehicleForm.values()) {
         boolean matches = gadget == 15 ? form == ScenarioContext.VehicleForm.WATER
@@ -60,7 +58,6 @@ class ScenarioStatsCalculatorTest {
   }
 
   @Test void regularRingEngineIsFixedAtPositiveHeldRingsNotAnAccumulatingCounter() {
-    // Yoshister row 58 / builder gadget_099 burning row: fixed +12, not +rings.
     for (int rings : new int[]{0,1,50,100,999}) {
       var result = ScenarioStatsCalculator.calculate(dev.ringlab.importing.RuleFixtures.snapshot(), passive(ScenarioGadgetRules.RING_ENGINE),
           new ScenarioContext(null,null,rings,null,null));
@@ -100,7 +97,6 @@ class ScenarioStatsCalculatorTest {
       assertNull(result.total());assertEquals(BASE,result.knownSubtotal());
       assertTrue(result.effects().stream().allMatch(e->e.status()==UNSUPPORTED && e.adjustment()==null));
     }
-    // Non-stat effects can coexist, and opposite-lap bonuses never overlap.
     var exclusive=ScenarioStatsCalculator.calculate(dev.ringlab.importing.RuleFixtures.snapshot(), passive(id(45),id(46),id(2)),new ScenarioContext(1,null,null,true,null));
     assertEquals(points(78,85,49,74,54),exclusive.total());
   }

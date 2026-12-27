@@ -41,7 +41,6 @@ public class PassiveStatsService implements PassiveStatsUseCase {
         parts.get(front),parts.get(rear),parts.get(tire),machines,gadgets,true);
   }
 
-  /** One catalog load per page; base contributions remain batched once per version. */
   public Map<UUID, PassiveStatsResult> buildPage(List<Build> builds) {
     if (builds.isEmpty()) return Map.of();
     var bases = base.buildPage(builds);
@@ -63,7 +62,6 @@ public class PassiveStatsService implements PassiveStatsUseCase {
     return Map.copyOf(result);
   }
 
-  /** Reused by snapshot exports with already resolved catalog metadata. */
   public static PassiveStatsResult resolved(GadgetRuleSnapshot rules, BaseStatsBreakdown base, GameVersion patch, Racer racer,
       MachinePart front, MachinePart rear, MachinePart tire, Map<UUID, Machine> machines,
       List<Gadget> gadgets, boolean validGadgets) {

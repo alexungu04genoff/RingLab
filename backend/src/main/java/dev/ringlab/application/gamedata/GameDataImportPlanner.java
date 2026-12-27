@@ -32,7 +32,6 @@ final class GameDataImportPlanner {
       String label = labels.get(snapshot.versionId()).value().version();
       if (oldVersions.containsKey(snapshot.versionId())) {
         var old = oldSnapshots.get(snapshot.versionId());
-        // DB readers include empty snapshots too; absence is still an existing, published version.
         published("versions/" + label + "/racer-stats.csv", old == null ? List.of() : old.racers(), snapshot.racers(), unsafe);
         published("versions/" + label + "/machine-part-stats.csv", old == null ? List.of() : old.parts(), snapshot.parts(), unsafe);
       } else {

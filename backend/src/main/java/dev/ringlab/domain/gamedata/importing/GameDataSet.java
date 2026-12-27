@@ -4,7 +4,6 @@ import dev.ringlab.domain.gamedata.*;
 import java.util.List;
 import java.util.UUID;
 
-/** Complete supplied catalog; each version has an independent, explicit snapshot. */
 public record GameDataSet(List<CatalogRow<Racer>> racers, List<CatalogRow<Machine>> machines,
     List<CatalogRow<MachinePart>> parts, List<CatalogRow<Gadget>> gadgets,
     List<CatalogRow<RaceMap>> maps, List<CatalogRow<GameVersion>> versions,
@@ -20,7 +19,6 @@ public record GameDataSet(List<CatalogRow<Racer>> racers, List<CatalogRow<Machin
     ruleSets = List.copyOf(ruleSets);
   }
 
-  /** Catalog-only datasets remain valid; rules are an explicit optional version bundle. */
   public GameDataSet(List<CatalogRow<Racer>> racers, List<CatalogRow<Machine>> machines,
       List<CatalogRow<MachinePart>> parts, List<CatalogRow<Gadget>> gadgets,
       List<CatalogRow<RaceMap>> maps, List<CatalogRow<GameVersion>> versions, List<VersionStats> snapshots) {

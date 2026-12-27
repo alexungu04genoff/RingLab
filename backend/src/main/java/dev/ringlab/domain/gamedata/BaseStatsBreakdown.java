@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/** Pure character/machine breakdown from an already resolved version's contributions. */
 public record BaseStatsBreakdown(BaseStats total, BaseStats character, BaseStats machine) {
   public static final BaseStatsBreakdown UNKNOWN =
       new BaseStatsBreakdown(BaseStats.UNKNOWN, BaseStats.UNKNOWN, BaseStats.UNKNOWN);

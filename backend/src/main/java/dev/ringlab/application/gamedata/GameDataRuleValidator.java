@@ -7,7 +7,6 @@ import java.net.URI;
 import java.util.*;
 import java.util.function.Function;
 
-/** Validates the relational rule bundle without interpreting race conditions or arithmetic. */
 final class GameDataRuleValidator {
   void validate(GameDataSet data, List<String> errors) {
     var versions = new HashSet<UUID>();
@@ -36,7 +35,6 @@ final class GameDataRuleValidator {
         if (r.kind() != GadgetEffectRule.Kind.PASSIVE && (!zero(r.matching()) || !zero(r.nonMatching())
             || r.subject() != GadgetEffectRule.Subject.ANY || r.stackingGroup() != null))
           errors.add(row.problem("kind", r.kind(), "Non-passive effects require zero vectors, ANY subject and no stacking group"));
-        // Preserve the historical CSV label contract; this metadata no longer grants arithmetic permission.
         if (r.stackingGroup() != null && !("machine-tuners".equals(r.stackingGroup())
             && PassiveGadgetRules.reviewedNumeric(r) && r.subject() == GadgetEffectRule.Subject.MACHINE
             && java.util.stream.IntStream.rangeClosed(52,61).anyMatch(n -> PassiveGadgetRules.id(n).equals(r.gadgetId()))))

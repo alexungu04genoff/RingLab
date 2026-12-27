@@ -28,7 +28,6 @@ public record Build(
     recommendedMapIds = Set.copyOf(recommendedMapIds);
   }
 
-  /** Existing fixture/generator callers describe public builds. */
   public Build(UUID id, String title, String description, UUID authorId, UUID racerId,
       UUID frontPartId, UUID rearPartId, UUID tirePartId, UUID gameVersionId,
       UUID remixedFromBuildId, List<UUID> gadgetIds, Set<UUID> recommendedMapIds,
@@ -38,7 +37,6 @@ public record Build(
         BuildVisibility.PUBLIC, createdAt);
   }
 
-  /** Existing fixture/generator callers default to no map-specific preference. */
   public Build(UUID id, String title, String description, UUID authorId, UUID racerId,
       UUID frontPartId, UUID rearPartId, UUID tirePartId, UUID gameVersionId,
       UUID remixedFromBuildId, List<UUID> gadgetIds, Instant createdAt, Instant updatedAt) {

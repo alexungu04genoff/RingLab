@@ -243,7 +243,6 @@ public abstract class ApiContract {
     return new Account(r.path("token"), r.path("user.id"), name, email);
   }
 
-  // Authentication setup uses the real HTTP/mail/verification boundary, also in the packaged app.
   private void registerAndVerify(String name, String email, String password) {
         request(null)
             .body(Map.of("username", name, "email", email, "password", password))

@@ -26,7 +26,6 @@ public final class ImportFixture {
 
   public static GameDataSet empty() { return new GameDataSet(List.of(), List.of(), List.of(), List.of(), List.of(), List.of(), List.of()); }
 
-  /** Readable test edits without a production builder or mutable catalog model. */
   public static final class Edit {
     public final List<CatalogRow<Racer>> racers;
     public final List<CatalogRow<Machine>> machines;

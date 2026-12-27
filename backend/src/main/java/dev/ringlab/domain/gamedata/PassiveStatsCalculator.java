@@ -6,7 +6,6 @@ import static dev.ringlab.domain.gamedata.PassiveStatsResult.Coverage.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Pure arithmetic over reviewed rules. No ranking, map, race-state or persistence inputs. */
 public final class PassiveStatsCalculator {
   private PassiveStatsCalculator() {}
   public static final String ARITHMETIC_NOTE = "Passive policy " + PassiveGadgetRules.POLICY + " ("

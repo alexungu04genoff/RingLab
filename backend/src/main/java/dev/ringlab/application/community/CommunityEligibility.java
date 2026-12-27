@@ -7,7 +7,6 @@ import dev.ringlab.domain.build.GadgetPlate;
 import dev.ringlab.domain.gamedata.*;
 import java.util.*;
 
-/** Validates the parts and gadgets of a published setup before it enters the Top 3. */
 public final class CommunityEligibility {
   private CommunityEligibility() {}
 

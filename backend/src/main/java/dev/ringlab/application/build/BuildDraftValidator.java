@@ -17,7 +17,6 @@ import java.util.List;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 
-/** Validates publishable drafts; ownership and remix provenance belong to the use case. */
 @ApplicationScoped
 @RequiredArgsConstructor
 public class BuildDraftValidator {
@@ -35,7 +34,7 @@ public class BuildDraftValidator {
   }
 
   private void validateMaps(List<UUID> ids) {
-    if (ids == null) return; // Omitted: create defaults to All, edit preserves the saved set.
+    if (ids == null) return;
     if (ids.stream().anyMatch(java.util.Objects::isNull))
       throw new ValidationException("Map IDs must not contain null", "recommendedMapIds");
     if (new HashSet<>(ids).size() != ids.size())

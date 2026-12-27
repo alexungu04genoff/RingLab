@@ -7,7 +7,6 @@ function Assert-True($Condition,[string]$Message){if(!$Condition){throw $Message
 function Assert-Fails([scriptblock]$Action,[string]$Message){$failed=$false;try{&$Action|Out-Null}catch{$failed=$true};Assert-True $failed $Message}
 function New-Id([int]$Number){'00000000-0000-4000-8000-'+$Number.ToString('000000000000')}
 
-# Independent fixture: it is deliberately not derived from planner output.
 $racers=@(
   [pscustomobject]@{id=New-Id 1;name='Sonic the Hedgehog'},
   [pscustomobject]@{id=New-Id 2;name='Amy Rose'},

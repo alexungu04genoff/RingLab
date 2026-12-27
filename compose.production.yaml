@@ -7,7 +7,6 @@ x-logging: &logging
     max-file: "3"
 
 services:
-  # Explicit one-shot command only. Never started by the normal deployment.
   game-data:
     profiles: [tools]
     image: ${BACKEND_IMAGE:?Set the backend image tag or digest}

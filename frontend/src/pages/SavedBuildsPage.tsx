@@ -47,7 +47,6 @@ export function SavedBuildsPage() {
       setParams(next, { replace: true });
     }
   }, [result.data, page, params, setParams]);
-  // Reconcile deletions/edits made elsewhere when revisiting the page.
   useEffect(() => {
     const reload = () => setRefresh(value => value + 1);
     window.addEventListener("focus", reload);

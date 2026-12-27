@@ -1,4 +1,3 @@
-/* Keep this import order: later files contain intentional responsive and feature overrides. */
 @import "./tokens.css";
 @import "./base.css";
 @import "./layout.css";

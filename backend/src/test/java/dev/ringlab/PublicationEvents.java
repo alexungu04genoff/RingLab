@@ -6,7 +6,6 @@ import java.lang.reflect.Proxy;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Records the only CDI Event operation used by the build application service. */
 public final class PublicationEvents {
   public final List<BuildPublicationChanged> fired = new ArrayList<>();
 

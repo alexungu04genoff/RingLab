@@ -27,7 +27,6 @@ public class ScenarioStatsRestResource {
   public record Control(UUID gadgetId, ScenarioEffectRule.Field field, boolean statEffect) {}
   public record Controls(String supportedVersion, List<Control> controls) {}
 
-  /** Describes relevant inputs without duplicating numerical rules in the browser. */
   @GET @Path("scenario-rules")
   public Controls controls() {
     var rules = service.rules();

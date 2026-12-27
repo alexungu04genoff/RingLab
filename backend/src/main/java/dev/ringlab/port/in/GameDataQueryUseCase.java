@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-/** Typed catalog facts for catalog pages and response enrichment. */
 public interface GameDataQueryUseCase {
   List<RaceMap> listRaceMaps();
   List<GameVersion> listGameVersions();

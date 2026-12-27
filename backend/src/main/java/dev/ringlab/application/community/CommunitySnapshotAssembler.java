@@ -17,7 +17,6 @@ import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-/** Resolves eligible snapshot entries with lookups reused only within one selection. */
 final class CommunitySnapshotAssembler {
   private final BuildRepository builds;
   private final UserRepository users;

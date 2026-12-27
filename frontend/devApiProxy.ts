@@ -1,5 +1,3 @@
-// Only public application routes may pass through the development/preview server.
-// Fixture tooling connects directly to Quarkus; a proxy would hide its real peer.
 export function isPublicApiRequest(url: string): boolean {
   const path = url.split("?")[0];
   if (!path.startsWith("/api/") || /[%\\;]/.test(path)) return false;

@@ -4,7 +4,6 @@ import dev.ringlab.domain.gamedata.*;
 import java.util.List;
 import java.util.UUID;
 
-/** Evaluates reviewed passive stats only; never loads facts or searches. */
 final class RecommendationStatsEvaluator {
   private static final BaseStatsBreakdown ZERO = new BaseStatsBreakdown(BaseStats.ZERO, BaseStats.ZERO, BaseStats.ZERO);
   private final RecommendationCatalog catalog;

@@ -13,7 +13,6 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 
-/** Read-only catalog resolution. No build, ownership or recommendation mutation dependencies. */
 @ApplicationScoped
 @RequiredArgsConstructor
 public class ScenarioStatsService implements ScenarioStatsUseCase {
@@ -31,7 +30,6 @@ public class ScenarioStatsService implements ScenarioStatsUseCase {
     if (ids == null || ids.size() > 6 || ids.stream().anyMatch(Objects::isNull)
         || new HashSet<>(ids).size() != ids.size())
       throw new ValidationException("Select distinct gadget IDs (at most six)");
-    // One gadget catalog read regardless of the selected count; reuse the passive domain pipeline.
     var catalog = index(game.listGadgets(), Gadget::id);
     var gadgets = ids.stream().map(id -> {
       var gadget = catalog.get(id);

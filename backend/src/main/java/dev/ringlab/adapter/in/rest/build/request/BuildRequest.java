@@ -11,7 +11,6 @@ import jakarta.validation.constraints.Size;
 import java.util.List;
 import java.util.UUID;
 
-/** Setter presence distinguishes omitted recommendations from explicit JSON null/empty. */
 public class BuildRequest {
   @NotBlank @Size(max = 120) public String title;
   @NotNull @Size(max = 10000) public String description;

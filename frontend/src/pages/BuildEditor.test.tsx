@@ -302,7 +302,6 @@ it("keeps gadget search local to selection and clears it for another draft", asy
   fireEvent.change(search, { target: { value: "Second" } });
   expect(screen.queryByRole("checkbox", { name: /First gadget/ })).toBeNull();
   fireEvent.click(screen.getByRole("checkbox", { name: /Second gadget/ }));
-  // A selection change must not reset the section's search.
   expect((search as HTMLInputElement).value).toBe("Second");
   await act(async () => { await router.navigate("/builds/B/edit"); });
   await waitFor(() => expect((screen.getByLabelText("Build title") as HTMLInputElement).value).toBe(buildB.title));

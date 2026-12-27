@@ -5,7 +5,6 @@ import dev.ringlab.port.in.ImportGameDataUseCase;
 import dev.ringlab.port.out.GameDataImportRepository;
 import java.util.List;
 
-/** Explicit command use case; never registered as an application startup observer. */
 public final class GameDataImportService implements ImportGameDataUseCase {
   private final GameDataImportRepository repository;
   private final GameDataSetValidator validator = new GameDataSetValidator();

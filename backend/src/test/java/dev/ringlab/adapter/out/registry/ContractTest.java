@@ -16,7 +16,6 @@ class ContractTest {
     private static final PublicationContract CONTRACT = new PublicationContract();
     static byte[] baselineBytes() throws Exception { return Files.readAllBytes(Path.of("src/test/resources/registry/baseline-v1.json")); }
     static ObjectNode baseline() throws Exception { return (ObjectNode)parse(baselineBytes()); }
-    /** Test fixture builder only. Production consumer cannot seal or publish data. */
     static Publication seal(JsonNode dataset, long revision, Publication.Publisher publisher, String summary, Instant at) {
         ObjectNode p = MAPPER.createObjectNode(); p.put("schemaVersion", "1.0.0").put("revision", revision);
         if (revision == 1) p.putNull("parentRevision"); else p.put("parentRevision", revision - 1);
@@ -106,7 +105,6 @@ class ContractTest {
         var gap = ((ArrayNode)snapshot.get("missingMachineParts")).remove(0);
         ObjectNode unknownRow = MAPPER.createObjectNode(); unknownRow.set("machinePartId", gap.get("machinePartId")); unknownRow.set("provenance", gap.get("provenance"));
         ObjectNode stats = unknownRow.putObject("stats"); for (String field : java.util.List.of("speed", "acceleration", "handling", "power", "boost")) stats.putNull(field);
-        // Gap provenance has a different factual field mapping; use an explicit unknown claim for this synthetic row.
         ObjectNode provenance = unknownRow.putObject("provenance"); provenance.put("status", "UNKNOWN").put("mapping", "INCOMPLETE").put("note", "Synthetic unknown row"); provenance.putArray("claims");
         ((ArrayNode)snapshot.get("machineParts")).add(unknownRow);
         Publication p = ContractTest.seal(dataset, 1, new Publication.Publisher("00000000-0000-0000-0000-000000000001", "Test"), "Explicit unknown row", Instant.parse("2026-10-12T01:00:00Z"));

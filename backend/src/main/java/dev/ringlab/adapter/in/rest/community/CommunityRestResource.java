@@ -36,7 +36,6 @@ public class CommunityRestResource {
       var body = TopBuildsResponse.from(snapshot, urls, snapshots);
       builder = Response.ok(discord ? DiscordTopBuildsFormatter.format(body) : body);
     }
-    // Revalidate on each request so browser/CDN TTL never adds to the server snapshot lifetime.
     return builder.tag(tag).header("Cache-Control", "public, no-cache, must-revalidate").build();
   }
 }

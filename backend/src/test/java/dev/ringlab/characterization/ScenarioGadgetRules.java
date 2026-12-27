@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
-/** Exact scope, identity mapping and combination limits: docs/scenario-preview-evidence.md. */
 public final class ScenarioGadgetRules {
   public static final String VERSION = "1.4.1";
   public static final String RULESET = "crossworlds-1.4.1-scenario-2026-10-01.1";
@@ -27,7 +26,6 @@ public final class ScenarioGadgetRules {
           "The successful landing boost is active. Its speed and duration are not five-stat points.", SOURCES),
       new ScenarioEffectRule(id(4), "other-0", "Finish-line invincibility", FINISH_ZONE, null,
           "Invincibility applies within 300 metres of the finish. It adds no five-stat points.", SOURCES));
-  // These reviewed conditional effects are utility-only. Future identities default to unknown.
   private static final Set<UUID> UTILITY = Set.of(id(1),id(3),id(11),id(12),id(13),id(16),id(20),
       id(23),id(27),id(29),id(31),id(32),id(34),id(36),id(37),id(38),id(43),id(49),id(62),
       UUID.fromString("b3002fe1-32a2-5a06-8c07-64d0511811ad"),
@@ -47,7 +45,6 @@ public final class ScenarioGadgetRules {
   public static boolean unsupportedMayAffectStats(UUID gadget, String effect) {
     return !UTILITY.contains(gadget) && !(gadget.equals(id(17)) && effect.equals("other-1"));
   }
-  /** User-approved modeling assumption, not verified game behavior. Applies only to this effect pair. */
   public static boolean assumedAdditivePair(UUID first, String firstEffect, UUID second, String secondEffect) {
     if (!"other-0".equals(firstEffect) || !"other-0".equals(secondEffect)) return false;
     return (first.equals(id(45)) && second.equals(id(15)))

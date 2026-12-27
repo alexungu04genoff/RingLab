@@ -20,7 +20,6 @@ import jakarta.ws.rs.core.MediaType;
 import java.net.InetAddress;
 import java.util.List;
 
-/** Loopback-only development fixture entry point; it is not present in production builds. */
 @Path("/api/dev-fixtures/demo-accounts")
 @Consumes(MediaType.APPLICATION_JSON)
 @Produces(MediaType.APPLICATION_JSON)

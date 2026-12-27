@@ -64,7 +64,6 @@ class RegistryComparisonIntegrationTest {
       assertEquals(0, result.proposedAdditions()); assertEquals(1, rollbacks.get()); assertTrue(queries.get() >= 13);
       assertEquals(before, repository.read(), "All catalog, stat and rule rows must remain unchanged");
       assertEquals(CatalogFingerprint.snapshot(before), result.databaseFingerprint());
-      // PostgreSQL itself enforces the safety boundary, not only the Java observer.
       try (var c = isolated.getConnection()) {
         c.setReadOnly(true); c.setAutoCommit(false);
         var exception = assertThrows(SQLException.class, () -> { try (var s = c.createStatement()) { s.executeUpdate("UPDATE racers SET name=name"); } });

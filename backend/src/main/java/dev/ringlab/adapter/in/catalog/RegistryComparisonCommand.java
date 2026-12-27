@@ -7,7 +7,6 @@ import dev.ringlab.port.in.CompareRegistryUseCase;
 import java.io.*;
 import java.nio.file.*;
 
-/** Writes a local review artifact only; no APPLY option or approval token exists here. */
 public final class RegistryComparisonCommand {
   private final CompareRegistryUseCase comparisons;
   public RegistryComparisonCommand(CompareRegistryUseCase comparisons) { this.comparisons = comparisons; }
@@ -23,7 +22,6 @@ public final class RegistryComparisonCommand {
       var result = comparisons.compareLatest();
       if (result.isEmpty()) { out.println("NO_PUBLICATIONS: Registry is empty. No database reads or writes performed."); return 0; }
       var comparison = result.orElseThrow(); var verified = comparison.registry(); var publication = verified.publication();
-      // Serialize before opening the destination. CREATE_NEW protects existing reports, including concurrent writers.
       byte[] json = new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT)
           .writeValueAsBytes(new Report("READ_ONLY_COMPARISON", 0, comparison.assessment(), comparison));
       Files.write(report, json, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE);

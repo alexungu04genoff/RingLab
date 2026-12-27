@@ -20,7 +20,6 @@ export const useSavedBuilds = () => useContext(Context);
 export function SavedBuildsProvider({ children }: { children: ReactNode }) {
   const { user } = useAuth();
   const generation = currentSessionGeneration();
-  // Remount private consumers as well as the store; no old page or status can flash for a new actor.
   return <SessionSavedBuilds key={`${user?.id ?? "anonymous"}:${generation}`} authenticated={!!user} generation={generation}>
     {children}
   </SessionSavedBuilds>;

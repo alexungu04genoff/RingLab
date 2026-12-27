@@ -7,12 +7,9 @@ import java.util.*;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Frozen main 5655220 oracle. Never update its tables/calculators to match new imported facts. */
 class RuleFactsParityTest {
   private static final List<Gadget> GADGETS = new GameDataCsvReader().read(Path.of("../game-data"))
       .gadgets().stream().map(r -> r.value())
-      // Phase 5B adds identities outside this frozen 79-gadget characterization.
-      // Phase5bCatalogTest independently checks every new classification.
       .filter(g -> !g.id().toString().startsWith("84000000-")).toList();
   private static final BaseStats KNOWN = PassiveGadgetRules.points(60, 50, 40, 30, 20);
   private static final List<RacingType> TYPES = Arrays.asList(null, RacingType.SPEED,
@@ -42,8 +39,6 @@ class RuleFactsParityTest {
     passive(KNOWN, "1.4.1", null, null, List.of(), true);
   }
 
-  // Overlapping passive pairs deliberately changed in additive-v1. ClosedPassiveAdditiveTest
-  // checks every legal subset against independent canonical-vector sums; frozen tables stay intact.
 
   @Test void every_scenario_condition_and_utility_classification_matches_for_true_false_and_unknown() {
     for (var gadget : GADGETS) for (var context : contexts())
@@ -79,7 +74,6 @@ class RuleFactsParityTest {
     var base = new BaseStatsBreakdown(total, BaseStats.ZERO, BaseStats.ZERO);
     var newPassive = dev.ringlab.domain.gamedata.PassiveStatsCalculator.calculate(dev.ringlab.importing.RuleFixtures.snapshot(), base, version,
         RacingType.ACCELERATION, RacingType.ACCELERATION, gadgets, valid);
-    // Feed both scenario policies the same passive result: only the passive model changed.
     assertEquals(ScenarioStatsCalculator.calculate(newPassive, context),
         dev.ringlab.domain.gamedata.ScenarioStatsCalculator.calculate(dev.ringlab.importing.RuleFixtures.snapshot(), newPassive, context),
         () -> gadgets.stream().map(Gadget::name).toList() + " " + context);

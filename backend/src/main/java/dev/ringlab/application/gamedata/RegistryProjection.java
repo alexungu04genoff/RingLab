@@ -11,7 +11,6 @@ import java.time.LocalDate;
 import java.util.*;
 import java.util.function.Function;
 
-/** Projects only representable facts for comparison; the report retains the full original publication. */
 final class RegistryProjection {
   record Projection(GameDataSet data, List<String> incompatible, List<Observation> observations) {}
   private final List<String> incompatible = new ArrayList<>();

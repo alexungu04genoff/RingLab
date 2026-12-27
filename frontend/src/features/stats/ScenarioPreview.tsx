@@ -52,8 +52,6 @@ export function ScenarioPreview({ selections }: { selections: Selection[] }) {
 }
 
 function CustomScenario({ selections }: { selections: Selection[] }) {
-  // An unmatched form ID intentionally detaches these ephemeral controls from an
-  // enclosing build editor form: invalid preview input must never block saving.
   const detachedFormId = useId();
   const [context, setContext] = useState<ScenarioContext>(unspecified);
   const [catalog, setCatalog] = useState<ScenarioRulesCatalog>();
@@ -108,7 +106,6 @@ function CustomScenario({ selections }: { selections: Selection[] }) {
 }
 
 function ScenarioRequests({ selections, context }: { selections: Selection[]; context: ScenarioContext }) {
-  // Serialize only calculation inputs. No titles, maps, ownership, build ID or remix provenance enter the API.
   const requests = JSON.stringify(selections.map(({ selection: s }) => ({
     gameVersionId: s.gameVersionId || null, racerId: s.racerId || null, frontPartId: s.frontPartId || null,
     rearPartId: s.rearPartId || null, tirePartId: s.tirePartId || null, gadgetIds: s.gadgetIds, scenario: context,
@@ -126,14 +123,12 @@ function ScenarioRequests({ selections, context }: { selections: Selection[]; co
     return () => controller.abort();
   }, [requests, retry, valid]);
   if (!valid) return <p role="alert">Use whole numbers: rings held 0–999 and metres to finish 0–50,000.</p>;
-  // Hide obsolete results in the render before effect cleanup, even if fetch ignores abort.
   if (state?.key !== requests || state.retry !== retry) return <p role="status">Calculating scenario preview…</p>;
   const conditions = [context.lap != null && `Lap ${context.lap}`,
     context.vehicleForm && context.vehicleForm[0] + context.vehicleForm.slice(1).toLowerCase(),
     context.ringsHeld != null && `${context.ringsHeld} rings held`,
     context.landingBoostActive != null && (context.landingBoostActive ? "Landing boost active" : "Landing boost inactive"),
     context.distanceToFinish != null && `${context.distanceToFinish} m to finish`].filter(Boolean);
-  // Keep both comparison columns on the same visual scale, including raw values above 100.
   const maximum = Math.max(100, ...state.results.flatMap(result => result.status === "fulfilled"
     ? statNames.flatMap(stat => [result.value.passive.base[stat] ?? 0, result.value.passive.adjusted[stat] ?? 0,
       result.value.knownSubtotal[stat] ?? 0, result.value.total?.[stat] ?? 0]) : []));

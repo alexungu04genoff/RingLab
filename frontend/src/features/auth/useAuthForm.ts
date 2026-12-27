@@ -4,7 +4,6 @@ import { api, currentSessionGeneration, json } from "../../shared/api/api";
 import { useAuth } from "./auth";
 import type { Session } from "../../shared/types";
 
-/** Owns auth submissions; the page owns labels and layout. */
 export function useAuthForm(register: boolean) {
   const [error, setError] = useState("");
   const [registeredEmail, setRegisteredEmail] = useState("");

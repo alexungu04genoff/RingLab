@@ -74,7 +74,7 @@ it("ages the real snapshot, retains the exact time on demand, and cleans up its 
   expect(container.querySelector("time")!.dateTime).toBe(timestamp);
   expect(screen.getByText(`Snapshot taken ${new Date(timestamp).toLocaleString()}`)).toBeTruthy();
   act(() => { vi.advanceTimersByTime(60_000); });
-  rerender(<SnapshotTime timestamp={timestamp} />); // Same cached snapshot, fresh render.
+  rerender(<SnapshotTime timestamp={timestamp} />);
   expect(screen.getByText("Updated 4 minutes ago")).toBeTruthy();
   expect(vi.getTimerCount()).toBe(1);
   rerender(<SnapshotTime timestamp="invalid" />);

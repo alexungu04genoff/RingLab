@@ -105,7 +105,7 @@ class PasswordResetServiceTest {
     }, Duration.ofMinutes(30), Duration.ZERO, "http://localhost:5173");
     var failure = assertThrows(ExternalServiceUnavailableException.class, () -> service.request(account.email()));
     assertEquals("Password reset email delivery failed", failure.getMessage());
-    assertNull(failure.getCause()); // Actual rollback is covered against PostgreSQL.
+    assertNull(failure.getCause());
   }
 
   @Test void unsafeLifetimesFailConfiguration() {

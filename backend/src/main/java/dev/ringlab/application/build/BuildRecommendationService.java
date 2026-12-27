@@ -20,7 +20,6 @@ public class BuildRecommendationService implements BuildRecommendationUseCase {
   private final CollectionService collection;
   private final Semaphore calculations = new Semaphore(2);
 
-  // Keep the search outside the database transactions that load its inputs.
   @Override
   @Transactional(Transactional.TxType.NOT_SUPPORTED)
   public RecommendationResult recommend(UUID actor, RecommendationRequest request) {

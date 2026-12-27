@@ -9,7 +9,6 @@ import java.time.Instant;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 
-/** Creates passwordless accounts inside the sign-in service's transaction. */
 @ApplicationScoped
 @RequiredArgsConstructor
 public class ExternalAccountRegistration {

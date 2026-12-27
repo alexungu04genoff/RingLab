@@ -8,7 +8,6 @@ import static dev.ringlab.domain.gamedata.PassiveStatsResult.Coverage.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Pure arithmetic over reviewed rules. No ranking, map, race-state or persistence inputs. */
 public final class PassiveStatsCalculator {
   private PassiveStatsCalculator() {}
   public static final String ARITHMETIC_NOTE = "Known passive stat-point arithmetic; effective in-game caps are not established. Race-time effects are excluded.";
@@ -53,9 +52,6 @@ public final class PassiveStatsCalculator {
       }
     }
 
-    // Independent stat adjustments do not stack with one another. Only overlapping
-    // modifiers need a supported stacking group or an explicitly reviewed pair. All machine tuners use additive
-    // stat points, including penalties that offset another tuner's bonus.
     var applied = effects.stream().filter(e -> e.status() == APPLIED).toList();
     if (applied.size() > 1) {
       for (int i = 0; i < effects.size(); i++) {

@@ -6,7 +6,6 @@ import java.io.Reader;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Strict comma CSV: quoted fields, escaped quotes, CRLF/LF, and UTF-8 BOM. */
 final class CsvRecords {
   record Record(int line, List<String> fields) {}
 

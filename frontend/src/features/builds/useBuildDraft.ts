@@ -11,7 +11,6 @@ const emptyDraft = (): BuildDraft => ({
 
 function draftFromBuild(build: Build): BuildDraft {
   return {
-    // An incomplete/legacy edit response must never silently publish a private build.
     visibility: build.visibility ?? "PRIVATE",
     expectedUpdatedAt: build.updatedAt,
     title: build.title,
@@ -34,7 +33,6 @@ export function draftFromRemix(build: Build): BuildDraft {
     title: `Remix of ${build.title}`, remixedFromBuildId: build.id };
 }
 
-/** Loads an owned edit or an accessible remix; route changes always start a fresh draft. */
 export function useBuildDraft({ id, remixSourceId, userId }: {
   id?: string;
   remixSourceId: string | null;

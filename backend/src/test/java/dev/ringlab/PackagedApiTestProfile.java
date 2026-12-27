@@ -4,7 +4,6 @@ import io.quarkus.test.junit.QuarkusTestProfile;
 import java.nio.file.Path;
 import java.util.Map;
 
-/** Disables Quarkus's generated test keys before packaged-test augmentation. */
 public class PackagedApiTestProfile implements QuarkusTestProfile {
   @Override
   public Map<String, String> getConfigOverrides() {

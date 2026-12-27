@@ -1,6 +1,5 @@
 package dev.ringlab.domain.gamedata;
 
-/** A snapshot chosen by the player, never inferred from a build or a recommended map. */
 public record ScenarioContext(Integer lap, VehicleForm vehicleForm, Integer ringsHeld,
     Boolean landingBoostActive, Integer distanceToFinish) {
   public enum VehicleForm { NORMAL, WATER, FLIGHT }

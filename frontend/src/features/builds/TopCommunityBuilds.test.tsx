@@ -106,7 +106,6 @@ it("keeps displayed winners and paginated exclusions together when winners chang
   expect(screen.getAllByText(build.title)).toHaveLength(1);
   expect(screen.getAllByText(challenger.title)).toHaveLength(1);
   top = () => Promise.resolve({ ...snapshot, items: [{ ...snapshot.items[0], build: challenger }] });
-  // Changing the lower query must still exclude the displayed old winner, despite server changes.
   await act(async () => { await router.navigate("/?sort=score"); });
   await screen.findByText("1 builds");
   expect(screen.getAllByText(build.title)).toHaveLength(1);

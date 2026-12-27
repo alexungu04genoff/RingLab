@@ -494,7 +494,6 @@
   opacity: 1;
   transform: translateY(0);
 }
-/* Anchor card tooltips to the row so later gadgets cannot widen the page. */
 .build-card .tags {
   position: relative;
   justify-content: flex-start;

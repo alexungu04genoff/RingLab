@@ -6,7 +6,6 @@ import dev.ringlab.domain.gamedata.*;
 import java.math.BigDecimal;
 import java.util.*;
 
-/** Small-catalog oracle: Cartesian products and bit masks, with no production search/comparator calls. */
 final class RecommendationExhaustiveOracle {
   record Winner(BuildSelection selection, BaseStats stats) {}
 
@@ -35,7 +34,6 @@ final class RecommendationExhaustiveOracle {
           if (stats != null) population.add(new Winner(selection, stats));
         }
     }
-    // Intentionally materialize and filter directly: no production traversal, bounds or stages.
     if (request.mode() == RecommendationMode.BALANCED) {
       for (var stat : request.priorities()) {
         if (request.balanced().ignored().contains(stat) || population.isEmpty()) continue;

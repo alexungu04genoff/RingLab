@@ -1,8 +1,3 @@
-"""Generate the ignored, offline gadget artwork review sheet from canonical CSVs.
-
-Run: python scripts/gadget-review.py
-No catalog files or artwork are modified. Output embeds local bytes for easy review.
-"""
 import base64
 import csv
 import html

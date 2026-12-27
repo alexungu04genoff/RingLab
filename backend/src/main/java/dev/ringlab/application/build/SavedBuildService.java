@@ -29,7 +29,6 @@ public class SavedBuildService implements SavedBuildUseCase {
 
   @Transactional
   public void remove(UUID actor, UUID buildId) {
-    // Preserve idempotent removal without distinguishing hidden and unknown source IDs.
     if (builds.findForUpdate(buildId).filter(BuildAccessPolicy::publiclyReadable).isPresent())
       saved.remove(actor, buildId);
   }

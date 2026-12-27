@@ -3,7 +3,6 @@ import { SelectionItem } from "./RecommendationSelections";
 import type { RecommendationCatalog, RecommendationSelection, RecommendationRequest } from "./recommendation";
 import type { BuildDraft, RacingType } from "../../shared/types";
 
-/** Selections remain visible even when kept; an incomplete draft has no Current column. */
 export function RecommendationSelectionComparison({ reference, selected, locks, catalog, machineType, showCurrent, gadgetScope }: {
   reference: BuildDraft; selected: RecommendationSelection; locks: RecommendationSelection;
   catalog: RecommendationCatalog; machineType: RacingType | null; showCurrent: boolean; gadgetScope: NonNullable<RecommendationRequest["gadgetScope"]>;

@@ -13,7 +13,6 @@ import org.hibernate.SessionFactory;
 import org.hibernate.stat.Statistics;
 import org.junit.jupiter.api.Test;
 
-/** Explicitly invoked benchmark, never included in the ordinary Surefire suite. */
 @QuarkusTest
 class BuildPageStatsBenchmark {
   private static final UUID AUTHOR = UUID.fromString("abc00000-0000-0000-0000-000000000001");
@@ -58,7 +57,7 @@ class BuildPageStatsBenchmark {
       });
       System.out.println("PAGE_STATS,mode,scenario,http_stats,http_total,racer_map_queries,part_map_queries,list_sql,total_sql,median_sequential_ms");
       for (String scenario : List.of("one-patch", "mixed-patch", "missing-versionless")) {
-        acquire(scenario, enriched, statistics); // One unrecorded warm-up per scenario.
+        acquire(scenario, enriched, statistics);
         List<Measurement> measurements = new ArrayList<>();
         for (int i = 0; i < 3; i++) measurements.add(acquire(scenario, enriched, statistics));
         measurements.sort(Comparator.comparingLong(Measurement::nanos));

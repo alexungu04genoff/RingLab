@@ -21,7 +21,6 @@ export function mapSummary(recommendations: MapRecommendations, maxNames = 5) {
   return maps.slice(0, maxNames).map(map => map.name).join(", ") + extra;
 }
 
-/** All is an unspecified preference, never the empty selected set or the entire catalog. */
 export function compareMapRecommendations(left: MapRecommendations, right: MapRecommendations) {
   const leftIds = new Set(left.maps.map(map => map.id));
   const rightIds = new Set(right.maps.map(map => map.id));

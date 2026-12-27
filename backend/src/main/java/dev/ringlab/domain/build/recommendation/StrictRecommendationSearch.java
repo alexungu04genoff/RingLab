@@ -5,7 +5,6 @@ import java.util.*;
 import static dev.ringlab.domain.build.recommendation.RecommendationCandidateOrder.IDS;
 import dev.ringlab.domain.build.recommendation.RecommendationCandidateOrder.Candidate;
 
-/** Strict separability reduction: best part per slot and best racer per type, then gadget subsets. */
 final class StrictRecommendationSearch {
   private final RecommendationCatalog catalog;
   private final RecommendationRequest request;
@@ -27,7 +26,6 @@ final class StrictRecommendationSearch {
     this.restrictions = restrictions;
   }
 
-  /** False means legal parts exist but a required slot has no complete base contribution. */
   boolean search(RecommendationCandidates.Choices choices) {
     var current = request.current();
     UUID front = bestComponent(choices.fronts(), catalog.partStats(), current.frontPartId());

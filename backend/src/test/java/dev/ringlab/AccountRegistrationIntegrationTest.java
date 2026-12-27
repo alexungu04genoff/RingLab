@@ -51,7 +51,6 @@ class AccountRegistrationIntegrationTest {
     public void sendVerification(String email, String url) {
       calls++;
       transactionStatus = transactions.getTransactionStatus();
-      // A fresh transaction must see both rows before the sender is invoked.
       committedAccountsWithToken = QuarkusTransaction.requiringNew().call(() -> ((Number)
           em.createNativeQuery("select count(*) from users u join email_verification_tokens t on t.user_id=u.id where u.email=:email")
               .setParameter("email", email).getSingleResult()).longValue());
@@ -102,7 +101,6 @@ class AccountRegistrationIntegrationTest {
     resend().statusCode(503);
     assertCommittedBeforeDelivery();
     verify(original).statusCode(400);
-    // Delivery failed, but the newly committed link remains valid if the user receives it.
     verify(sender.token()).statusCode(200);
     assertLoginWorks();
   }

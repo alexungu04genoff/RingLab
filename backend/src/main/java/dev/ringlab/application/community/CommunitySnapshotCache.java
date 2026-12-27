@@ -13,7 +13,6 @@ import java.time.Instant;
 import java.util.function.Supplier;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 
-/** One entry per application instance. Failures never replace a successful snapshot. */
 @ApplicationScoped
 public class CommunitySnapshotCache implements CommunityUseCase {
   private final Supplier<CommunitySnapshot> loader;
@@ -42,7 +41,7 @@ public class CommunitySnapshotCache implements CommunityUseCase {
   public synchronized CommunitySnapshot get() {
     var startedAt = clock.instant();
     if (snapshot == null || !startedAt.isBefore(expiresAt)) {
-      var loaded = loader.get(); // Transaction has committed before publishing the snapshot.
+      var loaded = loader.get();
       snapshot = loaded;
       expiresAt = startedAt.plus(lifetime);
     }

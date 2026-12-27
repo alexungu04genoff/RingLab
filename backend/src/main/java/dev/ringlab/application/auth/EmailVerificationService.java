@@ -52,7 +52,6 @@ public class EmailVerificationService {
         .map(user -> issueVerification(user, Instant.now()));
   }
 
-  /** Registration calls this inside its transaction so account and token are saved together. */
   VerificationEmail issueVerification(User user, Instant now) {
     String rawToken = newToken();
     tokens.replace(new EmailVerificationToken(

@@ -23,7 +23,6 @@ export function useLoad<T>(path: string, refresh = 0): {
       });
     return () => controller.abort();
   }, [path, refresh]);
-  // Do not show the previous query's items/totals during the render before its effect runs.
   const current = result.path === path && result.refresh === refresh
     ? result : { data: undefined, headers: undefined, error: "", loading: !!path };
   return { data: current.data, headers: current.headers, error: current.error, loading: current.loading };

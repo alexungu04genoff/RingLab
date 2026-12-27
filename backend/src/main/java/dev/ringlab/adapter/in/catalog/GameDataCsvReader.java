@@ -14,7 +14,6 @@ import java.time.format.DateTimeParseException;
 import java.util.*;
 import java.util.function.Function;
 
-/** External syntax only. Cross-record rules are validated by the input use case. */
 public final class GameDataCsvReader {
   public GameDataSet read(Path root) {
     var errors = new ArrayList<String>();

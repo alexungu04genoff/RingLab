@@ -41,7 +41,6 @@ class CommunityApiIntegrationTest {
       builds.edit(winner.id(), winner.authorId(), publicDraft);
     }
     assertNotEquals(snapshot.revision(), cache.get().revision());
-    // Identical score and publication chronology restore this fixture's eligibility/ranking.
     assertTrue(cache.get().items().stream().anyMatch(item -> item.build().id().equals(winner.id())));
   }
 

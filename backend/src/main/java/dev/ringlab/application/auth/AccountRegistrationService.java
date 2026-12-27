@@ -8,7 +8,6 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 
-/** Keeps verification delivery outside the registration/resend database transactions. */
 @ApplicationScoped
 public class AccountRegistrationService implements AccountRegistrationUseCase {
   private final AuthService accounts;

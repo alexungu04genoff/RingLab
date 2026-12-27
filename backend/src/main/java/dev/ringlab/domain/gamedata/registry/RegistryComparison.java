@@ -2,7 +2,6 @@ package dev.ringlab.domain.gamedata.registry;
 
 import java.util.List;
 
-/** Review artifact, not an activation plan. The complete publication retains every unmapped distinction. */
 public record RegistryComparison(VerifiedRegistryPublication registry, String databaseFingerprint,
     String projectionFingerprint, List<String> databaseVersions, List<String> changes,
     List<String> protectedChanges, List<String> incompatibleMappings, List<Observation> observations,

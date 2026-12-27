@@ -3,7 +3,6 @@ import { isExcluded, useCollection, type CollectionCategory } from "./Collection
 import { gadgetArtworkById } from "./gadgetArtwork";
 import type { Racer, Machine, Gadget } from "../../shared/types";
 
-/** Adds catalog fallbacks and current collection ownership to generic artwork. */
 export function CollectionArtwork({ item, compact = false, portrait = false, category }: {
   item: Racer | Machine | Gadget;
   compact?: boolean;

@@ -5,7 +5,6 @@ import dev.ringlab.adapter.out.db.gamedata.GameDataImportDbAdapter;
 import dev.ringlab.application.gamedata.GameDataImportService;
 import org.postgresql.ds.PGSimpleDataSource;
 
-/** Composition root for the one-shot command. Does not boot Quarkus or run Flyway. */
 public final class GameDataImportMain {
   private GameDataImportMain() {}
 

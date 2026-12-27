@@ -40,7 +40,7 @@ class GameDataImportServiceTest {
     assertTrue(plan.changes().stream().anyMatch(change -> change.contains("acquisition_kind")));
     assertTrue(plan.changes().stream().anyMatch(change -> change.contains("acquisition_label")));
     service.apply(edit.build(), plan.approvalToken());
-    repository.current = edit.build(); // The recording fake does not implement database writes.
+    repository.current = edit.build();
     assertEquals(0, service.plan(edit.build()).updateCount());
     assertEquals(gadget, repository.read().gadgets().getFirst().value());
   }

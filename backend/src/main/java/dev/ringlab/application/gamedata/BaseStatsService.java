@@ -49,7 +49,6 @@ public class BaseStatsService implements BaseStatsUseCase {
     return contributions.size() == expectedParts ? BaseStats.sum(contributions) : BaseStats.UNKNOWN;
   }
 
-  /** No selected version means no calculation and no fallback to the latest patch. */
   public BaseStats build(UUID version, UUID racer, UUID front, UUID rear, UUID tire) {
     return buildBreakdown(version, racer, front, rear, tire).total();
   }
@@ -66,7 +65,6 @@ public class BaseStatsService implements BaseStatsUseCase {
     return BaseStatsBreakdown.calculate(racer, front, rear, tire, racers, parts);
   }
 
-  /** Draft previews expose the subtotal of selected components instead of hiding it until every slot is filled. */
   public BaseStatsBreakdown draftBreakdown(UUID version, UUID racer, UUID front, UUID rear, UUID tire) {
     if (version != null) requireVersion(version);
     if (racer != null && game.findRacer(racer).isEmpty()) throw NotFoundException.missing("Racer");
@@ -83,8 +81,6 @@ public class BaseStatsService implements BaseStatsUseCase {
     return new BaseStatsBreakdown(BaseStats.sum(List.of(character, machine)), character, machine);
   }
 
-  /** Enrich only an already selected page of persisted builds. Its references are held
-   * by the builds and constrained by foreign keys; do not look them up again per card. */
   public Map<UUID, BaseStatsBreakdown> buildPage(List<Build> builds) {
     Map<UUID, Map<UUID, BaseStats>> racersByVersion = new HashMap<>();
     Map<UUID, Map<UUID, BaseStats>> partsByVersion = new HashMap<>();

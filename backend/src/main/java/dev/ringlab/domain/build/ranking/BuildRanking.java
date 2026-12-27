@@ -22,7 +22,6 @@ public final class BuildRanking {
     return comparator(sort, summaries, releaseDates, true);
   }
 
-  /** Community chronology uses first publication; the owner's garage uses creation. */
   public static Comparator<Candidate> comparator(
       BuildSort sort, Map<UUID, VoteSummary> summaries, Map<UUID, LocalDate> releaseDates,
       boolean publicationChronology) {

@@ -113,7 +113,6 @@ it("toggles duplicate appearances by ID without conflating identical titles", as
     : previous(path, options));
   open();
   const buttons = await screen.findAllByRole("button", { name: "Compare Top build" });
-  // Wait for the independently loaded Top 3 and page to both settle.
   await screen.findByRole("region", { name: "Top 3 community builds" });
   await act(async () => {});
   expect(screen.getAllByRole("button", { name: "Compare Top build" })).toHaveLength(3);

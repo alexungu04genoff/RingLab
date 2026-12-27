@@ -48,7 +48,6 @@ export function unsupportedGadgetsLast(gadgets: readonly Gadget[], rules?: Gadge
   return [...otherGadgets, ...unsupported];
 }
 
-/** Guidance only: eligibility and complete passive evaluation remain authoritative on the server. */
 export function unsupportedGadgetGuidance(selected: string[], locked: string[], scope: "KEEP_CURRENT" | "OPTIMIZE_UNLOCKED",
   gadgets: Gadget[], rules?: GadgetRulesCatalog) {
   const unsupported = selected.filter(id => gadgetEffectKinds(id, rules).includes("UNSUPPORTED"));

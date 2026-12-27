@@ -61,7 +61,6 @@ class BalancedSolverTest {
       assertEquals(0,new BigDecimal(floor[i]).compareTo(stages.get(i).threshold()));
       assertEquals(5-i,stages.get(i).candidatesBefore()); assertEquals(4-i,stages.get(i).candidatesAfter());
     }
-    // Presentation changes cannot change thresholds or the numerical winner.
     assertEquals(result.selection(),f.solve(f.request(f.current(),ORDER.subList(0,4),"5","10","25","50")).selection());
   }
 
@@ -212,7 +211,6 @@ class BalancedSolverTest {
       assertEquals(s.recommendedStats(),z.recommendedStats(),"zero vector "+trial);
       assertEquals(s.selection(),z.selection(),"zero convenience "+trial);
       assertEquals(RecommendationExhaustiveOracle.solve(f.catalog(),zero,owned).selection(),z.selection());
-      // Reverse every catalog's input order; maxima, counts and the winner must be identical.
       f.racers=reversed(f.racers); f.parts=reversed(f.parts); f.gadgets=reversed(f.gadgets);
       var reordered=new BuildRecommendationSolver(f.catalog(),request,BUDGET,owned).solve();
       assertEquals(actual.selection(),reordered.selection()); assertEquals(actual.balanced(),reordered.balanced());

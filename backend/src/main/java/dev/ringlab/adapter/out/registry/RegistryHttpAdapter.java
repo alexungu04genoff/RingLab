@@ -13,7 +13,6 @@ import java.util.concurrent.Flow;
 import static dev.ringlab.adapter.out.registry.CanonicalJson.*;
 import static dev.ringlab.domain.gamedata.registry.RegistryException.Code.*;
 
-/** Explicit operator client, never a CDI bean. Only a fully verified pair enters the bounded memory cache. */
 public final class RegistryHttpAdapter implements RegistryPublicationSource {
   private final URI base;
   private final Duration timeout;
@@ -58,7 +57,6 @@ public final class RegistryHttpAdapter implements RegistryPublicationSource {
       if (cached != null && metadata.revision() < cached.revision())
         throw failure(INVALID_PUBLICATION, "Latest Registry revision regressed within this comparison session.");
       String priorPubTag = cached != null && cached.revision() == metadata.revision() ? pubTag(cached) : null;
-      // Never fetch "latest" data: head changes cannot mix metadata with another revision.
       var response = get("/api/v1/publications/" + metadata.revision(), priorPubTag, maxBytes);
       Publication publication;
       if (response.statusCode() == 304) {

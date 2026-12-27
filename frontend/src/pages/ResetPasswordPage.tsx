@@ -9,7 +9,6 @@ export function ResetPasswordPage() {
   const [params] = useSearchParams();
   const location = useLocation();
   const navigate = useNavigate();
-  // Read the link without persisting it; replace the history entry after consumption.
   const token = params.get("token") ?? "";
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(location.state?.passwordResetComplete === true);

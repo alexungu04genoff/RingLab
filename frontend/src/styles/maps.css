@@ -1,5 +1,3 @@
-
-/* Author-selected maps share one compact presentation across cards and pages. */
 .card-machine-badges { display: grid; grid-template-columns: max-content max-content;
   align-items: center; gap: 6px; width: max-content; max-width: 100%; }
 .map-control { display: inline-flex; align-items: center; justify-content: center;

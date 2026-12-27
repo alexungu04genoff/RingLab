@@ -8,7 +8,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-/** Adds a reviewed scenario layer to the existing passive result, without recomputing it. */
 public final class ScenarioStatsCalculator {
   private ScenarioStatsCalculator() {}
 
@@ -50,7 +49,6 @@ public final class ScenarioStatsCalculator {
       }
     }
 
-    // Snapshot the candidates before rejecting any, so saved order cannot change the outcome.
     var active = effects.stream().filter(e -> e.status() == ACTIVE_AND_APPLIED).toList();
     boolean unresolvedNumeric = effects.stream().anyMatch(e -> e.statEffect() && e.status() == UNSUPPORTED);
     boolean passiveModifier = passive.effects().stream().anyMatch(e -> e.status() == PassiveStatsResult.Status.APPLIED

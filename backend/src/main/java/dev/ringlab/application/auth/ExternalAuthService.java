@@ -45,8 +45,6 @@ public class ExternalAuthService implements ExternalAuthUseCase {
   }
 
   private User accountForEmailLink(User user, VerifiedExternalIdentity verified, String email) {
-    // Google controls Gmail addresses. A verified third-party email claim alone is insufficient.
-    // Requiring prior RingLab verification also avoids adopting an unverified local registration.
     if ("GOOGLE".equals(verified.provider()) && email.endsWith("@gmail.com")) {
       if (user.emailVerifiedAt() != null) return user;
       throw new AlreadyExistsException(

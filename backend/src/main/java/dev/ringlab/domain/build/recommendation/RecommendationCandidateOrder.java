@@ -3,7 +3,6 @@ package dev.ringlab.domain.build.recommendation;
 import dev.ringlab.domain.gamedata.BaseStats;
 import java.util.*;
 
-/** Active lexicographic comparison followed by the shared convenience ordering. */
 final class RecommendationCandidateOrder {
   record Candidate(BuildSelection selection, BaseStats stats) {}
   static final Comparator<UUID> IDS = Comparator.comparing(UUID::toString);

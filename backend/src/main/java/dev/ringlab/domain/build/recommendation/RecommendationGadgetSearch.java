@@ -7,7 +7,6 @@ import java.util.*;
 import java.util.function.BiConsumer;
 import static dev.ringlab.domain.build.recommendation.RecommendationCandidateOrder.IDS;
 
-/** Shared ordered gadget-subset traversal; each mode supplies its component evaluation. */
 final class RecommendationGadgetSearch {
   private final RecommendationCatalog catalog;
   private final RecommendationRequest request;
@@ -42,7 +41,6 @@ final class RecommendationGadgetSearch {
       if (request.locked().gadgetIds().contains(gadget.id()) || !GadgetPlate.canFit(Collections.singletonList(gadget.slotCost()))) continue;
       var alone = candidates.effects(type, List.of(gadget.id()));
       if (!alone.eligible()) continue;
-      // A gain in a lower-priority stat can break a tie.
       if (request.current().gadgetIds().contains(gadget.id())
           || StatPriority.compare(alone.adjustments(), PassiveGadgetRules.ZERO, List.of(StatPriority.values())) != 0)
         optional.add(gadget.id());
@@ -55,7 +53,6 @@ final class RecommendationGadgetSearch {
     budget.step();
     if (!candidates.fitsPlate(selected)) return;
     var effects = candidates.effects(racerType, selected);
-    // Adding gadgets cannot make an unsupported effect evaluable for these racing types.
     if (!effects.eligible()) return;
     visit.accept(ordered(selected), effects.adjustments());
     for (int index = start; index < optional.size(); index++) {

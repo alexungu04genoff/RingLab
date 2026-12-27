@@ -2,7 +2,6 @@ package dev.ringlab.domain.build.recommendation;
 
 import java.util.function.LongSupplier;
 
-/** One step is charged only after all limits pass; the deadline starts at solver construction. */
 final class RecommendationSearchBudget {
   private final BuildRecommendationSolver.Budget budget;
   private final LongSupplier clock;

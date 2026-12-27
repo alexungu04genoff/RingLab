@@ -17,7 +17,6 @@ public class PublicationContract {
 
     public PublicationContract() {
         var config = SchemaValidatorsConfig.builder().formatAssertionsEnabled(true).regularExpressionFactory(expression -> {
-            // Match the authoritative Python validator's Unicode whitespace semantics.
             String pattern = expression.replace("\\s", "[\\p{javaWhitespace}\\p{Z}\\x{85}]")
                     .replace("\\S", "[^\\p{javaWhitespace}\\p{Z}\\x{85}]");
             var compiled = java.util.regex.Pattern.compile(pattern);
@@ -29,7 +28,6 @@ public class PublicationContract {
 
     public Publication read(byte[] bytes) { return validate(parse(bytes), true); }
 
-    /** Validate the closed metadata envelope with the same schema and semantics as a publication. */
     public Publication.Metadata readMetadata(byte[] bytes) {
         JsonNode node = parse(bytes);
         require(node.isObject() && node.has("datasetFingerprint") && node.get("datasetFingerprint").isTextual()

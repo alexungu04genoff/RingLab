@@ -2,7 +2,6 @@ package dev.ringlab.domain.gamedata.importing;
 
 import java.util.List;
 
-/** Only explicitly approved inserts and presentation updates are in changes. */
 public record GameDataImportPlan(GameDataSet additions, GameDataSet updates,
     List<String> changes, List<String> unsafeChanges, String approvalToken) {
   public GameDataImportPlan {

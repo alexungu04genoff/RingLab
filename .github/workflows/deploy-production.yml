@@ -82,7 +82,6 @@ jobs:
           FRONTEND_IMAGE: ${{ steps.images.outputs.frontend }}
         run: |
           set -euo pipefail
-          # Only validated SHA/digest references enter the remote shell command.
           ssh -F /dev/null -i "$RUNNER_TEMP/ringlab-ssh/key" \
             -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
             -o UserKnownHostsFile="$RUNNER_TEMP/ringlab-ssh/known_hosts" \
