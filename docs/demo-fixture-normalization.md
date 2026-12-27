@@ -3,6 +3,11 @@
 Ownership is proven by manifest key, ID, expected author and managed-content fingerprint.
 Titles in this report describe presentation; they do not authorize writes.
 
+**Current policy.** The October run below records the title filter in effect
+at that time. [Top 3](community-top-builds.md#selection-and-eligibility) now
+ranks all valid public builds regardless of title. The labels in the ledger
+remain useful search terms.
+
 ## Single combined scenario loadout
 
 Stable key `feature-quick-v1`, build ID `8e5d36a4-9556-4350-aa3d-e37f17b00470`:
@@ -45,11 +50,10 @@ ephemeral preview; no build update is sent by scenario evaluation.
 
 The generator chooses teaching status from stable plan definitions, then proves
 row ownership using the manifest before updating. The public application has no
-fixture manifest or persisted fixture metadata. Its existing presentation-based
-Top 3 exclusion policy now recognizes `[Demo · <Feature>]` while retaining old
-prefix compatibility. No schema or file-system coupling was introduced. Public
-ranking arithmetic and ordinary Explore sorting are unchanged. The three former
-Top 3 teaching examples now belong to Ranking and are excluded from normal Top 3.
+fixture manifest or persisted fixture metadata. In October the Top 3 filter
+recognized both `[Demo · <Feature>]` and older prefixes. The 3 featured builds
+received the Ranking label, which excluded them from that snapshot. Ranking
+arithmetic and ordinary Explore sorting stayed the same.
 
 From the repository root:
 
@@ -63,10 +67,9 @@ rows, changes ordinary titles or rewrites existing engagement.
 The generator tests passed. Targeted Java tests
 `CommunityEligibilityTest,ScenarioStatsCalculatorTest` could not run because the
 offline `.tools/m2` cache lacks several current dependencies. No downloads or
-broader test command were attempted. With the normal configured Maven repository,
-run `mvn -f backend/pom.xml -Dtest=CommunityEligibilityTest,ScenarioStatsCalculatorTest test`,
-or run those two classes directly in IntelliJ. No full suite or frontend build
-was run for these fixture and backend policy changes.
+broader test command were attempted. No full suite or frontend build was run
+for these fixture and backend policy changes. Current selection tests are listed
+in the [Top 3 verification guide](community-top-builds.md#verification).
 
 ## Complete rename ledger
 
@@ -85,9 +88,7 @@ their first pages each returned 20 entries. Canonical Ranking and Scenario
 searches returned 22 and eight builds respectively.
 
 Normal Top 3 returned Amy Rose, my usual build; Big the Cat with a different
-setup; and Leonardo after work. None is in the controlled-key ledger. This
-changes the displayed winners because deliberate teaching examples are now
-excluded; the ranking formula itself is unchanged.
+setup; and Leonardo after work. None appeared in the controlled-key ledger.
 
 Live API checks independently calculated each individual effect from the shared
 rule vector, verified the unsupported combined state, and confirmed the build

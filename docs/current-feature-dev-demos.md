@@ -31,16 +31,16 @@ and 355 map associations**. These are desired plan totals, not a claim that the
 live database exactly matches them. Existing manual content and engagement are
 preserved, so actual totals may differ. There are 184 ordinary titles and 67
 labelled teaching examples, including 36 explicit controlled fixtures (19 ranking,
-6 comment-pagination, 8 scenario, 2 recommendation, 1 optimizer). The existing
-three deliberately promoted ranking examples now use the Ranking prefix and
-are excluded from normal Top 3 alongside the other teaching fixtures.
+6 comment-pagination, 8 scenario, 2 recommendation, 1 optimizer). Knuckles,
+Sonic and Proto Man keep their `[Demo · Ranking]` labels. Every valid public
+configuration competes for Top 3 under the same Wilson ranking, whatever its title.
 There are 52 racers, 203 mixed setups, 49 Boost builds without tires, 229 builds
 on 1.4.1 and 22 on older patches.
 
 ## Teaching loadouts
 
 New loadouts use the isolated `ringlab_demo_optimizer` account and the
-`[Demo · <Feature>]` convention recognized by the community Top 3 policy. They receive
+`[Demo · <Feature>]` convention so readers can find them by topic. They receive
 no votes/comments and contain no stored scenario, locks, solver result or
 ownership settings. The combined Starter/Sea Dog fixture demonstrates separate
 conditions and the honest unsupported overlap; other scenario loadouts isolate

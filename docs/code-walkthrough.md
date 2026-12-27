@@ -136,15 +136,15 @@ search across title/racer/source-machine/gadget names; it does not own ranking.
 Open [BuildRanking.comparator](../backend/src/main/java/dev/ringlab/domain/build/ranking/BuildRanking.java)
 and [WilsonScore.lowerBound](../backend/src/main/java/dev/ringlab/domain/build/ranking/WilsonScore.java).
 BEST_RATED uses full-precision Wilson, patch release date, fewer downvotes at zero
-Wilson, creation time, then UUID. The existing patch tie-breaker is preserved.
+Wilson, first publication time for public browsing, then UUID. My Builds uses creation time.
 
 Next open [CommunitySelectionService.select](../backend/src/main/java/dev/ringlab/application/community/CommunitySelectionService.java).
 It uses that same comparator, hydrates at most 50 candidates at a time, and stops
 after three eligible builds. [CommunitySnapshotAssembler](../backend/src/main/java/dev/ringlab/application/community/CommunitySnapshotAssembler.java)
 is created inside the selection transaction: `eligible` delegates to the existing
 `CommunityEligibility` policy, and `assemble` reuses author and per-version stats
-lookups. Missing hydration, controlled demos and invalid configurations are skipped;
-versionless/unknown-stat builds can remain eligible.
+lookups. Selection skips missing, private or structurally invalid builds. Public builds
+with unknown stats, no specified version or a demo label in the title can still qualify.
 
 [CommunitySnapshotCache.get](../backend/src/main/java/dev/ringlab/application/community/CommunitySnapshotCache.java)
 publishes only after `select()`'s REQUIRES_NEW transaction returns. It retains its

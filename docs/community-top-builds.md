@@ -48,13 +48,11 @@ lower bound; descending actual release date with unspecified versions last; at W
 fewer downvotes first; descending first-publication timestamp; ascending textual UUID. No separate ranking formula
 exists in the frontend, REST resource, database or Discord formatter.
 
-All public builds, racers, authors and patches in the current environment are candidates. Before
-taking three, skip titles beginning exactly (case sensitive, no trimming) with:
-`[Wilson Demo]`, `[Comment Demo]`, `[Pagination Demo]`, `[Compare Demo]`, `[Remix Demo]`,
-`[Machine Demo]`, `[Gadget Demo]`, `[Ownership Demo]`, `[Vote Demo]`, `[Version Demo]`, `[DEMO]`.
-These reserved fixture labels are centralized in `CommunityEligibility`; there is no existing
-persisted fixture designation. Ordinary titles containing “demo”, `ringlab_demo_*` authors,
-and unlabelled showcase builds are eligible. No one-per-author or one-per-racer rule exists.
+The selector considers all public builds across all patches and takes the first 3 that
+pass the checks below. It never inspects title text. A build titled
+`[Demo · Ranking] Knuckles, my weekend main` competes on exactly the same terms as
+`Knuckles, my weekend main`. This applies to every prefix, including legacy labels
+such as `[Wilson Demo]` and `[DEMO]`. A single author or racer can appear more than once.
 
 A selected build must reference an existing racer, valid FRONT and REAR parts, compatible source
 machine types, and the required TIRE (or no tire for Boost). Compatibility uses the existing
@@ -64,16 +62,16 @@ legacy unspecified patches are allowed and have unknown stats. Missing numerical
 disqualify a build. Checks never repair or write a legacy build. Catalog/DB failures propagate
 to the existing safe server-error mapper, rather than becoming an empty leaderboard.
 
-Normal `/api/builds` searches do not use the controlled-demo eligibility exclusions. Public Explore
-passes repeated `excludeId` parameters containing the displayed snapshot's winner IDs (at most
-three). The list endpoint removes those IDs before ranking, counting and pagination. A successful
-Top 3 refresh updates the exclusions and reloads the lower grid; filter/page changes retain the
+Public Explore sends the displayed winners' IDs to `/api/builds` in up to 3
+`excludeId` parameters. The list endpoint removes those IDs before ranking, counting
+and pagination. A successful Top 3 refresh updates the exclusions and reloads the
+lower grid. Filter and page changes retain the
 displayed snapshot's IDs even if the server cache expires. While the initial snapshot is pending
 or unavailable, browsing remains complete. Failed refreshes retain the previous snapshot and
 exclusions. Requests without exclusions remain complete. Existing callers can still use
 `excludeTop=true` to exclude the server's current winners; nonempty explicit IDs take precedence.
-Controlled demos remain searchable there. My Builds and API requests without exclusions
-remain complete. The dedicated showcase appears only on public Explore, above filters. Its fetch key
+A winning build appears only in the showcase even when it matches a search in the lower grid.
+My Builds remains complete. The dedicated showcase appears only on public Explore, above filters. Its fetch key
 never contains search parameters. Copy top 3 uses the snapshot currently displayed and performs no
 network request.
 

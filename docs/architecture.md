@@ -618,9 +618,9 @@ secret mounts, later deployment commands, backup and rollback limitations.
 JWT logout is client-side token disposal; a copied token lasts until its one-hour expiry. There is no refresh/revocation system. Curated/custom artwork, additional gadget compatibility rules, patch-aware costs and gadget-modified stats remain outside the implemented scope; current-cost Gadget Plate capacity validation and nullable versioned base-stat calculation are implemented.
 # Community showcase snapshot
 
-`application/community` selects up to three eligible builds with the existing domain Best Rated
-comparator and caches one immutable snapshot per process. Read-only eligibility reuses machine
-compatibility and Gadget Plate rules; controlled demo prefixes are excluded only here.
+`application/community` selects up to 3 valid public builds in domain Best Rated order
+and caches one immutable snapshot per process. Eligibility checks the racer, any specified
+patch, machine compatibility and Gadget Plate rules. Titles and demo labels play no role.
 `adapter/in/rest/community` composes existing public build/stats DTOs, constructs trusted public
 URLs, implements conditional GET and formats Discord payloads without posting them.
 `TopCommunityBuilds` loads this snapshot independently above Explore filters and supplies its stats
