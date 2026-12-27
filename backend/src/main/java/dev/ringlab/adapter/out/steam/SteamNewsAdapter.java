@@ -1,13 +1,14 @@
 package dev.ringlab.adapter.out.steam;
 
+import dev.ringlab.adapter.out.news.NewsItems;
 import dev.ringlab.application.ExternalServiceUnavailableException;
 import dev.ringlab.domain.news.GameNewsItem;
 import dev.ringlab.port.out.GameNewsRepository;
+import io.smallrye.common.annotation.Identifier;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.ProcessingException;
 import jakarta.ws.rs.WebApplicationException;
-import java.net.URI;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,6 +17,7 @@ import org.eclipse.microprofile.config.inject.ConfigProperty;
 import org.eclipse.microprofile.rest.client.inject.RestClient;
 
 @ApplicationScoped
+@Identifier("steam")
 @JBossLog
 public class SteamNewsAdapter implements GameNewsRepository {
   private final SteamNewsClient client;
@@ -58,12 +60,8 @@ public class SteamNewsAdapter implements GameNewsRepository {
   }
 
   private GameNewsItem newsItem(SteamNewsResponse.NewsItem item) {
-    if (item == null || item.gid() == null || item.title() == null || item.date() == null)
+    if (item == null || item.date() == null)
       throw new IllegalArgumentException("Incomplete news item");
-    URI url = URI.create(item.url() == null ? "" : item.url());
-    if (url.getHost() == null || !("https".equalsIgnoreCase(url.getScheme())
-        || "http".equalsIgnoreCase(url.getScheme())))
-      throw new IllegalArgumentException("Invalid news URL");
-    return new GameNewsItem(item.gid(), item.title(), item.url(), Instant.ofEpochSecond(item.date()));
+    return NewsItems.validate(new GameNewsItem(item.gid(), item.title(), item.url(), Instant.ofEpochSecond(item.date())));
   }
 }

@@ -10,6 +10,15 @@ vi.stubGlobal("window", { dispatchEvent: vi.fn() });
 const { api, ApiError, json, setToken } = await import("./api");
 
 describe("HTTP client contract", () => {
+  it("reports response headers separately from the unchanged JSON array", async () => {
+    const saved = "2026-09-10T10:00:00Z";
+    const fetch = vi.fn().mockResolvedValue(new Response("[]", { headers: { "X-News-Saved-At": saved } }));
+    vi.stubGlobal("fetch", fetch);
+    const onHeaders = vi.fn();
+    expect(await api("/news", { onHeaders })).toEqual([]);
+    expect(onHeaders.mock.calls[0][0].get("X-News-Saved-At")).toBe(saved);
+    expect(fetch.mock.calls[0][1]).not.toHaveProperty("onHeaders");
+  });
   beforeEach(() => {
     setToken(null);
     vi.clearAllMocks();

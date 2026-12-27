@@ -15,10 +15,13 @@ dev.ringlab/
     CommunitySnapshot.java          # detached boundary result
   port/out/
     {User,Build,SavedBuild,Collection,Comment,GameData,GameDataImport,GadgetRule,BaseStats,GameNews,Vote}Repository.java
+    GameNewsSnapshotWriter.java
   adapter/in/catalog/               # explicit CSV import command
   adapter/in/rest/{auth,build,collection,comment,community,gamedata,news,ratelimit,vote}/
     request/ and response/
-  adapter/out/db/{auth,build,comment,gamedata,vote}/
+  adapter/in/scheduler/
+  adapter/out/db/{auth,build,comment,gamedata,news,vote}/
+  adapter/out/news/
   adapter/out/steam/
   adapter/out/{google,mail}/
 ```
@@ -285,14 +288,24 @@ Application services own input validity as well as orchestration. AuthService va
 
 Outbound method documentation specifies literal search, any-part source-machine matching, comment/version ordering, vote absence/bulk-summary conventions and atomic replacement. UserDbAdapter translates only PostgreSQL uniqueness violations for the Flyway username/email constraints; unrelated failures reach the safe unexpected-error boundary.
 
-PostgreSQL adapters implement persistence ports; `SteamNewsAdapter` implements the outbound REST port `GameNewsRepository`. This demonstrates the same application boundary with two different infrastructure types. Steam HTTP details and JSON records stay in `adapter/out/steam`; the application only requests five latest domain news items.
+### News availability
+
+`GameNewsService` still calls `GameNewsRepository.latest(5)` and receives a `List<GameNewsItem>`. Both the Steam and database adapters implement that same read contract. The default binding is a decorator, `FallbackGameNewsRepository`, which also implements the port. It delegates to the qualified Steam adapter first, then to the qualified PostgreSQL adapter only on `ExternalServiceUnavailableException`. Persistence is a separate capability exposed through `GameNewsSnapshotWriter`. The two readers need no knowledge of one another.
 
 ```text
-React -> RingLab REST -> GameNewsService -> GameNewsRepository
-                                       <- SteamNewsAdapter -> Steam Web API
+NewsRestResource  ─┐
+                   ├─ GameNewsUseCase ─ GameNewsService ─ GameNewsRepository.latest(5)
+NewsRefreshJob    ─┘                                            │
+                                                  FallbackGameNewsRepository
+                                                    ├─ primary: SteamNewsAdapter
+                                                    └─ backup:  GameNewsSnapshotDbAdapter
 ```
 
-`GET /api/news` returns an array of `{id, title, url, publishedAt}` response DTOs. The typed Quarkus REST Client uses the public Steam News v2 endpoint, with configurable `STEAM_BASE_URL` and `STEAM_APP_ID` (default 2486820), 2-second connection and 3-second read timeouts. Network, HTTP, and malformed-response failures become a semantic external-service-unavailable error, which the REST mapper exposes as the safe 503 `News unavailable` response; logs omit external bodies. No retries, caching, persistence, or synchronization are used. Explore loads news independently and shows a secondary panel with titles, dates, and original links, stacking below builds on smaller screens. It omits article contents entirely, so HTML/BBCode is never rendered; empty and unavailable news leave build browsing usable.
+`GET /api/news` always returns the same array of `{id, title, url, publishedAt}` on success. A snapshot read emits a request notification. The REST adapter sets the optional `X-News-Saved-At` header so Explore can display the copy date separately from publication dates. The scheduler has no active REST observer. A missing or unreadable copy preserves the safe HTTP 503 `News unavailable` response. Every request retries the primary source first. Steam News v2 uses `STEAM_BASE_URL` and `STEAM_APP_ID` (default 2486820) with a 2 s connect timeout and a 3 s read timeout. Article links require access to their original hosts.
+
+The Quarkus job runs on startup and every 24 hours per running instance, with scheduling disabled in tests. It uses the same use case as the web request. Only nonempty, validated live results are saved. A successful empty list remains empty for that request and leaves the previous snapshot intact. PostgreSQL stores one ordered JSONB array per app ID in `game_news_snapshot` (V38). The timestamp records when the fetch began. A conditional upsert replaces older data when the list changes or on a new UTC day. Failed writes leave the live response usable. Failed refreshes never redate a saved list. There is no expiry. Both adapters enforce the same HTTP(S) link validation, and no article bodies are persisted.
+
+The [local outage walkthrough](prezentare/README.md#întreruperea-conexiunii-cu-steam) exercises both adapters without a production failure switch.
 
 `BuildAccessPolicy` centralizes PUBLIC reads, owner-private reads and owner mutation checks.
 `vote` and `comment` require a PUBLIC parent through BuildService; mutations lock the

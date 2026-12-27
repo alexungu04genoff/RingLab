@@ -21,11 +21,11 @@ const newsItem = {
   id: "1", title: "CrossWorlds update <b>today</b>",
   url: "https://store.steampowered.com/news/1", publishedAt: "2026-09-01T12:00:00Z",
 };
-let news = { data: [newsItem], error: "", loading: false };
+let news = { data: [newsItem], headers: new Headers(), error: "", loading: false };
 
 beforeEach(() => {
   vi.clearAllMocks();
-  news = { data: [newsItem], error: "", loading: false };
+  news = { data: [newsItem], headers: new Headers(), error: "", loading: false };
   vi.mocked(useLoad).mockImplementation((path: string) => {
     if (path === "/news") return news;
     if (path === "/game-versions") return {
@@ -46,13 +46,26 @@ function render(mine = false, entry = "/") {
 it("renders news titles as text with publication dates and original links", () => {
   const html = render();
   expect(html).toContain("Latest news");
+  expect(html).toContain("From Steam");
+  expect(html).not.toContain("Saved copy");
   expect(html).toContain("CrossWorlds update &lt;b&gt;today&lt;/b&gt;");
   expect(html).toContain('href="https://store.steampowered.com/news/1" target="_blank" rel="noreferrer"');
   expect(html).toContain('dateTime="2026-09-01T12:00:00Z"');
 });
 
+it("labels saved news separately from the publication date and keeps links available", () => {
+  news.headers.set("X-News-Saved-At", "2026-09-10T10:00:00Z");
+  const html = render();
+  expect(html).toContain("Saved copy");
+  expect(html).toContain("Steam unavailable");
+  expect(html).toContain('dateTime="2026-09-10T10:00:00Z"');
+  expect(html).toContain('dateTime="2026-09-01T12:00:00Z"');
+  expect(html).toContain('href="https://store.steampowered.com/news/1"');
+  expect(html).not.toContain("From Steam");
+});
+
 it.each(["empty", "unavailable", "loading"])("keeps Explore usable when news is %s", (state) => {
-  news = { data: [], error: state === "unavailable" ? "Upstream failed" : "", loading: state === "loading" };
+  news = { ...news, data: [], error: state === "unavailable" ? "Upstream failed" : "", loading: state === "loading" };
   const html = render();
   expect(html).toContain(state === "empty" ? "No news yet." : state === "loading" ? "Loading news…" : "News unavailable");
   expect(html).toContain("Community builds");

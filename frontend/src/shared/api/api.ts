@@ -25,9 +25,9 @@ export class ApiError extends Error {
 }
 export async function api<T>(
   path: string,
-  options: RequestInit & { anonymous?: boolean } = {},
+  options: RequestInit & { anonymous?: boolean; onHeaders?: (headers: Headers) => void } = {},
 ): Promise<T> {
-  const { anonymous = false, ...requestOptions } = options;
+  const { anonymous = false, onHeaders, ...requestOptions } = options;
   const headers = new Headers(options.headers);
   const requestGeneration = sessionGeneration;
   const requestToken = anonymous ? null : bearer;
@@ -60,6 +60,7 @@ export async function api<T>(
       typeof data?.field === "string" ? data.field : undefined,
     );
   }
+  onHeaders?.(response.headers);
   if (response.status === 204 || response.headers.get("content-length") === "0")
     return undefined as T;
   const text = await response.text();

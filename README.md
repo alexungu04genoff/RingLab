@@ -478,7 +478,7 @@ PostgreSQL returns all filtered build candidates and raw vote counts. Domain `Bu
 
 Build deletion atomically removes its votes, comments and gadget relations through database cascades. Remixes survive with their parent reference cleared. If a parent disappears during response assembly, optional `remixedFrom` is null; a missing requested build still returns 404. These lifecycle and query guarantees are documented on the outbound ports and covered by `RepositoryContractIntegrationTest`.
 
-`GET /api/news` returns the latest Steam news items. Explore loads these independently from build browsing.
+`GET /api/news` requests up to five Steam headlines. On a Steam failure it returns the last saved PostgreSQL snapshot with the same JSON structure and an `X-News-Saved-At` response header, or HTTP 503 if no usable snapshot exists. Explore labels saved news separately. A [daily refresh](docs/architecture.md#news-availability) also runs without page visits.
 
 Build request:
 

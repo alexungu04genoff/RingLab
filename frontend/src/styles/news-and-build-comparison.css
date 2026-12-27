@@ -38,7 +38,15 @@
   font-size: 14px;
   line-height: 1.5;
 }
-.latest-news time {
+.news-snapshot {
+  margin: 4px 0 12px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-selected);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.latest-news li time {
   display: block;
   margin-top: 6px;
   font-size: 11px;
