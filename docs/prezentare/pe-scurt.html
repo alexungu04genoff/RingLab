@@ -49,7 +49,11 @@ dialog video { display:block; width:100%; aspect-ratio:16/9; max-height:78dvh; b
 dialog p { padding:0 1.2em; font-family:var(--sans) }
 body:has(dialog[open]) { overflow:hidden }
 .variants { padding:.28em 1em; margin:1em 0; border-left:3px solid var(--green) }
-.variants p { margin:.14em 0 }
+.variants p { margin:.14em 0; display:flex; gap:.68em }
+.variants p::before { font:600 .85em/1.94 var(--sans); color:var(--green) }
+.variants p:nth-child(1)::before { content:"A" }
+.variants p:nth-child(2)::before { content:"B" }
+.variants p:nth-child(3)::before { content:"C" }
 .relation,.hex { display:grid; align-items:center; text-align:center; font-size:18px; line-height:1.4; margin:1.3em auto; color:var(--ink) }
 .relation { grid-template-columns:1fr .44fr 1.4fr .44fr 1fr }
 .relation>div,.gate,.sources>div { padding:.63em .35em; border:1px solid #9aafaf; border-radius:4px }
@@ -87,29 +91,78 @@ figure div span { font-size:.87em }
   .sources:after { content:""; height:.87em; position:absolute; left:50%; bottom:calc(100% + .85em); border-left:1.5px solid var(--green) }
   .sources>div { display:flex; flex-direction:column; justify-content:center }
 }
+button.enlarge { padding:0; display:block; width:100%; background:none; cursor:zoom-in }
+.api img { display:block; width:100%; height:auto }
+#photo { width:min(96vw,1500px); max-height:96dvh }
+#photo img { display:block; width:100%; max-height:83dvh; object-fit:contain; cursor:zoom-in }
+#photo header { position:sticky; top:0; background:#0f1f29 }
+#photo .pan { overflow:auto; max-height:83dvh; background:white }
+#photo .wide { min-width:1180px; width:165%; max-height:none; cursor:zoom-out }
+.choice-plot,.pruning { font:16px/1.35 var(--sans); font-variant-numeric:tabular-nums; margin:1.55em auto; break-inside:avoid }
+.choice-plot { border-block:1px solid var(--rule); padding:1.05em 0 }
+.tolerance { display:flex; gap:1em; flex-wrap:wrap; align-items:center; margin-bottom:1.25em }
+.tolerance label { font-weight:600 }
+.tolerance input { flex:1; min-width:100px; accent-color:var(--green) }
+.tolerance output { font-weight:700; color:var(--green); min-width:2.4em }
+.tolerance button { padding:.35em .6em; border:1px solid #8eaca4; border-radius:4px; background:white; color:var(--green); font-size:.94em }
+.dots { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5em }
+.dots strong { color:var(--green); font-weight:650; font-size:1.05em }
+.dots strong span { display:inline; font-size:inherit }
+.dots svg { display:block; width:100%; height:auto; margin:.2em 0; fill:currentColor; font:600 16px var(--sans) }
+.tracks { stroke:#bfceca; stroke-width:1.5; fill:none }
+.dots .axis { fill:var(--muted); font-weight:400; font-size:14px; text-anchor:middle }
+.dots .pass { fill:var(--green) }
+.dots .out { fill:#934021 }
+.dots .rows text { paint-order:stroke; stroke:#fff; stroke-width:4px; stroke-linejoin:round }
+.dots .pass text { stroke:#e7f3ef }
+#cut { stroke:var(--green); stroke-width:1.8; stroke-dasharray:4 3 }
+#selection { color:#014f41; font-weight:600; margin-top:.4em }
+.pruning { text-align:center }
+.pruning svg { display:block; width:100%; height:2.2em; fill:none; stroke:#6e8f89; stroke-width:1.6 }
+.branch { max-width:max-content; margin:auto; padding:.7em 1.4em; border-radius:4px; color:white; background:var(--ink); font-weight:600 }
+.leaves { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3% }
+.leaves div { padding:.5em; border:1px solid #aebfb9; border-radius:4px }
+.leaves b { color:#934021; font-size:1.23em }
+.pruning figcaption { margin-top:.68em }
+@media screen and (max-width:690px) {
+  .dots { grid-template-columns:1fr; gap:.9em }
+  .choice-plot { max-width:410px }
+  .tolerance { gap:.64em }
+  .tolerance label { width:100% }
+  .pruning,.choice-plot { font-size:15px }
+}
 @page { size:A4; margin:0 }
 @media print {
   * { print-color-adjust:exact; -webkit-print-color-adjust:exact }
   body { max-width:none; padding:0; margin:0; background:white; font-size:11.5pt; line-height:1.37; overflow:visible!important }
-  .mast,.watch,dialog,details { display:none!important }
+  .mast,.watch,dialog,details,.tolerance { display:none!important }
   section { position:relative; height:296.6mm; padding:17mm 18mm 20mm; break-after:page }
   section+section { border:0 }
   section:last-child { break-after:auto }
   h1 { font-size:34pt; margin-bottom:.62em }
   h2 { font-size:17pt; margin:1em 0 .48em }
   p { margin:.58em 0 }
-  #joc { font-size:12.5pt; line-height:1.44 }
+  #joc { font-size:11.5pt; line-height:1.37 }
   #joc h2 { font-size:18pt }
-  #comunitate { font-size:11pt }
-  #exemplu { font-size:11pt; line-height:1.31 }
+  #comunitate { font-size:12pt }
+  #cod,#date { font-size:11pt; line-height:1.32 }
+  #cod h2,#date h2 { font-size:16pt }
+  .api { margin:.72em 0 }
+  .overview { width:79%; margin:.65em auto }
+  .overview img { border-radius:1mm }
+  .choice-plot,.pruning { font-size:10pt; padding:.45em 0; margin:.6em 0 }
+  .dots svg { margin:0 }
+  .branch { padding:.48em 1.15em }
+  .pruning svg { height:1.65em }
+  #exemplu { font-size:12pt; line-height:1.4 }
   #exemplu h2 { margin:.82em 0 .4em }
   #exemplu h2:first-child { margin-top:0 }
   #exemplu p { margin:.46em 0 }
-  .screen { width:82%; margin:.8em auto }
+  .screen { width:100%; margin:.8em auto }
   .screen img { border-radius:1mm }
   .hex,.relation { font-size:11pt; margin:.9em 0 }
   .variants { margin:.62em 0; padding-block:.1em }
-  #exemplu .variants p { margin:.14em 0 }
+  .variants p::before { line-height:1.55 }
   footer { display:flex; position:absolute; left:18mm; right:18mm; bottom:10mm; padding-top:2.4mm; font-size:10pt; font-weight:600; color:var(--muted); border-top:1px solid var(--rule) }
 }
 </style>
@@ -122,7 +175,7 @@ figure div span { font-size:.87em }
     <a href="#piese">Configurația</a>
     <a href="#comunitate">Comunitatea</a>
     <a href="#cod">Arhitectura</a>
-    <a href="#exemplu">Algoritmul</a>
+    <a href="#cap-13">Algoritmul</a>
   </nav>
 </header>
 <main>
@@ -133,12 +186,17 @@ figure div span { font-size:.87em }
   <p>Am ales ca studiu de caz <i>Sonic Racing: CrossWorlds</i>. În acest joc, 2 jucători pot alege același personaj și totuși să aibă vehicule care se comportă foarte diferit pe circuit.</p>
   <p>De exemplu, îl aleg ca pilot pe Tails, unul dintre personajele jocului. Aleg apoi piesele vehiculului și adaug accesorii în limita spațiului disponibil. Pilotul, piesele și accesoriile formează împreună o configurație.</p>
   <p>Fiecare configurație are 5 caracteristici, exprimate în puncte. Acestea sunt viteza maximă, accelerația, manevrabilitatea, puterea și capacitatea de a încărca bonusul turbo. Pentru exemplul de azi mă interesează primele 2. Viteza maximă îmi spune cât de repede poate merge vehiculul, iar accelerația îmi spune cât de repede prinde viteză.</p>
+  <figure class="overview">
+    <button class="enlarge" aria-label="Mărește captura cu Tails și punctajele configurației">
+      <img src="ghid/tails-punctaje.png" width="1440" height="810" alt="Tails cu o configurație de tip Boost. Viteză 41, accelerație 57, manevrabilitate 52, putere 31 și turbo 59." style="width:100%;height:auto;display:block">
+    </button>
+  </figure>
   <h2 id="cap-2">Câtă viteză aș sacrifica pentru o accelerație mai bună?</h2>
   <p>Să spunem că păstrez același pilot și schimb o singură piesă. Câștig 5 puncte la accelerație, dar pierd 3 puncte la viteză. Merită schimbarea?</p>
   <p>Pe un circuit cu multe viraje, frânez des și vreau să prind din nou viteză cât mai repede. Pentru asta, sunt dispus să pierd cel mult 5% din punctajul maxim la viteză.</p>
   <p>Cu 2 variante în față, pot face comparația imediat. Când am sute de combinații, devine greu să verific pentru fiecare în parte dacă piesele sunt compatibile și dacă le-am deblocat în joc.</p>
   <p>De aici am pornit în lucrarea mea. Cum poate aplicația să îmi recomande o configurație care să respecte preferințele mele? Și cum pot verifica dacă a făcut alegerea corectă?</p>
-  <footer><span>RingLab</span><span>1 / 5</span></footer>
+  <footer><span>RingLab</span><span>1 / 6</span></footer>
 </section>
 <section id="piese" aria-labelledby="cap-3">
   <h2 id="cap-3">Ce pot face după autentificare?</h2>
@@ -148,7 +206,7 @@ figure div span { font-size:.87em }
   <p>În colecția personală marchez ce am deblocat în joc. De exemplu, dacă debifez piesa care îmi lipsește, aplicația o va exclude din recomandările mele. Același lucru este valabil pentru piloți și accesorii.</p>
   <p>Pot totuși să salvez manual o idee de configurație pe care vreau să o încerc mai târziu. Colecția limitează doar ce poate alege automat algoritmul.</p>
   <button class="watch" data-file="ghid/inventar-scurt.mp4" aria-haspopup="dialog">
-    <span>Colecția personală</span><time datetime="PT22S">0:22</time>
+    <span>Colecția personală</span><time datetime="PT10S">0:10</time>
   </button>
   <h2 id="cap-5">Cum păstrez pilotul și accesoriul preferat?</h2>
   <p>În editor aleg versiunea jocului și păstrez configurația privată. Îl fixez pe Tails ca pilot, adaug accesoriul Sea Dog Kit și aleg opțiunea de păstrare a accesoriilor actuale. Astfel, algoritmul poate schimba piesele, dar trebuie să păstreze pilotul și accesoriul.</p>
@@ -162,34 +220,41 @@ figure div span { font-size:.87em }
   <p>Înainte să aplic recomandarea, văd ce piese a ales sistemul și câte puncte obțin la fiecare caracteristică. Pot urmări câte variante au trecut de pragul de viteză și câte au rămas după ce algoritmul a comparat accelerația.</p>
   <p>Aplic propunerea în editor. Am modificat doar schița. Pot să modific în continuare orice element al configurației propuse de algoritm. Aleg apoi dacă o salvez ca privată sau o public.</p>
   <button class="watch" data-file="ghid/tails-scurt.mp4" aria-haspopup="dialog">
-    <span>Crearea unei configurații pentru Tails</span><time datetime="PT49S">0:49</time>
+    <span>Crearea unei configurații pentru Tails</span><time datetime="PT45S">0:45</time>
   </button>
-  <footer><span>RingLab</span><span>2 / 5</span></footer>
+  <footer><span>RingLab</span><span>2 / 6</span></footer>
 </section>
 <section id="comunitate" aria-labelledby="cap-8">
   <h2 id="cap-8">Ce pot face cu o configurație publică?</h2>
   <p>Revin la configurațiile publice. Pot să caut după titlu, să filtrez după pilot și să ordonez rezultatele în funcție de evaluările comunității.</p>
   <figure class="screen">
-    <img src="ghid/explorare.png" width="1920" height="1080" alt="Rezultatele căutării după „Vector” în RingLab.">
+    <button class="enlarge" aria-label="Mărește rezultatele pentru Vector">
+      <img src="ghid/explorare.png" width="1920" height="1080" alt="Rezultatele căutării după „Vector” în RingLab.">
+    </button>
   </figure>
   <p>Deschid o configurație și îi dau un vot favorabil. Scorul afișat crește cu 1 punct. El reprezintă diferența dintre voturile favorabile și cele negative.</p>
   <p>Tot aici pot să las un comentariu, să adaug configurația la favorite sau să lucrez pe o copie.</p>
   <button class="watch" data-file="ghid/vector-scurt.mp4" aria-haspopup="dialog">
-    <span>Căutare, vot și copiere</span><time datetime="PT39S">0:39</time>
+    <span>Căutare, vot și copiere</span><time datetime="PT19S">0:19</time>
   </button>
   <h2 id="cap-9">De ce apare prima o configurație cu 1 vot negativ?</h2>
   <p>Cum stabilesc însă ordinea în clasament? Am 2 exemple din mediul meu de dezvoltare. Prima configurație a primit 3 voturi, toate favorabile. A doua a primit 41 de voturi, dintre care 40 favorabile.</p>
   <p>Dacă m-aș uita doar la procent, prima ar câștiga cu 100%. Dacă următorul vot este negativ, procentul ei scade de la 100% la 75%. În cazul celei de-a doua configurații, 1 vot negativ în plus ar duce la o scădere de la aproximativ 98% la 95%.</p>
   <p>Diferența se explică prin mărimea eșantionului, adică numărul de voturi pe care se bazează fiecare procent. În primul caz avem doar 3 voturi, iar în al doilea avem 41.</p>
   <p>De aceea folosesc limita inferioară a intervalului de încredere Wilson. Ea ține cont atât de proporția voturilor favorabile, cât și de mărimea eșantionului. În acest exemplu, configurația cu 40 de voturi favorabile din 41 apare prima.</p>
+  <footer><span>RingLab</span><span>3 / 6</span></footer>
+</section>
+<section id="cod" aria-labelledby="cap-10">
   <h2 id="cap-10">Cum poate un alt site să afișeze clasamentul?</h2>
   <p>Am pregătit o pagină independentă care afișează primele 3 configurații publice din RingLab. Ea cere clasamentul prin interfața publică a aplicației, adică prin API.</p>
   <p>Aici se vede un principiu al arhitecturii hexagonale. Separ regulile aplicației de modul în care comunică ea cu exteriorul.</p>
   <p>Un adaptor web primește cererea și apelează serviciul printr-o interfață, numită port de intrare. Serviciul obține datele printr-un port de ieșire și stabilește ordinea.</p>
+  <figure class="api">
+    <button class="enlarge" aria-label="Mărește diagrama API-ului public">
+      <img src="figuri/api-clasament.svg" width="1320" height="476" alt="Recalcularea clasamentului în RingLab prin API-ul public.">
+    </button>
+  </figure>
   <p>Astfel, ambele pagini folosesc același clasament. Celălalt site nu are nevoie de acces la baza mea de date și nici de propria implementare a calculului Wilson.</p>
-  <footer><span>RingLab</span><span>3 / 5</span></footer>
-</section>
-<section id="cod" aria-labelledby="cap-11">
   <h2 id="cap-11">Ce se întâmplă dacă Steam nu răspunde?</h2>
   <p>Un alt exemplu este modul în care RingLab afișează informații despre schimbările din joc. În mod normal, aplicația preia aceste anunțuri de pe Steam, platforma prin care se distribuie jocul.</p>
   <p>Ce se întâmplă dacă Steam nu răspunde? RingLab poate afișa ultima copie salvată în PostgreSQL. Utilizatorul vede și data salvării, ca să știe cât de recente sunt informațiile.</p>
@@ -211,6 +276,9 @@ figure div span { font-size:.87em }
   </figure>
   <p>Am 2 adaptoare care respectă același contract. Unul citește de pe Steam, celălalt din PostgreSQL. Ambele returnează o listă de obiecte de tip <code>GameNewsItem</code>. Fiecare conține un identificator, un titlu, un link și data publicării. Data salvării copiei se transmite separat, în headerul răspunsului HTTP.</p>
   <p>Un al treilea adaptor decide la ce sursă să apeleze. Încearcă mai întâi Steam și, dacă acesta nu răspunde, cere copia din baza de date. Astfel, am putut adăuga o sursă de rezervă fără să modific serviciul, interfața sau modelul de date.</p>
+  <footer><span>RingLab</span><span>4 / 6</span></footer>
+</section>
+<section id="date" aria-labelledby="cap-12">
   <h2 id="cap-12">Voturile și versiunile jocului în PostgreSQL</h2>
   <p>Am dezvoltat interfața în React, cu TypeScript, iar pe server folosesc Java și Quarkus. În PostgreSQL păstrez și configurațiile, comentariile și voturile. Am impus o restricție de unicitate pe perechea formată din utilizator și configurație. Astfel, chiar dacă un utilizator trimite 2 cereri aproape simultan, votul lui se numără o singură dată.</p>
   <figure class="relation" role="img" aria-label="Un utilizator poate vota mai multe configurații, iar o configurație poate primi voturi de la mai mulți utilizatori. În tabelul votes, perechea user_id și build_id este unică.">
@@ -222,9 +290,6 @@ figure div span { font-size:.87em }
   </figure>
   <p>După o actualizare a jocului, aceeași piesă poate avea alt punctaj. De aceea păstrez statisticile piloților și ale pieselor, precum și regulile pentru accesorii, în funcție de versiunea jocului.</p>
   <p>Dacă o valoare lipsește, o păstrez ca necunoscută. Înlocuirea ei automată cu 0 ar putea schimba recomandarea.</p>
-  <footer><span>RingLab</span><span>4 / 5</span></footer>
-</section>
-<section id="exemplu" aria-labelledby="cap-13">
   <h2 id="cap-13">Cum alege algoritmul între 3 variante?</h2>
   <p>Revin la întrebarea de la început. Merită să pierd 3 puncte la viteză ca să câștig 5 la accelerație?</p>
   <p>Să luăm un exemplu cu cifre simple. Am 3 variante compatibile și toate piesele sunt în colecția mea.</p>
@@ -237,10 +302,57 @@ figure div span { font-size:.87em }
   <p>În modul echilibrat, primul pas este să aflu cât pot pierde la viteză. Maximul este 60. 5% din 60 înseamnă 3 puncte. Scad 3 din 60 și obțin pragul de 57.</p>
   <p>Al doilea pas este să elimin tot ce se află sub acest prag. A treia variantă are doar 56 de puncte. Chiar dacă accelerează cel mai repede, pierde prea mult la viteză.</p>
   <p>În ultimul pas compar accelerația celor 2 variante rămase. Prima are 40 de puncte, iar a doua are 45. O aleg pe a doua.</p>
+  <figure class="choice-plot" aria-label="Alegerea în modul echilibrat">
+    <div class="tolerance">
+      <label for="loss">Pierdere admisă la viteză</label>
+      <input id="loss" type="range" min="0" max="10" value="5" step="1">
+      <output id="percentage" for="loss">5%</output>
+      <button type="button" id="reset">Revino la 5%</button>
+    </div>
+    <div class="dots">
+      <div>
+        <strong>1. Viteză · prag de <span id="limit">57</span> de puncte</strong>
+        <svg viewBox="0 0 360 142" aria-hidden="true">
+          <rect id="accepted" x="176" y="6" width="172" height="103" rx="4" fill="#e7f3ef"/>
+          <path class="tracks" d="M56 25H296 M56 57H296 M56 89H296"/>
+          <path id="cut" d="M0 5V114" transform="translate(176 0)"/>
+          <g class="axis">
+            <text x="56" y="131">54</text><text x="136" y="131">56</text><text x="216" y="131">58</text><text x="296" y="131">60</text>
+          </g>
+          <g class="rows"></g>
+        </svg>
+      </div>
+      <div>
+        <strong>2. Accelerație · variante rămase</strong>
+        <svg viewBox="0 0 360 142" aria-hidden="true">
+          <rect id="best" x="0" y="41" width="348" height="32" fill="#e7f3ef" rx="4"/>
+          <path class="tracks" d="M56 25H296 M56 57H296 M56 89H296"/>
+          <g class="axis">
+            <text x="56" y="131">35</text><text x="136" y="131">40</text><text x="216" y="131">45</text><text x="296" y="131">50</text>
+          </g>
+          <g class="rows"></g>
+        </svg>
+      </div>
+    </div>
+    <figcaption id="selection" aria-live="polite"></figcaption>
+  </figure>
   <p>Față de prima variantă, câștig 5 puncte la accelerație și pierd doar 3 la viteză. Mă încadrez exact în limita de 5%.</p>
+  <footer><span>RingLab</span><span>5 / 6</span></footer>
+</section>
+<section id="exemplu" aria-labelledby="cap-14">
   <h2 id="cap-14">Cum evit să verific fiecare combinație?</h2>
   <p>Cum procedez când am sute de combinații? Păstrez pragul de 57 de puncte la viteză și aleg o piesă pentru partea din față a vehiculului.</p>
   <p>Să presupunem că, indiferent ce piesă aș monta în spate, pot ajunge la cel mult 56 de puncte. Mai are rost să încerc fiecare combinație?</p>
+  <figure class="pruning" aria-label="Eliminarea unei ramuri din căutare">
+    <div class="branch">Aceeași piesă din față</div>
+    <svg viewBox="0 0 600 32" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M300 0V32 M96 32V16H504V32"/>
+    </svg>
+    <div class="leaves">
+      <div>Piesă spate 1<b>54</b></div><div>Piesă spate 2<b>55</b></div><div>Piesă spate 3<b>56</b></div>
+    </div>
+    <figcaption>În acest exemplu, niciuna dintre cele 3 combinații nu atinge pragul de viteză (<strong>56 &lt; 57</strong>).</figcaption>
+  </figure>
   <p>Pot elimina dintr-o dată toate variantele care folosesc acea piesă din față. Știu deja că niciuna nu ajunge la 57.</p>
   <details>
     <summary id="cap-15">Cum verific dacă am eliminat variantele corecte?</summary>
@@ -265,7 +377,7 @@ figure div span { font-size:.87em }
   <p>Aș scrie un adaptor care să transforme datele primite de la SEGA în formatul pe care RingLab îl folosește deja. De exemplu, dacă SEGA ar numi punctajul pentru viteză „topSpeed”, adaptorul ar prelua valoarea și ar pune-o în câmpul „speed” din modelul meu.</p>
   <p>Cât timp adaptorul respectă același contract, pot schimba sursa statisticilor fără să modific modelul de date, algoritmul de recomandare sau interfața pe care o folosește jucătorul.</p>
   <p>Vă mulțumesc!</p>
-  <footer><span>RingLab</span><span>5 / 5</span></footer>
+  <footer><span>RingLab</span><span>6 / 6</span></footer>
 </section>
 </main>
 <dialog aria-labelledby="film-title">
@@ -273,8 +385,12 @@ figure div span { font-size:.87em }
   <video controls playsinline muted preload="none"></video>
   <p role="status" hidden>Clipul nu a putut fi redat. Deschide fișierul HTML în Chrome sau Edge.</p>
 </dialog>
+<dialog id="photo" aria-labelledby="image-title">
+  <header><span id="image-title"></span><button type="button" class="close">Închide</button></header>
+  <div class="pan"><img alt=""></div>
+</dialog>
 <script>
-const player = document.querySelector('dialog');
+const player = document.querySelector('dialog[aria-labelledby="film-title"]');
 const film = player.querySelector('video');
 const message = player.querySelector('[role=status]');
 for (const button of document.querySelectorAll('.watch')) {
@@ -300,6 +416,81 @@ player.addEventListener('close', () => {
   film.removeAttribute('src');
   film.load();
 });
+const photo = document.getElementById('photo');
+const picture = photo.querySelector('img');
+for (const trigger of document.querySelectorAll('.enlarge')) {
+  trigger.addEventListener('click', () => {
+    const source = trigger.querySelector('img');
+    document.getElementById('image-title').textContent = source.alt;
+    picture.src = source.src;
+    picture.alt = source.alt;
+    picture.classList.remove('wide');
+    photo.showModal();
+  });
+}
+picture.addEventListener('click', event => {
+  const x = event.offsetX / picture.width;
+  const y = event.offsetY / picture.height;
+  const container = picture.parentElement;
+  picture.classList.toggle('wide');
+  container.scrollTo(x * picture.width - container.clientWidth / 2, y * picture.height - container.clientHeight / 2);
+});
+photo.querySelector('.close').addEventListener('click', () => photo.close());
+photo.addEventListener('click', event => {
+  if (event.target === photo) photo.close();
+});
+
+const loss = document.getElementById('loss');
+const variants = [
+  { id: 'A', speed: 60, acceleration: 40 },
+  { id: 'B', speed: 57, acceleration: 45 },
+  { id: 'C', speed: 56, acceleration: 50 }
+];
+const plots = document.querySelectorAll('.dots .rows');
+const format = new Intl.NumberFormat('ro-RO', { maximumFractionDigits: 1 });
+function drawRow(id, value, x, index, state) {
+  const y = 25 + index * 32;
+  const shape = state === 'out'
+    ? `<path d="M${x-5} ${y-5}l10 10m0-10-10 10" stroke="#934021" stroke-width="3"/>`
+    : `<circle cx="${x}" cy="${y}" r="6"/>`;
+  return `<g class="${state}"><text x="7" y="${y+6}">${id}</text>${shape}<text x="${x+12}" y="${y+6}">${value}</text></g>`;
+}
+function compare() {
+  const percent = Number(loss.value);
+  const threshold = 60 * (100 - percent) / 100;
+  const choices = variants.filter(v => v.speed >= threshold);
+  const winner = choices.reduce((a,b) => a.acceleration >= b.acceleration ? a : b);
+  const x = 56 + 40 * (threshold - 54);
+  document.getElementById('percentage').value = percent + '%';
+  document.getElementById('limit').textContent = format.format(threshold);
+  document.getElementById('cut').setAttribute('transform', 'translate(' + x + ' 0)');
+  document.getElementById('accepted').setAttribute('x', x);
+  document.getElementById('accepted').setAttribute('width', 348 - x);
+  document.getElementById('best').setAttribute('y', 9 + variants.indexOf(winner) * 32);
+  plots[0].innerHTML = variants.map((v,i) =>
+    drawRow(v.id, v.speed, 56 + 40 * (v.speed - 54), i, choices.includes(v) ? 'pass' : 'out')
+  ).join('');
+  plots[1].innerHTML = variants.map((v,i) =>
+    choices.includes(v)
+      ? drawRow(v.id, v.acceleration, 56 + 16 * (v.acceleration - 35), i, v === winner ? 'pass' : '')
+      : `<g class="out"><text x="7" y="${31+i*32}">${v.id}</text><text x="65" y="${31+i*32}">Sub prag</text></g>`
+  ).join('');
+  document.getElementById('selection').textContent = [
+    'A este singura variantă care atinge pragul de viteză.',
+    'A și B ating pragul. B câștigă cu 45 de puncte la accelerație față de 40.',
+    'Toate variantele ating pragul. C câștigă cu 50 de puncte la accelerație.'
+  ][choices.length - 1];
+}
+function resetExample() {
+  loss.value = 5;
+  compare();
+}
+loss.addEventListener('input', compare);
+document.getElementById('reset').addEventListener('click', resetExample);
+let lastLoss;
+window.addEventListener('beforeprint', () => { lastLoss = loss.value; resetExample(); });
+window.addEventListener('afterprint', () => { loss.value = lastLoss; compare(); });
+compare();
 </script>
 </body>
 </html>

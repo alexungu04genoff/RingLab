@@ -6,9 +6,11 @@ Un jucător vrea să păstreze pilotul preferat și acceptă să piardă cel mul
 
 ## Prezentarea pe scurt
 
-[RingLab pe scurt](pe-scurt.html) păstrează cele 17 capitole ale scenariului actualizat, cu valorile numerice scrise în cifre. Secțiunile despre verificarea algoritmului și limitele căutării se pot deschide separat. Cele 3 clipuri arată colecția personală, crearea configurației pentru Tails și copierea unei configurații publice. Cele 2 diagrame explică voturile și sursa de rezervă pentru anunțuri.
+[RingLab pe scurt](pe-scurt.html) păstrează cele 17 capitole ale scenariului actualizat, cu valorile numerice scrise în cifre. Secțiunile despre verificarea algoritmului și limitele căutării se pot deschide separat. Cele 3 clipuri arată colecția personală, crearea configurației pentru Tails și copierea unei configurații publice.
 
-Rulează `node docs/prezentare/exporta-ghid.mjs --scurt` pentru a crea fișierul independent `RingLab-pe-scurt.html`. Clipurile sunt incluse și se pot reda fără internet. Pentru versiunea de 5 pagini, tipărește în PDF din Chrome la scară 100%, pe A4, fără anteturile și subsolurile browserului. PDF-ul păstrează captura aplicației și diagramele. Capitolele 15 și 16 apar doar în HTML.
+Cele 2 capturi și [diagrama API-ului public](figuri/api-clasament.svg) se pot mări. Diagramele din text explică sursa de rezervă pentru anunțuri, voturile și eliminarea combinațiilor care nu ating pragul de viteză. În exemplul cu 3 variante, modifică pierderea admisă între 0% și 10% pentru a vedea cum se schimbă rezultatul.
+
+Rulează `node docs/prezentare/exporta-ghid.mjs --scurt` pentru a crea fișierul independent `RingLab-pe-scurt.html`. Clipurile sunt incluse și se pot reda fără internet. Pentru versiunea de 6 pagini, tipărește în PDF din Chrome la scară 100%, pe A4, fără anteturile și subsolurile browserului. PDF-ul păstrează capturile și diagramele, iar graficul folosește valoarea de 5%. Capitolele 15 și 16 apar doar în HTML.
 
 ## Ghidul vizual
 

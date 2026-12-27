@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="476" viewBox="0 0 1320 476" xml:lang="ro" role="img" aria-labelledby="titlu descriere">
+  <title id="titlu">API-ul public și arhitectura hexagonală</title>
+  <desc id="descriere">RingLab și o pagină externă accesează același clasament. Adaptorul REST apelează portul CommunityUseCase. La refacerea clasamentului, serviciul citește configurațiile prin BuildRepository și folosește BuildRanking. Adaptorul de persistență citește din PostgreSQL.</desc>
+  <style>
+    text { text-anchor:middle; font:600 25px "Segoe UI",sans-serif; fill:#172b32 }
+    .code { font:23px Consolas,monospace }
+    .note { font:22px "Segoe UI",sans-serif; fill:#435b65 }
+    .white { fill:#fff }
+    .client { fill:#fff; stroke:#92aca6; stroke-width:2 }
+    .port { fill:#e7f3ef; stroke:#608e85; stroke-width:2 }
+    .wire { fill:none; stroke:#006654; stroke-width:3; marker-end:url(#arrow) }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6">
+      <path d="M0 0 6 3 0 6Z" fill="#006654"/>
+    </marker>
+  </defs>
+  <rect x="2" y="3" width="1316" height="470" rx="8" fill="#f6faf8"/>
+  <rect x="18" y="18" width="317" height="68" rx="5" class="client"/>
+  <text x="176" y="61">RingLab sau un alt site</text>
+  <path class="wire" d="M335 52H403"/>
+  <rect x="405" y="18" width="510" height="68" rx="5" fill="#006654"/>
+  <text x="660" y="61" class="code white">GET /api/community/top-builds</text>
+  <path class="wire" d="M660 86V110H156V196"/>
+  <path d="M660 128 992 188V391L660 458 328 391V188Z" fill="#172b32"/>
+  <text class="white" x="660" y="190">Aplicație</text>
+  <rect class="client" x="18" y="198" width="276" height="105" rx="5"/>
+  <text x="156" y="240">Adaptor REST</text>
+  <text x="156" y="277" class="note">Primește cererea</text>
+  <path class="wire" d="M156 303V372H248"/>
+  <rect class="port" x="250" y="318" width="269" height="108" rx="5"/>
+  <text x="384" y="360">Port de intrare</text>
+  <text x="384" y="401" class="code">CommunityUseCase</text>
+  <path d="M393 318V260H466" fill="none" stroke="#fff" stroke-width="3"/>
+  <path d="M456 250 473 260 456 270Z" fill="#fff"/>
+  <rect x="474" y="210" width="372" height="102" fill="white" rx="5"/>
+  <text x="660" y="252">Serviciu de clasare</text>
+  <text x="660" y="287" class="code" style="font-size:21px">CommunitySelectionService</text>
+  <text x="660" y="359" class="white">Regula Wilson</text>
+  <text x="660" y="395" class="white code">BuildRanking</text>
+  <path d="M846 260H924V309" fill="none" stroke="#fff" stroke-width="3"/>
+  <path d="M914 300 924 318 934 300Z" fill="#fff"/>
+  <rect class="port" x="801" y="318" width="269" height="108" rx="5"/>
+  <text x="935" y="360">Port de ieșire</text>
+  <text x="935" y="401" class="code">BuildRepository</text>
+  <path d="M1070 372H1164V306" class="wire"/>
+  <rect x="1026" y="198" width="276" height="105" rx="5" class="client"/>
+  <text x="1164" y="240">Adaptor JPA</text>
+  <text x="1164" y="277" class="code">BuildDbAdapter</text>
+  <path class="wire" d="M1164 198V104"/>
+  <rect x="1026" y="33" width="276" height="68" rx="5" class="client"/>
+  <text x="1164" y="76">PostgreSQL</text>
+</svg>
