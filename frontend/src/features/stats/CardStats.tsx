@@ -1,6 +1,6 @@
 import { GearIcon, RacerIcon, SteeringWheelIcon } from "../../shared/ui/icons";
 import { coverageLabel, GadgetStatImpact, PassiveStatsPanel, signedPoints } from "./PassiveStats";
-import { buildStatsWarning, persistedStatsPath, statNames, statPresentation } from "./stats";
+import { appliedStatEffects, buildStatsWarning, persistedStatsPath, statNames, statPresentation, usablePassiveStats } from "./stats";
 import type { Build, BuildPage, BuildStatsResult } from "../../shared/types";
 import { useLoad } from "../../shared/hooks/useLoad";
 
@@ -46,21 +46,18 @@ function RequestedCardStats({ build }: { build: Build }) {
 
 function CardStatsContent({ build, stats }: { build: Build; stats: BuildStatsResult }) {
   const warning = buildStatsWarning(build);
-  const supported = stats.passive && !["UNSUPPORTED_VERSION", "INVALID_LOADOUT"].includes(stats.passive.coverage);
-  const passive = Boolean(supported);
-  const values = passive ? stats.passive?.adjusted : stats;
-  const unavailable = statNames.every((name) => values?.[name] == null);
+  const passive = usablePassiveStats(stats.passive);
+  const values = passive?.adjusted ?? stats;
+  const unavailable = statNames.every((name) => values[name] == null);
   return <>{unavailable && <p className="card-stats-unavailable">Stats unavailable{build.gameVersion
     ? ` for Ver. ${build.gameVersion.version}` : " · Patch unspecified"}</p>}<dl className="card-stats" aria-label={passive ? "Passive stats" : "Base stats"}>
     {statNames.map((name) => {
       const { value, hasBreakdown, label, width, characterWidth, machineWidth } = statPresentation(name, values, stats);
-      const gadget = supported ? stats.passive : undefined;
-      const baseValue = gadget?.base[name];
-      const adjustedValue = gadget?.adjusted[name];
-      const adjustment = gadget?.adjustments[name] ?? 0;
-      const showAdjustment = baseValue != null && adjustedValue != null && adjustment !== 0
-        && gadget?.effects.some(effect => effect.status === "APPLIED" && (effect.adjustment[name] ?? 0) !== 0);
-      // Scale only the drawing; the displayed numbers retain their full values, including values above 100.
+      const baseValue = passive?.base[name];
+      const adjustedValue = passive?.adjusted[name];
+      const adjustment = passive?.adjustments[name] ?? 0;
+      const effects = passive ? appliedStatEffects(passive, name) : [];
+      const showAdjustment = baseValue != null && adjustedValue != null && adjustment !== 0 && effects.length > 0;
       const scale = showAdjustment ? 100 / Math.max(100, baseValue!, adjustedValue!) : 1;
       const barWidth = showAdjustment ? Math.max(0, value ?? 0) * scale : width;
       const racerWidth = showAdjustment ? Math.min(100, Math.max(0, stats.character?.[name] ?? 0) * scale) : characterWidth;
@@ -79,7 +76,7 @@ function CardStatsContent({ build, stats }: { build: Build; stats: BuildStatsRes
             style={{ left: `${Math.max(0, Math.min(baseValue!, adjustedValue!)) * scale}%`,
               width: `${Math.abs(Math.max(0, adjustedValue!) - Math.max(0, baseValue!)) * scale}%` }} />}
         </span>
-        {supported && stats.passive && <GadgetStatImpact name={name} value={stats.passive} />}
+        {passive && effects.length > 0 && <GadgetStatImpact name={name} value={passive} effects={effects} />}
         </span>
       </div>;
     })}

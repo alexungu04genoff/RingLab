@@ -108,6 +108,49 @@ it("does not navigate away from B when A's pending deletion completes", async ()
 });
 afterEach(cleanup);
 
+it("replaces a vote and removes it when the same button is clicked again", async () => {
+  const user = userEvent.setup();
+  render(<MemoryRouter initialEntries={["/builds/A"]}><Routes>
+    <Route path="/builds/:id" element={<BuildDetails />} />
+  </Routes></MemoryRouter>);
+  const panel = within(await screen.findByRole("region", { name: "Community score and voting" }));
+  const up = panel.getByRole("button", { name: "↑ Upvote" });
+  const down = panel.getByRole("button", { name: "↓ Downvote" });
+  await waitFor(() => expect(up.hasAttribute("disabled")).toBe(false));
+  await user.click(up);
+  expect(api).toHaveBeenCalledWith("/builds/A/vote", { method: "PUT", body: '{"value":1}' });
+  await act(async () => { finishMutation({ score: 11, upvotes: 11, downvotes: 0, myVote: 1 }); });
+  expect(up.getAttribute("aria-pressed")).toBe("true");
+  await user.click(down);
+  expect(api).toHaveBeenCalledWith("/builds/A/vote", { method: "PUT", body: '{"value":-1}' });
+  await act(async () => { finishMutation({ score: 9, upvotes: 10, downvotes: 1, myVote: -1 }); });
+  expect(up.getAttribute("aria-pressed")).toBe("false");
+  expect(down.getAttribute("aria-pressed")).toBe("true");
+  expect(panel.getByText("9")).toBeTruthy();
+  await user.click(down);
+  expect(api).toHaveBeenCalledWith("/builds/A/vote", { method: "DELETE" });
+  await act(async () => { finishMutation({ score: 10, upvotes: 10, downvotes: 0, myVote: 0 }); });
+  expect(down.getAttribute("aria-pressed")).toBe("false");
+  expect(panel.getByText("10")).toBeTruthy();
+});
+
+it("does not copy the previous setup under a new build's URL", async () => {
+  const user = userEvent.setup();
+  const write = vi.spyOn(navigator.clipboard, "writeText");
+  render(<MemoryRouter initialEntries={["/builds/A"]}><Routes>
+    <Route path="/builds/:id" element={<BuildDetails />} />
+  </Routes></MemoryRouter>);
+  const copy = await screen.findByRole("button", { name: "Copy setup" });
+  vi.mocked(api).mockImplementationOnce(() => new Promise(resolve => { finishMutation = resolve; }));
+  await user.click(copy);
+  expect(api).toHaveBeenLastCalledWith(expect.stringContaining("/stats/persisted/A?"));
+  await user.click(screen.getByRole("link", { name: "Source B" }));
+  await screen.findByRole("heading", { name: "Build B" });
+  await act(async () => { finishMutation(undefined); });
+  expect(write).not.toHaveBeenCalled();
+  write.mockRestore();
+});
+
 it("uses saved selections for a public scenario request without editing the build", async () => {
   const fallback=vi.mocked(api).getMockImplementation()!;
   vi.mocked(api).mockImplementation(async(path,options)=> {
@@ -149,7 +192,7 @@ it("isolates drafts, confirmation, pagination and a delayed vote across a remix-
   expect(screen.getByRole("button", { name: "↑ Upvote" }).getAttribute("aria-pressed")).toBe("false");
 });
 
-it("posts through the shared busy boundary and shows the last comment page", async () => {
+it.each(["", "Second draft"])("shows the last page after posting and preserves any new draft (%j)", async draft => {
   const fallback = vi.mocked(api).getMockImplementation()!;
   let posted = false;
   vi.mocked(api).mockImplementation(async (path, options) => {
@@ -171,12 +214,18 @@ it("posts through the shared busy boundary and shows the last comment page", asy
   await user.type(screen.getByRole("textbox"), "New comment");
   await user.click(screen.getByRole("button", { name: "Post comment" }));
   expect((screen.getByRole("button", { name: "Post comment" }) as HTMLButtonElement).disabled).toBe(true);
+  expect((screen.getByRole("button", { name: "Next" }) as HTMLButtonElement).disabled).toBe(true);
+  if (draft) {
+    await user.clear(screen.getByRole("textbox"));
+    await user.type(screen.getByRole("textbox"), draft);
+  }
   expect((screen.getByRole("button", { name: "↑ Upvote" }) as HTMLButtonElement).disabled).toBe(true);
   expect(api).toHaveBeenCalledWith("/builds/A/comments", expect.objectContaining({ method: "POST", body: JSON.stringify({ text: "New comment" }) }));
   await act(async () => { finishMutation(undefined); });
   await screen.findByText("New comment");
   expect(screen.getByText("Page 2")).toBeTruthy();
-  expect((screen.getByRole("textbox") as HTMLTextAreaElement).value).toBe("");
+  expect((screen.getByRole("textbox") as HTMLTextAreaElement).value).toBe(draft);
+  expect((screen.getByRole("button", { name: "Previous" }) as HTMLButtonElement).disabled).toBe(false);
   expect((screen.getByRole("button", { name: "↑ Upvote" }) as HTMLButtonElement).disabled).toBe(false);
 });
 

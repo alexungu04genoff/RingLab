@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
@@ -10,7 +10,8 @@ import { buildDiff, CompareBuilds, compareUrl } from "./CompareBuilds";
 
 vi.mock("../shared/hooks/useLoad", () => ({ useLoad: vi.fn() }));
 vi.mock("../shared/api/api", async original => ({ ...await original<typeof import("../shared/api/api")>(), api: vi.fn(), json: vi.fn() }));
-vi.mock("../features/auth/auth", () => ({ useAuth: () => ({ user: null }) }));
+const auth = vi.hoisted(() => ({ user: null as { id: string } | null }));
+vi.mock("../features/auth/auth", () => ({ useAuth: () => auth }));
 
 const part = (type: MachinePart["type"], source: string): MachinePart => ({
   id: `${source}-${type}`, type, sourceMachineId: source, sourceMachineName: source,
@@ -36,6 +37,7 @@ const right: Build = {
 };
 
 beforeEach(() => {
+  auth.user = null;
   vi.clearAllMocks();
   vi.mocked(useLoad).mockImplementation((path: string) => {
     if (!path) return { data: undefined, error: "", loading: false };
@@ -97,6 +99,50 @@ it("excludes the current build and navigates after an accessible selection", asy
   await user.click(screen.getByRole("option", { name: /Shadow mixed line/ }));
   expect(screen.getByRole("article", { name: "Left build: Sonic speed line" })).toBeTruthy();
   expect(screen.getByRole("article", { name: "Right build: Shadow mixed line" })).toBeTruthy();
+});
+
+it("ignores Enter while a new comparison search is waiting to run", () => {
+  vi.useFakeTimers();
+  try {
+    const fallback = vi.mocked(useLoad).getMockImplementation()!;
+    const match = { ...right, id: "drift", title: "Drift practice" };
+    vi.mocked(useLoad).mockImplementation((path, refresh) => {
+      if (path.includes("search=Drift")) return { data: { items: [match], total: 1 }, loading: false, error: "" };
+      if (path === "/builds/drift") return { data: match, loading: false, error: "" };
+      return fallback(path, refresh);
+    });
+    route("/compare?left=left");
+    const input = screen.getByRole("combobox");
+    fireEvent.focus(input);
+    expect(screen.getByRole("option", { name: /Shadow mixed line/ })).toBeTruthy();
+    fireEvent.change(input, { target: { value: "Drift" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(screen.getByText("Searching builds…")).toBeTruthy();
+    expect(screen.queryByRole("option")).toBeNull();
+    expect(screen.queryByText("No other builds found.")).toBeNull();
+    act(() => { vi.advanceTimersByTime(250); });
+    expect(screen.getByRole("option", { name: /Drift practice/ })).toBeTruthy();
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(screen.getByRole("article", { name: "Right build: Drift practice" })).toBeTruthy();
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+it("resets the keyboard selection when switching to My Builds", async () => {
+  auth.user = { id: "b" };
+  const fallback = vi.mocked(useLoad).getMockImplementation()!;
+  vi.mocked(useLoad).mockImplementation((path, refresh) => path.startsWith("/builds?") && !path.includes("mine=true")
+    ? { data: { items: [right, { ...right, id: "other", title: "Other setup" }], total: 2 }, loading: false, error: "" }
+    : fallback(path, refresh));
+  const user = userEvent.setup();
+  route("/compare?left=left");
+  await user.click(screen.getByRole("combobox"));
+  await user.keyboard("{ArrowDown}");
+  expect(screen.getByRole("option", { selected: true, name: /Other setup/ })).toBeTruthy();
+  await user.click(screen.getByRole("checkbox", { name: /Search My Builds/ }));
+  await user.click(screen.getByRole("combobox", { name: "Search My Builds" }));
+  expect(screen.getByRole("option", { selected: true, name: /Shadow mixed line/ })).toBeTruthy();
 });
 
 it("marks changed racer, patch, rear part, composition, and gadget positions", () => {

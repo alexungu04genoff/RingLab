@@ -1,20 +1,46 @@
-import { useState, type Dispatch, type SetStateAction } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../auth/auth";
 import { api, json } from "../../shared/api/api";
+import { useLoad } from "../../shared/hooks/useLoad";
 import { ErrorNotice } from "../../shared/ui/ErrorNotice";
 import { date } from "../../shared/lib/format";
 import { COMMENT_PAGE_SIZE, hasNextCommentPage, lastCommentPage } from "./commentPagination";
 import type { CommentPage } from "../../shared/types";
 
-export function BuildCommentsSection({ buildId, comments, page, onPageChange, onRefresh, busy, act }: {
-  buildId: string; comments: { data?: CommentPage; error: string; loading: boolean }; page: number;
-  onPageChange: Dispatch<SetStateAction<number>>; onRefresh: () => void; busy: boolean;
+export function BuildCommentsSection({ buildId, busy, act }: {
+  buildId: string; busy: boolean;
   act: (task: () => Promise<void>, reportError?: (message: string) => void) => Promise<void>;
 }) {
   const { user } = useAuth();
+  const [revision, setRevision] = useState(0);
+  const [page, setPage] = useState(0);
+  const path = `/builds/${buildId}/comments`;
+  const pagePath = (index: number) => `${path}?page=${index}&size=${COMMENT_PAGE_SIZE}`;
+  const comments = useLoad<CommentPage>(pagePath(page), revision);
   const [text, setText] = useState("");
   const [commentError, setCommentError] = useState("");
+
+  function showUpdatedPage(index: number) {
+    if (index === page) setRevision(current => current + 1);
+    else setPage(index);
+  }
+
+  async function postComment() {
+    await api(path, json("POST", { text }));
+    setText(current => current === text ? "" : current);
+    const updated = await api<CommentPage>(pagePath(0));
+    showUpdatedPage(lastCommentPage(updated.total, updated.size));
+  }
+
+  async function deleteComment(id: string) {
+    const current = comments.data;
+    if (!current) return;
+    await api(`/comments/${id}`, json("DELETE"));
+    const last = lastCommentPage(Math.max(0, current.total - 1), current.size);
+    showUpdatedPage(Math.min(page, last));
+  }
+
   return (
     <section className="panel comments">
       <h2>Comments</h2>
@@ -23,19 +49,7 @@ export function BuildCommentsSection({ buildId, comments, page, onPageChange, on
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            act(async () => {
-              await api(`/builds/${buildId}/comments`, json("POST", { text }));
-              setText("");
-              const updatedComments = await api<CommentPage>(
-                `/builds/${buildId}/comments?page=0&size=${COMMENT_PAGE_SIZE}`,
-              );
-              const lastPage = lastCommentPage(
-                updatedComments.total,
-                updatedComments.size,
-              );
-              if (lastPage === page) onRefresh();
-              else onPageChange(lastPage);
-            }, setCommentError);
+            act(postComment, setCommentError);
           }}
         >
           <label>
@@ -81,17 +95,7 @@ export function BuildCommentsSection({ buildId, comments, page, onPageChange, on
               <button
                 className="text-button"
                 disabled={busy}
-                onClick={() =>
-                  act(async () => {
-                    await api(`/comments/${c.id}`, json("DELETE"));
-                    const lastPage = lastCommentPage(
-                      Math.max(0, (comments.data?.total ?? 1) - 1),
-                      comments.data?.size ?? COMMENT_PAGE_SIZE,
-                    );
-                    if (lastPage < page) onPageChange(lastPage);
-                    else onRefresh();
-                  })
-                }
+                onClick={() => act(() => deleteComment(c.id))}
               >
                 Delete
               </button>
@@ -104,15 +108,15 @@ export function BuildCommentsSection({ buildId, comments, page, onPageChange, on
         (comments.data.page > 0 || hasNextCommentPage(comments.data)) && (
         <div className="pagination">
           <button
-            disabled={comments.data.page === 0}
-            onClick={() => onPageChange((p) => p - 1)}
+            disabled={busy || comments.data.page === 0}
+            onClick={() => setPage((p) => p - 1)}
           >
             Previous
           </button>
           <span>Page {comments.data.page + 1}</span>
           <button
-            disabled={!hasNextCommentPage(comments.data)}
-            onClick={() => onPageChange((p) => p + 1)}
+            disabled={busy || !hasNextCommentPage(comments.data)}
+            onClick={() => setPage((p) => p + 1)}
           >
             Next
           </button>

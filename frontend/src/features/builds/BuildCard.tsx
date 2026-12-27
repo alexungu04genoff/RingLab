@@ -1,11 +1,12 @@
 import { Link, useLocation } from "react-router-dom";
+import { BestRatedHelp } from "./BestRatedHelp";
 import { MissingItems } from "../collection/Collection";
 import { CollectionArtwork as Artwork } from "../collection/CollectionArtwork";
 import { RacingTypeBadge, racingTypeClass, racingTypeLabel } from "../../shared/ui/RacingTypeBadge";
 import { date, countLabel } from "../../shared/lib/format";
 import { useLoad } from "../../shared/hooks/useLoad";
 import { adjustmentSummary, coverageLabel, GadgetAdjustmentBadges } from "../stats/PassiveStats";
-import { persistedStatsPath } from "../stats/stats";
+import { persistedStatsPath, usablePassiveStats } from "../stats/stats";
 import { CardStats, type PageCardStats } from "../stats/CardStats";
 import { savedBuildSetupIssues } from "./buildForm";
 import { browseOrigin } from "./buildNavigation";
@@ -49,8 +50,9 @@ function BuildPartIcon({ part, label, abbreviation }: {
 export function BuildGadgetIcon({ gadget, passive, rules, scenarios }: {
   gadget: Gadget; passive?: PassiveStatsResult; rules?: GadgetRulesCatalog; scenarios?: ScenarioRulesCatalog;
 }) {
-  const supported = passive && !["UNSUPPORTED_VERSION", "INVALID_LOADOUT"].includes(passive.coverage);
-  const applied = supported ? passive.effects.filter(effect => effect.gadgetId === gadget.id && effect.status === "APPLIED") : [];
+  const applied = usablePassiveStats(passive)?.effects.filter(
+    effect => effect.gadgetId === gadget.id && effect.status === "APPLIED",
+  ) ?? [];
   const appliedText = applied.map(effect => adjustmentSummary(effect.adjustment)).join("; ");
   const tooltip = `${gadget.name}${appliedText ? `: ${appliedText}` : gadget.description ? `: ${gadget.description}` : ""}`;
   return (
@@ -60,7 +62,7 @@ export function BuildGadgetIcon({ gadget, passive, rules, scenarios }: {
         <strong>{gadget.name}</strong>
         <GadgetMetadata gadget={gadget} rules={rules} scenarios={scenarios} />
         {applied.length > 0 && <><span>Applied to this setup</span><GadgetAdjustmentBadges gadgetId={gadget.id} value={passive} /></>}
-        {passive && (!supported || passive.coverage === "PARTIAL") && <span>{coverageLabel(passive)}</span>}
+        {passive && passive.coverage !== "CALCULATED" && <span>{coverageLabel(passive)}</span>}
         {gadget.description && <span>{gadget.description}</span>}
       </span>
     </span>
@@ -91,10 +93,7 @@ export function BuildCard({ build, versions = [], stats, rank, pageStats }: {
           <RacingTypeBadge kind="racer" type={build.racer.racingType} />
           {privateBuild ? <span className="visibility-badge">🔒 Private</span> : <span className="score" aria-label={`Community score ${build.score}, ${countLabel(build.upvotes, "upvote")}, ${countLabel(build.downvotes, "downvote")}`}>
             <span className="community-score">Score {build.score}</span>
-            <span className="score-help" tabIndex={0} aria-label="How Best rated works">
-              <span aria-hidden="true">i</span>
-              <span role="tooltip">Best rated uses Wilson vote confidence. Exact ties favor newer patches, then fewer downvotes at zero confidence, then newer submissions.</span>
-            </span>
+            <BestRatedHelp />
             <span className="upvote-count">↑ {build.upvotes}</span>
             <span className="downvote-count">↓ {build.downvotes}</span>
           </span>}

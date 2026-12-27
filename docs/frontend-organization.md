@@ -96,6 +96,28 @@ props to Artwork. Shared Artwork has no knowledge of ownership storage or API
 endpoints. The generic proxy test now sits beside `frontend/devApiProxy.ts`.
 The standalone `frontend/tests/voting.tsx` harness imports the moved auth/API modules.
 
+## Browsing and build details
+
+`Explore` loads the catalog and build page, including the displayed Top 3 IDs
+in public list exclusions. `useExploreFilters` keeps the draft search separate
+from the submitted query, syncs browser history and stores public preferences.
+The filter controls, cards and voting panel share `BestRatedHelp`.
+
+`BuildDetails` remounts on build or session changes. It coordinates voting,
+deletion and sharing, and keeps one busy state for mutations. `BuildVotePanel`
+displays the score and vote controls. `BuildSetup` shows the description, gadget
+plate and maps. Only public details mount `BuildCommentsSection`, which loads
+and refreshes its own comment pages. Paging pauses during a mutation. Posting
+clears the submitted text only if the user has left it unchanged.
+
+`CardStats`, `BuildCard` and the share text use the same passive coverage rules.
+Only calculated or partial results supply adjusted values. The stat breakdown
+lists applied effects that make a nonzero contribution to the selected stat.
+
+The comparison picker clears stale choices while a new query is pending. Enter
+selects only a match for the current search. The shared API client preserves
+the HTTP status and retry delay even when the response has malformed error fields.
+
 ## Final source tree
 
 `frontend/src`:
@@ -112,21 +134,26 @@ The standalone `frontend/tests/voting.tsx` harness imports the moved auth/API mo
 │   │   ├── GoogleSignIn.tsx
 │   │   └── useAuthForm.ts
 │   ├── builds
+│   │   ├── BestRatedHelp.tsx
 │   │   ├── BuildCard.tsx
 │   │   ├── BuildComparison.test.tsx
 │   │   ├── BuildComparison.tsx
 │   │   ├── buildForm.test.ts
 │   │   ├── buildForm.ts
 │   │   ├── buildNavigation.ts
+│   │   ├── BuildSetup.tsx
 │   │   ├── buildSharing.test.ts
 │   │   ├── buildSharing.ts
+│   │   ├── BuildVotePanel.tsx
 │   │   ├── CardClarity.test.tsx
 │   │   ├── exploreFilters.ts
+│   │   ├── ExploreFiltersSection.tsx
 │   │   ├── machineComposition.ts
 │   │   ├── MachineSetup.tsx
 │   │   ├── TopCommunityBuilds.test.tsx
 │   │   ├── TopCommunityBuilds.tsx
-│   │   └── useBuildDraft.ts
+│   │   ├── useBuildDraft.ts
+│   │   └── useExploreFilters.ts
 │   ├── collection
 │   │   ├── Collection.test.tsx
 │   │   ├── Collection.tsx
@@ -138,6 +165,7 @@ The standalone `frontend/tests/voting.tsx` harness imports the moved auth/API mo
 │   │   ├── StockMachineCard.test.tsx
 │   │   └── StockMachineCard.tsx
 │   ├── comments
+│   │   ├── BuildCommentsSection.tsx
 │   │   ├── commentPagination.test.ts
 │   │   └── commentPagination.ts
 │   ├── maps
@@ -291,7 +319,7 @@ There are no production runtime dependency cycles or unresolved relative imports
 No alias or barrel exports were needed. Shared gadget metadata lives in gadgets; StatBar,
 StatLegend, and InfoPopover retain their existing implementations under shared UI.
 
-## Verification
+## Verification of the original file moves
 
 - `npm test`: 40 files / 359 tests passed before the final split of the Artwork
   test file. The coverage run below checks the final 41-file arrangement.
@@ -323,20 +351,15 @@ npm run test:coverage -- --maxWorkers=2
 npm run build
 ```
 
-## Later component splits
+## Further component splits
 
-These were kept intact apart from imports:
-
-- BuildEditor (518 lines): selection sections, gadget ordering/plate UI, and
-  recommendation/lock coordination are clear candidates for a later split.
-- BuildDetails (464 lines): voting/comments, setup presentation, and sharing
-  could be separated from route/session orchestration.
-- BuildRecommendationDialog (387 lines): configuration/priority controls and
-  result/delta presentation could be separated while retaining request/apply guards.
-- PassiveStats (214 lines): catalog rule badges/details and calculated stat panels
-  have distinct responsibilities; keep calculation explanations consistent.
-- ScenarioPreview (210 lines): context inputs and result presentation can be split
-  while retaining shared-scale geometry and stale-request handling.
+- Extract the gadget plate and ordering controls from `BuildEditor`. Keep draft
+  state, recommendation locks and saving in the editor.
+- Separate priority inputs and result comparison in `BuildRecommendationDialog`.
+  Keep the checks for outdated requests and drafts in the dialog.
+- Separate catalog rule badges from calculated panels in `PassiveStats`.
+- Separate context inputs from results in `ScenarioPreview`, retaining the common
+  stat scale and the check for outdated responses.
 
 The app shell remains outside unit-test coverage and is checked in the browser.
 Authenticated editor, ownership mutation, and recommendation Apply are covered

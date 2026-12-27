@@ -80,6 +80,25 @@ it("ignores an unavailable saved patch without repeatedly replacing the URL", ()
     .every(([path]) => !path.includes("gameVersionId"))).toBe(true);
 });
 
+it("preserves a search draft while applying a sort and resets the page on submit", async () => {
+  const user = userEvent.setup();
+  openExplore("/?search=Vector&sort=rated&page=2");
+  const field = screen.getByPlaceholderText(/Search titles/) as HTMLInputElement;
+  await user.clear(field);
+  await user.type(field, "Buster M");
+  await user.selectOptions(screen.getByRole("combobox", { name: /Sort by/ }), "score");
+  const location = () => screen.getByTestId("location").textContent;
+  expect(field.value).toBe("Buster M");
+  expect(location()).toContain("search=Vector&sort=score");
+  expect(location()).not.toContain("page=");
+  expect(localStorage.getItem("ringlab.explore.sort")).toBe("score");
+  await user.click(screen.getByRole("button", { name: "Search" }));
+  expect(location()).toContain("search=Buster+M&sort=score");
+  await user.click(screen.getByRole("button", { name: "Remove Search: Buster M" }));
+  expect(location()).not.toContain("search=");
+  expect(field.value).toBe("");
+});
+
 it("removing the sort chip clears the saved preference and restores Best rated", async () => {
   localStorage.setItem("ringlab.explore.sort", "score");
   openExplore("/?sort=score&page=2");

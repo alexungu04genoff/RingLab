@@ -3,25 +3,24 @@ import { SaveBuildButton } from "../features/saved-builds/SavedBuilds";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { api, ApiError, currentSessionGeneration, json } from "../shared/api/api";
 import { useAuth } from "../features/auth/auth";
-import { COMMENT_PAGE_SIZE } from "../features/comments/commentPagination";
+import { BuildVotePanel } from "../features/builds/BuildVotePanel";
+import { BuildSetup } from "../features/builds/BuildSetup";
 import { BuildCommentsSection } from "../features/comments/BuildCommentsSection";
 import { CollectionArtwork as Artwork } from "../features/collection/CollectionArtwork";
 import { buildDetailsOrigin } from "../features/builds/buildNavigation";
 import { BuildGadgetIcon, patchAge } from "../features/builds/BuildCard";
-import { countLabel, date } from "../shared/lib/format";
+import { date } from "../shared/lib/format";
 import { ErrorNotice } from "../shared/ui/ErrorNotice";
 import { MachineSetup } from "../features/builds/MachineSetup";
 import { MissingItems } from "../features/collection/Collection";
 import { RacingTypeBadge } from "../shared/ui/RacingTypeBadge";
 import { BuildStats } from "../features/stats/BaseStats";
 import { ScenarioPreview, scenarioSelection } from "../features/stats/ScenarioPreview";
-import { gadgetPlateStatus, savedBuildSetupIssues } from "../features/builds/buildForm";
+import { savedBuildSetupIssues } from "../features/builds/buildForm";
 import { formatBuildForSharing } from "../features/builds/buildSharing";
 import { persistedStatsPath } from "../features/stats/stats";
-import { RecommendedMapList } from "../features/maps/MapRecommendations";
 import { useLoad } from "../shared/hooks/useLoad";
-import type { Build, BuildStatsResult, CommentPage, GadgetRulesCatalog, ScenarioRulesCatalog, GameVersion, Vote } from "../shared/types";
-
+import type { Build, BuildStatsResult, GadgetRulesCatalog, ScenarioRulesCatalog, GameVersion, Vote } from "../shared/types";
 
 export function BuildDetails() {
   const { id } = useParams();
@@ -29,7 +28,6 @@ export function BuildDetails() {
   return <BuildDetailsContent key={`${id}:${user?.id ?? "anonymous"}:${currentSessionGeneration()}`} />;
 }
 
-// A new build gets fresh local state. Pending mutations can only update their old instance.
 function BuildDetailsContent() {
   const { id } = useParams();
   const mounted = useRef(true);
@@ -46,18 +44,13 @@ function BuildDetailsContent() {
   const versions = useLoad<GameVersion[]>("/game-versions");
   const gadgetRules = useLoad<GadgetRulesCatalog>("/stats/gadget-rules");
   const scenarioRules = useLoad<ScenarioRulesCatalog>("/stats/scenario-rules");
-  const [revision, setRevision] = useState(0);
-  const [page, setPage] = useState(0);
-  const comments = useLoad<CommentPage>(
-    build.data && build.data.visibility !== "PRIVATE" ? `/builds/${id}/comments?page=${page}&size=${COMMENT_PAGE_SIZE}` : "",
-    revision,
-  );
   const [vote, setVote] = useState<Vote>();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(!!location.state?.confirmDelete);
   const [unavailable, setUnavailable] = useState(false);
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">("idle");
+
   useEffect(() => {
     setVote(undefined);
     if (!user || !build.data || build.data.visibility === "PRIVATE") return;
@@ -72,6 +65,7 @@ function BuildDetailsContent() {
       });
     return () => controller.abort();
   }, [id, user, build.data]);
+
   async function act(task: () => Promise<void>, reportError: (message: string) => void = setError) {
     setBusy(true);
     reportError("");
@@ -84,8 +78,20 @@ function BuildDetailsContent() {
       setBusy(false);
     }
   }
+
+  function toggleVote(value: 1 | -1) {
+    return act(async () => {
+      const request = vote?.myVote === value ? json("DELETE") : json("PUT", { value });
+      setVote(await api<Vote>(`/builds/${id}/vote`, request));
+    });
+  }
+
+  async function deleteBuild() {
+    await api(`/builds/${id}`, json("DELETE"));
+    if (mounted.current) navigate("/my-builds");
+  }
+
   const b = build.data;
-  const summary = vote ?? b;
   if (unavailable) return <ErrorNotice message="This build is no longer available." />;
   if (!b)
     return (
@@ -94,33 +100,32 @@ function BuildDetailsContent() {
         {build.loading && <p role="status">Loading build…</p>}
       </>
     );
-  const plateStatus = gadgetPlateStatus(b.gadgets);
   const privateBuild = b.visibility === "PRIVATE";
   const setupIssues = savedBuildSetupIssues(b);
   const versionAge = patchAge(b.gameVersion, versions.data || []);
-  const shareBuild = b;
-  const shareVoteSummary = vote ?? shareBuild;
-  async function copySetup() {
+
+  async function copySetup(shareBuild: Build) {
+    const shareVoteSummary = vote ?? shareBuild;
     try {
       if (!navigator.clipboard) throw new Error("Clipboard is unavailable");
-      // Optional stats failure must not prevent sharing the saved setup itself.
-      const stats = await api<BuildStatsResult>(persistedStatsPath(shareBuild)).catch(() => undefined);
+      const shareStats = await api<BuildStatsResult>(persistedStatsPath(shareBuild)).catch(() => undefined);
+      if (!mounted.current) return;
       await navigator.clipboard.writeText(formatBuildForSharing({
         ...shareBuild,
         upvotes: shareVoteSummary.upvotes,
         downvotes: shareVoteSummary.downvotes,
-      }, window.location.href, stats));
+      }, window.location.href, shareStats));
       setCopyStatus("copied");
     } catch {
       setCopyStatus("error");
     }
     window.setTimeout(() => setCopyStatus("idle"), 2500);
   }
+
   return (
-    <>
-      <div className="build-details">
-        <ErrorNotice message={error} />
-        <div className="detail-heading">
+    <div className="build-details">
+      <ErrorNotice message={error} />
+      <div className="detail-heading">
         <div>
           <div className="detail-context">
             <div className="eyebrow accent">{privateBuild ? "PRIVATE BUILD" : "COMMUNITY BUILD"}</div>
@@ -159,46 +164,41 @@ function BuildDetailsContent() {
           <Link className="button" to={`/compare?left=${encodeURIComponent(b.id)}`}>
             Compare
           </Link>
-          {!privateBuild && <button onClick={copySetup}>
+          {!privateBuild && <button onClick={() => copySetup(b)}>
             {copyStatus === "copied" ? "✓ Copied" : copyStatus === "error" ? "Could not copy setup" : "Copy setup"}
           </button>}
           {user?.id === b.author.id && (
             <>
-            <Link className="button" to={`/builds/${id}/edit`}>
-              Edit build
-            </Link>
-            <Link className="button" to={`/builds/${id}/edit#visibility`}>
-              {privateBuild ? "Publish build" : "Make private"}
-            </Link>
-            <button className="danger" onClick={() => setConfirmDelete(true)}>
-              Delete
-            </button>
+              <Link className="button" to={`/builds/${id}/edit`}>
+                Edit build
+              </Link>
+              <Link className="button" to={`/builds/${id}/edit#visibility`}>
+                {privateBuild ? "Publish build" : "Make private"}
+              </Link>
+              <button className="danger" onClick={() => setConfirmDelete(true)}>
+                Delete
+              </button>
             </>
           )}
           <span className="sr-only" aria-live="polite">
             {copyStatus === "copied" ? "Setup copied to clipboard" : copyStatus === "error" ? "Could not copy setup" : ""}
           </span>
         </div>
-        </div>
-        {confirmDelete && (
+      </div>
+      {confirmDelete && (
         <div className="confirm panel" role="alert">
           <p>Delete this build and all its votes and comments?</p>
           <button
             className="danger"
             disabled={busy}
-            onClick={() =>
-              act(async () => {
-                await api(`/builds/${id}`, json("DELETE"));
-                if (mounted.current) navigate("/my-builds");
-              })
-            }
+            onClick={() => act(deleteBuild)}
           >
             Yes, delete build
           </button>{" "}
           <button onClick={() => setConfirmDelete(false)}>Cancel</button>
         </div>
-        )}
-        <div className="detail-grid">
+      )}
+      <div className="detail-grid">
         <div>
           <div className="loadout detail-loadout">
             <section className="panel loadout-item racer-loadout">
@@ -214,70 +214,7 @@ function BuildDetailsContent() {
               </div>
               <div className="racer-build-summary">
                 <div className="hero-details">
-                  {privateBuild ? <section className="vote-panel">
-                    <p>Community activity is hidden while this build is private.</p>
-                  </section> : <section className="vote-panel" aria-label="Community score and voting">
-                    <div className="eyebrow score-heading">
-                      COMMUNITY SCORE
-                      <span className="score-help" tabIndex={0} aria-label="How Best rated works">
-                        <span aria-hidden="true">i</span>
-                        <span role="tooltip">Best rated uses Wilson vote confidence. Exact ties favor newer patches, then fewer downvotes at zero confidence, then newer submissions.</span>
-                      </span>
-                    </div>
-                    <strong className="big-score" aria-live="polite">
-                      {summary?.score}
-                    </strong>
-                    <p
-                      className="muted vote-summary"
-                      aria-live="polite"
-                      aria-label={`Vote breakdown: ${countLabel(summary?.upvotes ?? 0, "upvote")}, ${countLabel(summary?.downvotes ?? 0, "downvote")}`}
-                    >
-                      <span className="upvote-count">↑ {summary?.upvotes}</span>
-                      <span aria-hidden="true"> · </span>
-                      <span className="downvote-count">↓ {summary?.downvotes}</span>
-                    </p>
-                    <div className="vote-buttons">
-                      {[1, -1].map((v) => (
-                        <button
-                          key={v}
-                          className={`${v === 1 ? "upvote-action" : "downvote-action"}${vote?.myVote === v ? " selected" : ""}`}
-                          aria-pressed={vote?.myVote === v}
-                          disabled={!user || busy || !vote}
-                          onClick={() =>
-                            act(async () =>
-                              {
-                                const updatedVote = await api<Vote>(
-                                  `/builds/${id}/vote`,
-                                  json(
-                                    vote?.myVote === v ? "DELETE" : "PUT",
-                                    vote?.myVote === v ? undefined : { value: v },
-                                  ),
-                                );
-                                setVote(updatedVote);
-                              }
-                            )
-                          }
-                        >
-                          {v === 1 ? "↑ Upvote" : "↓ Downvote"}
-                        </button>
-                      ))}
-                    </div>
-                    {user ? (
-                      <p className="muted">Click your active vote to remove it.</p>
-                    ) : (
-                      <p>
-                        <Link to="/login" state={{ from: `/builds/${b.id}` }}>
-                          Log in
-                        </Link>{" "}
-                        to vote.
-                      </p>
-                    )}
-                    <div className="score-description">
-                      <div className="eyebrow">BUILD NOTE</div>
-                      <p>{b.description || "No description provided."}</p>
-                      {b.description && <a href="#build-setup">Read full setup</a>}
-                    </div>
-                  </section>}
+                  <BuildVotePanel build={b} vote={vote} busy={busy} onVote={toggleVote} />
                   <div className="hero-stats">
                     <BuildStats build={b} loadedResult={stats} />
                     <ScenarioPreview selections={[{ label: b.title, selection: scenarioSelection(b) }]} />
@@ -320,61 +257,11 @@ function BuildDetailsContent() {
               </div>
             </section>
           </div>
-          <section className="panel" id="build-setup">
-            <h2>The setup</h2>
-            <p className="prose">
-              {b.description || "The author has not added a description."}
-            </p>
-          </section>
-          <section className="panel">
-            <div className="gadget-heading">
-              <h2>
-                Gadgets <span className="muted">· {b.gadgets.length}</span>
-              </h2>
-              <div className="gadget-status">
-                <span
-                  className={`gadget-plate-status ${plateStatus.valid ? "valid" : "invalid"}`}
-                  aria-label={`Gadget Plate status: ${plateStatus.summary}`}
-                >
-                  {plateStatus.valid
-                    ? `Valid · ${plateStatus.totalCost} / 6 slots`
-                    : plateStatus.summary.replace("Gadget Plate · ", "")}
-                </span>
-                <button className="gadget-info" type="button" aria-label="About Gadget Plate validation">
-                  <span aria-hidden="true">i</span>
-                  <span role="tooltip">Gadget Plate capacity is validated using current catalog costs. Other gadget compatibility rules are not modeled.</span>
-                </button>
-              </div>
-            </div>
-            {b.gadgets.length ? (
-              <ol className="detail-gadgets">
-                {b.gadgets.map((g, i) => (
-                  <li key={`${g.id}-${i}`}>
-                    <Artwork item={g} compact />
-                    <div className="gadget-copy">
-                      <strong>{g.name}</strong>
-                      <span className="gadget-cost">{g.slotCost === null
-                        ? "Cost unknown"
-                        : `${g.slotCost} ${g.slotCost === 1 ? "slot" : "slots"}`}</span>
-                      {g.description && <p>{g.description}</p>}
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <p className="muted">No gadgets selected.</p>
-            )}
-          </section>
-            <section className="panel" aria-label="Recommended maps">
-              <h2>Recommended maps</h2>
-              <RecommendedMapList recommendations={b.mapRecommendations} />
-            </section>
-            {privateBuild ? <p className="panel">Comments are unavailable while this build is private.</p>
-              : <BuildCommentsSection buildId={b.id} comments={comments} page={page} onPageChange={setPage}
-                onRefresh={() => setRevision(r => r + 1)} busy={busy} act={act} />}
-        </div>
+          <BuildSetup build={b} />
+          {privateBuild ? <p className="panel">Comments are unavailable while this build is private.</p>
+            : <BuildCommentsSection buildId={b.id} busy={busy} act={act} />}
         </div>
       </div>
-    </>
+    </div>
   );
 }

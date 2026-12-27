@@ -23,6 +23,35 @@ export class ApiError extends Error {
       ? `${message} Try again in ${retryAfterSeconds} seconds.` : message);
   }
 }
+
+function errorText(value: unknown) {
+  return typeof value === "string" && value.trim() ? value : undefined;
+}
+
+function errorMessage(status: number, data: { message?: unknown; violations?: unknown } | null) {
+  const message = errorText(data?.message);
+  if (message) return message;
+  if (Array.isArray(data?.violations)) {
+    const messages = data.violations.map(item => errorText(item?.message)).filter(Boolean);
+    if (messages.length) return messages.join(". ");
+  }
+  switch (status) {
+    case 401: return "Please log in to continue.";
+    case 403: return "You do not have permission to do that.";
+    case 404: return "This page could not be found.";
+    case 429: return "Too many requests.";
+    default: return "Something went wrong. Please try again.";
+  }
+}
+
+function retryDelay(header: string | null) {
+  if (!header) return undefined;
+  const seconds = /^\d+$/.test(header.trim())
+    ? Number(header)
+    : Math.ceil((Date.parse(header) - Date.now()) / 1000);
+  return Number.isFinite(seconds) && seconds >= 0 ? seconds : undefined;
+}
+
 export async function api<T>(
   path: string,
   options: RequestInit & { anonymous?: boolean; onHeaders?: (headers: Headers) => void } = {},
@@ -40,24 +69,11 @@ export async function api<T>(
       window.dispatchEvent(new Event("ringlab-session-expired"));
     }
     const data = await response.json().catch(() => null);
-    const violations = data?.violations
-      ?.map((v: { message: string }) => v.message)
-      .join(". ");
-    const retryAfter = response.status === 429 ? response.headers.get("Retry-After") : null;
-    const delay = retryAfter && /^\d+$/.test(retryAfter.trim())
-      ? Number(retryAfter) : retryAfter ? Math.ceil((Date.parse(retryAfter) - Date.now()) / 1000) : NaN;
     throw new ApiError(
       response.status,
-      data?.message ||
-        violations ||
-        ({
-          401: "Please log in to continue.",
-          403: "You do not have permission to do that.",
-          404: "This page could not be found.",
-        }[response.status] ??
-          "Something went wrong. Please try again."),
-      Number.isFinite(delay) && delay >= 0 ? delay : undefined,
-      typeof data?.field === "string" ? data.field : undefined,
+      errorMessage(response.status, data),
+      response.status === 429 ? retryDelay(response.headers.get("Retry-After")) : undefined,
+      errorText(data?.field),
     );
   }
   onHeaders?.(response.headers);

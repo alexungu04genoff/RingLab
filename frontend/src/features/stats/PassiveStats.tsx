@@ -1,6 +1,6 @@
 import { useId, useState } from "react";
 import type { BaseStats, GadgetRulesCatalog, PassiveStatsResult, RacingType } from "../../shared/types";
-import { statNames, type StatName } from "./stats";
+import { appliedStatEffects, statNames, type StatName, usablePassiveStats } from "./stats";
 import { StatBar, StatLegend } from "../../shared/ui/StatBar";
 import { InfoPopover } from "../../shared/ui/InfoPopover";
 import { gadgetTypeConditions } from "../gadgets/gadgetPresentation";
@@ -48,7 +48,6 @@ export function GadgetAdjustmentBadges({ gadgetId, value, catalog, selection }: 
   </span>;
 }
 
-/** Shows reviewed passive values before selection; type-dependent values retain their condition. */
 export function GadgetCatalogAdjustmentBadges({ gadgetId, catalog, selection }: {
   gadgetId: string; catalog?: GadgetRulesCatalog; selection?: GadgetTypeSelection;
 }) {
@@ -113,7 +112,7 @@ const groups = [
 
 export function PassiveStatsPanel({ value, compact = false }: { value?: PassiveStatsResult; compact?: boolean }) {
   if (!value) return <p className="muted">Passive gadget information is unavailable. Base stats remain available.</p>;
-  const unavailable = value.coverage === "UNSUPPORTED_VERSION" || value.coverage === "INVALID_LOADOUT";
+  const unavailable = !usablePassiveStats(value);
   const partial = value.coverage === "PARTIAL";
   const adjustmentLabel = (name: StatName) => unavailable ? "Unknown"
     : partial ? (value.effects.some(effect => effect.status === "APPLIED" && (effect.adjustment[name] ?? 0) !== 0)
@@ -134,15 +133,14 @@ export function PassiveStatsPanel({ value, compact = false }: { value?: PassiveS
         const base = value.base[name];
         const total = unavailable ? base : value.adjusted[name];
         const delta = unavailable ? null : value.adjustments[name];
-        const hasAppliedEffect = !unavailable && value.effects.some(effect => effect.status === "APPLIED"
-          && effect.adjustment[name] != null && effect.adjustment[name] !== 0);
+        const effects = unavailable ? [] : appliedStatEffects(value, name);
         const explanation = `${label}: base ${base ?? "unknown"}; gadget ${adjustmentLabel(name)}; ${unavailable ? "base shown" : partial ? "known subtotal" : "result"} ${total ?? "unknown"}`;
         return <div className={`stat-row stat-${name}`} key={name}>
           <div className="stat-label"><dt>{label}</dt><dd>{total ?? "—"}</dd></div>
           <div className="card-stat-meter">
           <StatBar base={base} racer={value.base.character?.[name] ?? null} machine={value.base.machine?.[name] ?? null}
-            passive={total} gadgetDelta={hasAppliedEffect ? delta : null} description={explanation} />
-          {hasAppliedEffect && <GadgetStatImpact name={name} value={value} />}
+            passive={total} gadgetDelta={effects.length ? delta : null} description={explanation} />
+          {effects.length > 0 && <GadgetStatImpact name={name} value={value} effects={effects} />}
           </div>
         </div>;
       })}</dl></>}
@@ -190,12 +188,13 @@ function CalculationNotes() {
   </InfoPopover>;
 }
 
-export function GadgetStatImpact({ name, value }: { name: StatName; value: PassiveStatsResult }) {
+export function GadgetStatImpact({ name, value, effects }: {
+  name: StatName;
+  value: PassiveStatsResult;
+  effects: PassiveStatsResult["effects"];
+}) {
   const tooltipId = useId();
   const [open, setOpen] = useState(false);
-  const effects = value.effects.filter(effect => effect.status === "APPLIED"
-    && effect.adjustment[name] != null && effect.adjustment[name] !== 0);
-  if (!effects.length) return null;
   const label = name[0].toUpperCase() + name.slice(1);
   return <span className="card-stat-impact" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}
     onBlur={() => setOpen(false)} onKeyDown={event => {

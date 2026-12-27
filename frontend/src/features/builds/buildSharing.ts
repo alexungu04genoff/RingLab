@@ -1,6 +1,6 @@
 import { gadgetPlateStatus } from "./buildForm";
 import type { Build, BuildStatsResult } from "../../shared/types";
-import { statNames } from "../stats/stats";
+import { statNames, usablePassiveStats } from "../stats/stats";
 import { coverageLabel, signedPoints } from "../stats/PassiveStats";
 import { machineTypeLabel } from "./machineComposition";
 import { mapSummary } from "../maps/mapSelection";
@@ -14,7 +14,7 @@ export function shareStats(stats?: BuildStatsResult): string[] {
   const base = `Base stats: ${statNames.map(name => `${name} ${stats[name] ?? "unknown"}`).join(" · ")}`;
   if (!stats.passive) return [base];
   const value = stats.passive;
-  const result = value.coverage === "UNSUPPORTED_VERSION" || value.coverage === "INVALID_LOADOUT" ? "unavailable"
+  const result = !usablePassiveStats(value) ? "unavailable"
     : statNames.map(name => `${name} ${stats[name] ?? "unknown"} ${signedPoints(value.adjustments[name])} = ${value.adjusted[name] ?? "unknown"}`).join(" · ");
   return [base, `Passive stats (${coverageLabel(value)}; Ver. ${value.supportedVersion}): ${result}`,
     "Known passive arithmetic only; excludes race-time effects and unresolved rules."];

@@ -57,14 +57,19 @@ function BuildSelector({ leftId }: { leftId: string }) {
   const params = new URLSearchParams({ page: "0", size: String(SELECTOR_PAGE_SIZE), sort: "newest" });
   if (search) params.set("search", search);
   if (mine) params.set("mine", "true");
-  const builds = useLoad<BuildPage>(`/builds?${params}`);
+  const debouncing = query.trim() !== search;
+  const builds = useLoad<BuildPage>(debouncing ? "" : `/builds?${params}`);
+  const searching = debouncing || builds.loading;
   const choices = (builds.data?.items ?? []).filter(({ id }) => id !== leftId);
   const choose = (build: Build) => navigate(compareUrl(leftId, build.id));
   return (
     <section className="panel compare-selector" aria-labelledby="compare-selector-heading">
       <div className="eyebrow">SECOND BUILD</div>
       <h2 id="compare-selector-heading">Choose a build to compare</h2>
-      {user && <label><input type="checkbox" checked={mine} onChange={e => setMine(e.target.checked)} />Search My Builds, including private builds</label>}
+      {user && <label><input type="checkbox" checked={mine} onChange={e => {
+        setMine(e.target.checked);
+        setActiveIndex(0);
+      }} />Search My Builds, including private builds</label>}
       <label>
         {mine ? "Search My Builds" : "Search community builds"}
         <div className="compare-combobox" ref={root} onBlur={(event) => {
@@ -99,13 +104,13 @@ function BuildSelector({ leftId }: { leftId: string }) {
                   ? `Ver. ${build.gameVersion.version}` : "Patch unspecified"}</span>
               </button>
             ))}
-            {!builds.loading && !builds.error && choices.length === 0 && (
+            {!searching && !builds.error && choices.length === 0 && (
               <span className="no-filter-results">No other builds found.</span>
             )}
           </div>
         </div>
       </label>
-      {builds.loading && <p role="status" className="muted">Searching builds…</p>}
+      {searching && <p role="status" className="muted">Searching builds…</p>}
       <ErrorNotice message={builds.error} />
       {builds.data && builds.data.total > SELECTOR_PAGE_SIZE && (
         <p className="muted">Showing the newest matches. Refine the title search to find another build.</p>

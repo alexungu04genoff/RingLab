@@ -80,3 +80,6 @@ footer {
   font-size: 13px;
   margin-bottom: 24px;
 }
+.back:has(+ .back) {
+  margin-inline-end: 18px;
+}

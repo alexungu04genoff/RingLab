@@ -1,8 +1,7 @@
-import type { BaseStats, Build, BuildDraft } from "../../shared/types";
+import type { BaseStats, Build, BuildDraft, PassiveStatsResult } from "../../shared/types";
 import { savedMachineSetupError } from "../builds/buildForm";
 
 export const statNames = ["speed", "acceleration", "handling", "power", "boost"] as const;
-// Changes with the reviewed server table; only calculation inputs participate in these keys.
 export const passiveRuleset = "crossworlds-1.4.1-passive-2026-10-03.1";
 export function passiveStatsPath(draft: Pick<BuildDraft,
   "gameVersionId" | "racerId" | "frontPartId" | "rearPartId" | "tirePartId" | "gadgetIds">) {
@@ -20,6 +19,15 @@ export function persistedStatsPath(build: Build) {
   return `/stats/persisted/${encodeURIComponent(build.id)}?${params}`;
 }
 export type StatName = typeof statNames[number];
+
+export function usablePassiveStats(value?: PassiveStatsResult) {
+  return value?.coverage === "CALCULATED" || value?.coverage === "PARTIAL" ? value : undefined;
+}
+
+export function appliedStatEffects(value: PassiveStatsResult, name: StatName) {
+  return value.effects.filter(effect => effect.status === "APPLIED"
+    && effect.adjustment[name] != null && effect.adjustment[name] !== 0);
+}
 
 export type StatsBreakdown = { character: BaseStats; machine: BaseStats };
 

@@ -76,6 +76,26 @@ describe("HTTP client contract", () => {
       message: "Title must not be blank",
     });
   });
+  it("keeps usable validation messages when some violations are malformed", async () => {
+    const body = {
+      message: " ",
+      field: "title",
+      violations: [null, { message: "Title required" }, {}, { message: 9 }, { message: "Select a racer" }],
+    };
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify(body), { status: 400 })));
+    await expect(api("/builds")).rejects.toMatchObject({
+      status: 400, field: "title", message: "Title required. Select a racer",
+    });
+  });
+  it("retains throttling information when the error payload has the wrong shape", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(
+      JSON.stringify({ message: {}, violations: "invalid" }),
+      { status: 429, headers: { "Retry-After": "9" } },
+    )));
+    await expect(api("/builds")).rejects.toMatchObject({
+      status: 429, retryAfterSeconds: 9, message: "Too many requests. Try again in 9 seconds.",
+    });
+  });
   it("retains Retry-After and authentication on throttling", async () => {
     setToken("valid-token");
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(

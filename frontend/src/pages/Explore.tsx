@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { useAuth } from "../features/auth/auth";
 import { CollectionArtwork as Artwork } from "../features/collection/CollectionArtwork";
 import { BuildCard } from "../features/builds/BuildCard";
@@ -9,16 +9,13 @@ import { ComparisonTray } from "../features/builds/BuildComparison";
 import { pageCardStats } from "../features/stats/CardStats";
 import { LatestNews } from "../features/news/LatestNews";
 import { TopCommunityBuilds } from "../features/builds/TopCommunityBuilds";
-import type { BuildPage, GameVersion, Machine, Racer, TopCommunitySnapshot } from "../shared/types";
+import type { BuildPage, GameVersion, Machine, Racer, RaceMap, TopCommunitySnapshot } from "../shared/types";
 import { LibraryIcon } from "../shared/ui/icons";
 import { ExploreFiltersSection } from "../features/builds/ExploreFiltersSection";
-import type { RaceMap } from "../shared/types";
-import {
-  activeExploreFilterChips, clearExploreFilters, PUBLIC_PATCH_PREFERENCE,
-  PUBLIC_SORT_PREFERENCE, readPreference, resolveGameVersion, resolvePage, resolveSort,
-  updateExploreParams,
-} from "../features/builds/exploreFilters";
+import { activeExploreFilterChips } from "../features/builds/exploreFilters";
+import { useExploreFilters } from "../features/builds/useExploreFilters";
 
+const PAGE_SIZE = 12;
 const SONIC_HERO_NAME = "Sonic the Hedgehog";
 const FEATURED_HERO_NAMES = new Set([
   'Miles "Tails" Prower',
@@ -64,18 +61,6 @@ export function selectRandomHeroRacers(
 
 export function Explore({ mine = false }: { mine?: boolean }) {
   const { user } = useAuth();
-  const [urlParams, setUrlParams] = useSearchParams();
-  const query = urlParams.get("search") ?? "";
-  const racer = urlParams.get("racerId") ?? "";
-  const machine = urlParams.get("machineId") ?? "";
-  const mapId = urlParams.get("mapId") ?? "";
-  const visibility = ["PUBLIC", "PRIVATE"].includes(urlParams.get("visibility") ?? "")
-    ? urlParams.get("visibility")! : "ALL";
-  const includeAllMaps = urlParams.get("includeAllMaps") !== "false";
-  const requestedGameVersion = urlParams.get("gameVersionId") ?? "";
-  const sort = resolveSort(urlParams.get("sort"), readPreference(PUBLIC_SORT_PREFERENCE), mine);
-  const page = resolvePage(urlParams.get("page"));
-  const [search, setSearch] = useState(query);
   const [newsVisible, setNewsVisible] = useState(true);
   const [spotlight, setSpotlight] = useState<TopCommunitySnapshot>();
   const [statsRefresh, setStatsRefresh] = useState(0);
@@ -83,14 +68,13 @@ export function Explore({ mine = false }: { mine?: boolean }) {
   const machines = useLoad<Machine[]>("/machines");
   const versions = useLoad<GameVersion[]>("/game-versions");
   const maps = useLoad<RaceMap[]>("/maps");
-  const savedGameVersion = mine ? null : readPreference(PUBLIC_PATCH_PREFERENCE);
-  const preferredGameVersion = requestedGameVersion || savedGameVersion || "";
-  const gameVersion = resolveGameVersion(
-    requestedGameVersion,
-    savedGameVersion,
-    versions.data?.map(({ id }) => id),
-    mine,
-  );
+  const {
+    urlParams, query, search, setSearch, page, sort, gameVersion, visibility, updateFilters, clearFilters, goToPage,
+  } = useExploreFilters(mine, versions.data);
+  const racer = urlParams.get("racerId") ?? "";
+  const machine = urlParams.get("machineId") ?? "";
+  const mapId = urlParams.get("mapId") ?? "";
+  const includeAllMaps = urlParams.get("includeAllMaps") !== "false";
   const heroRacers = useMemo(
     () => selectRandomHeroRacers(racers.data || []),
     [racers.data],
@@ -99,7 +83,7 @@ export function Explore({ mine = false }: { mine?: boolean }) {
     search: query,
     sort,
     page: String(page),
-    size: "12",
+    size: String(PAGE_SIZE),
     includeStats: "true",
   });
   if (racer) params.set("racerId", racer);
@@ -119,48 +103,7 @@ export function Explore({ mine = false }: { mine?: boolean }) {
   const activeChips = activeExploreFilterChips(
     urlParams, racers.data || [], machines.data || [], versions.data || [], mine, maps.data || [],
   );
-  useEffect(() => setSearch(query), [query]);
-  useEffect(() => {
-    const next = new URLSearchParams(urlParams);
-    let changed = false;
-    if (next.get("sort") !== sort) {
-      next.set("sort", sort);
-      changed = true;
-    }
-    if (next.get("page") && resolvePage(next.get("page")) === 0) {
-      next.delete("page");
-      changed = true;
-    }
-    if (versions.data && preferredGameVersion !== gameVersion) {
-      if (next.has("gameVersionId")) {
-        next.delete("gameVersionId");
-        changed = true;
-      }
-    } else if (gameVersion && !requestedGameVersion) {
-      next.set("gameVersionId", gameVersion);
-      changed = true;
-    }
-    if (changed) setUrlParams(next, { replace: true });
-  }, [gameVersion, preferredGameVersion, requestedGameVersion, setUrlParams, sort, urlParams, versions.data]);
 
-  function updateUrl(changes: Record<string, string>, resetPage = true) {
-    setUrlParams(updateExploreParams(urlParams, changes, resetPage));
-  }
-
-  function savePublicPreference(key: string, value: string) {
-    if (mine) return;
-    try {
-      if (value) localStorage.setItem(key, value);
-      else localStorage.removeItem(key);
-    } catch {
-    }
-  }
-
-  const clearFilters = () => {
-    setSearch("");
-    savePublicPreference(PUBLIC_PATCH_PREFERENCE, "");
-    setUrlParams(clearExploreFilters(urlParams));
-  };
   return (
     <>
       <ComparisonTray />
@@ -197,7 +140,7 @@ export function Explore({ mine = false }: { mine?: boolean }) {
       {!mine && <TopCommunityBuilds versions={versions.data || []} onSnapshot={setSpotlight} />}
       {mine && <div className="visibility-filters" role="group" aria-label="Build visibility">
         {(["ALL", "PUBLIC", "PRIVATE"] as const).map(value => <button key={value} type="button"
-          aria-pressed={visibility === value} onClick={() => updateUrl({ visibility: value })}>
+          aria-pressed={visibility === value} onClick={() => updateFilters({ visibility: value })}>
           {value === "ALL" ? "All" : value === "PUBLIC" ? "Public" : "Private"}
         </button>)}
         <span className="muted">Newest in My Builds uses creation time.</span>
@@ -205,21 +148,13 @@ export function Explore({ mine = false }: { mine?: boolean }) {
       <ExploreFiltersSection search={search} onSearchChange={setSearch}
         selection={{ racer, machine, gameVersion, mapId, includeAllMaps, sort }}
         racers={racers.data || []} machines={machines.data || []} versions={versions.data || []} maps={maps.data ?? []}
-        onChange={changes => {
-          if ("gameVersionId" in changes) savePublicPreference(PUBLIC_PATCH_PREFERENCE, changes.gameVersionId);
-          if ("sort" in changes) savePublicPreference(PUBLIC_SORT_PREFERENCE, changes.sort);
-          updateUrl(changes);
-        }} />
+        onChange={updateFilters} />
       {activeChips.length > 0 && (
         <div className="active-filters" aria-label="Active filters">
           {activeChips.map((chip) => (
             <button key={chip.key} type="button" className="filter-chip"
-              aria-label={`Remove ${chip.label}`} onClick={() => {
-                if (chip.key === "search") setSearch("");
-                if (chip.key === "gameVersionId") savePublicPreference(PUBLIC_PATCH_PREFERENCE, "");
-                if (chip.key === "sort") savePublicPreference(PUBLIC_SORT_PREFERENCE, "");
-                updateUrl(chip.key === "mapId" ? { mapId: "", includeAllMaps: "" } : { [chip.key]: "" });
-              }}>
+              aria-label={`Remove ${chip.label}`}
+              onClick={() => updateFilters(chip.key === "mapId" ? { mapId: "", includeAllMaps: "" } : { [chip.key]: "" })}>
               {chip.label} <span aria-hidden="true">×</span>
             </button>
           ))}
@@ -308,15 +243,15 @@ export function Explore({ mine = false }: { mine?: boolean }) {
                 )}
               </div>
             ))}
-          {builds.data && builds.data.total > 12 && (
+          {builds.data && builds.data.total > PAGE_SIZE && (
             <div className="pagination">
-              <button disabled={page === 0} onClick={() => updateUrl({ page: String(page - 1) }, false)}>
+              <button disabled={page === 0} onClick={() => goToPage(page - 1)}>
                 ← Previous
               </button>
               <span>Page {page + 1}</span>
               <button
-                disabled={(page + 1) * 12 >= builds.data.total}
-                onClick={() => updateUrl({ page: String(page + 1) }, false)}
+                disabled={(page + 1) * PAGE_SIZE >= builds.data.total}
+                onClick={() => goToPage(page + 1)}
               >
                 Next →
               </button>

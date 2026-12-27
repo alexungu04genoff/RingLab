@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { BestRatedHelp } from "./BestRatedHelp";
 import { ComponentsIcon, RacerIcon, SearchIcon, SortIcon, TagIcon } from "../../shared/ui/icons";
 import { SearchableFilter } from "../../shared/ui/SearchableFilter";
 import { MapFilter } from "../maps/MapRecommendations";
@@ -68,7 +69,7 @@ export function ExploreFiltersSection({ search, onSearchChange, selection, racer
       <MapFilter maps={maps} mapId={mapId} includeAllMaps={includeAllMaps}
         onChange={(id, include) => onChange({ mapId: id, includeAllMaps: id ? String(include) : "" })} />
       <div className="filter-with-help"><label>
-        <span className="sort-label"><SortIcon /> Sort by <span className="sort-help" tabIndex={0} aria-label="How Best rated works"><span aria-hidden="true">i</span><span role="tooltip">Best rated uses Wilson vote confidence. Exact ties favor newer patches, then fewer downvotes at zero confidence, then newer submissions.</span></span></span>
+        <span className="sort-label"><SortIcon /> Sort by <BestRatedHelp className="sort-help" /></span>
         <select
           value={sort}
           onChange={(e) => {
