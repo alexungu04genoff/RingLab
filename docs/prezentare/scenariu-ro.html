@@ -56,7 +56,7 @@ footer a{color:var(--green)}
 }
 </style>
 </head>
-<body data-draft="ringlab-ro-viteza-02">
+<body data-draft="ringlab-ro-acceleratie-03">
 <header>
   <div class="tools">
     <div class="brand">RingLab</div>
@@ -83,16 +83,16 @@ Am ales ca studiu de caz Sonic Racing: CrossWorlds. În acest joc, doi jucători
 
 De exemplu, îl aleg ca pilot pe Tails, unul dintre personajele jocului. Aleg apoi piesele vehiculului și adaug accesorii în limita spațiului disponibil. Pilotul, piesele și accesoriile formează împreună o configurație.
 
-Fiecare configurație are cinci caracteristici, exprimate în puncte. Acestea sunt viteza maximă, accelerația, manevrabilitatea, puterea și capacitatea de a încărca bonusul turbo. Dintre aceste statistici, mă voi opri la două. Viteza maximă îmi spune cât de repede pot merge în linie dreaptă, iar manevrabilitatea, cât de ușor pot lua o curbă.</textarea>
+Fiecare configurație are cinci caracteristici, exprimate în puncte. Acestea sunt viteza maximă, accelerația, manevrabilitatea, puterea și capacitatea de a încărca bonusul turbo. Pentru exemplul de azi mă interesează primele două. Viteza maximă îmi spune cât de repede poate merge vehiculul, iar accelerația îmi spune cât de repede prinde viteză.</textarea>
     </section>
     <section id="cap-02">
       <div class="chapter">Secțiunea 02 <small></small></div>
       <textarea class="heading" rows="1" aria-label="Titlul secțiunii 02">
-Câtă viteză aș sacrifica pentru un control mai bun?</textarea>
+Câtă viteză aș sacrifica pentru o accelerație mai bună?</textarea>
       <textarea rows="3" aria-label="Textul secțiunii 02">
-Să spunem că păstrez același pilot și schimb o singură piesă. Câștig cinci puncte la manevrabilitate, dar pierd trei puncte la viteză. Merită schimbarea?
+Să spunem că păstrez același pilot și schimb o singură piesă. Câștig cinci puncte la accelerație, dar pierd trei puncte la viteză. Merită schimbarea?
 
-Pe un circuit cu multe curbe, s-ar putea să merite. Aș accepta totuși să pierd cel mult 5% din punctajul maxim la viteză.
+Pe un circuit cu multe viraje, frânez des și vreau să prind din nou viteză cât mai repede. Pentru asta, sunt dispus să pierd cel mult 5% din punctajul maxim la viteză.
 
 Cu două variante în față, pot face comparația imediat. Când am sute de combinații, devine greu să verific pentru fiecare în parte dacă piesele sunt compatibile și dacă le-am deblocat în joc.
 
@@ -130,20 +130,20 @@ Aleg un vehicul de tip Boost. Pentru acest tip am nevoie doar de partea din faț
       <textarea class="heading" rows="1" aria-label="Titlul secțiunii 06">
 Cum stabilesc prioritățile?</textarea>
       <textarea rows="3" aria-label="Textul secțiunii 06">
-Pun viteza maximă pe primul loc și manevrabilitatea pe al doilea.
+Pun viteza maximă pe primul loc și accelerația pe al doilea.
 
-În modul strict, cer cea mai mare viteză posibilă. Doar dacă două variante sunt la fel de rapide, le compar și după manevrabilitate.
+În modul strict, aleg configurația cu cel mai mare punctaj la viteză. Dacă două configurații au același punctaj la viteză, o aleg pe cea care accelerează mai repede.
 
-În modul echilibrat, pot să accept o mică pierdere de viteză pentru a lua curbele mai ușor. Aleg acest mod și stabilesc cât sunt dispus să pierd.
+În modul echilibrat, pot să renunț la câteva puncte de viteză pentru o accelerație mai bună. Pentru exemplul de azi aleg acest mod.
 
-La viteză introduc 5%. La manevrabilitate las 0%, pentru că vreau cel mai bun control posibil dintre variantele rămase. Bifez opțiunea „Ignore” pentru celelalte trei caracteristici și pornesc căutarea.</textarea>
+La viteză introduc 5%. La accelerație las 0%, pentru că vreau cea mai bună accelerație dintre variantele rămase. Bifez opțiunea „Ignore” pentru celelalte trei caracteristici și pornesc căutarea.</textarea>
     </section>
     <section id="cap-07">
       <div class="chapter">Secțiunea 07 <small></small></div>
       <textarea class="heading" rows="1" aria-label="Titlul secțiunii 07">
 Cum citesc și salvez recomandarea?</textarea>
       <textarea rows="3" aria-label="Textul secțiunii 07">
-Înainte să aplic recomandarea, văd ce piese a ales sistemul și câte puncte obțin la fiecare caracteristică. Pot urmări câte variante au trecut de pragul de viteză și câte au rămas după ce algoritmul a comparat manevrabilitatea.
+Înainte să aplic recomandarea, văd ce piese a ales sistemul și câte puncte obțin la fiecare caracteristică. Pot urmări câte variante au trecut de pragul de viteză și câte au rămas după ce algoritmul a comparat accelerația.
 
 Aplic propunerea în editor. Am modificat doar schița. Pot să mai schimb o piesă, să salvez configurația ca privată sau să o public.</textarea>
     </section>
@@ -215,25 +215,25 @@ Dacă o valoare lipsește, o păstrez ca necunoscută. Un zero introdus automat 
       <textarea class="heading" rows="1" aria-label="Titlul secțiunii 13">
 Cum alege algoritmul între trei variante?</textarea>
       <textarea rows="3" aria-label="Textul secțiunii 13">
-Revin la întrebarea de la început. Merită să pierd trei puncte la viteză ca să câștig cinci la manevrabilitate?
+Revin la întrebarea de la început. Merită să pierd trei puncte la viteză ca să câștig cinci la accelerație?
 
 Să luăm un exemplu cu cifre simple. Am trei variante compatibile și toate piesele sunt în colecția mea.
 
-Prima are 60 de puncte la viteză și 40 la manevrabilitate.
+Prima are 60 de puncte la viteză și 40 la accelerație.
 
-A doua are 57 la viteză și 45 la manevrabilitate.
+A doua are 57 la viteză și 45 la accelerație.
 
-A treia are 56 la viteză și 50 la manevrabilitate.
+A treia are 56 la viteză și 50 la accelerație.
 
 În modul strict, aleg prima variantă. E cea mai rapidă.
 
 În modul echilibrat, primul pas este să aflu cât pot pierde la viteză. Maximul este 60. Cinci la sută din 60 înseamnă trei puncte. Scad trei din 60 și obțin pragul de 57.
 
-Al doilea pas este să elimin tot ce se află sub acest prag. A treia variantă are doar 56 de puncte. Chiar dacă ia cel mai bine curbele, pierde prea mult la viteză.
+Al doilea pas este să elimin tot ce se află sub acest prag. A treia variantă are doar 56 de puncte. Chiar dacă accelerează cel mai repede, pierde prea mult la viteză.
 
-În ultimul pas compar manevrabilitatea celor două variante rămase. Prima are 40 de puncte, iar a doua are 45. O aleg pe a doua.
+În ultimul pas compar accelerația celor două variante rămase. Prima are 40 de puncte, iar a doua are 45. O aleg pe a doua.
 
-Așadar, câștig cinci puncte la manevrabilitate și pierd exact cât am spus că accept la viteză.</textarea>
+Față de prima variantă, câștig cinci puncte la accelerație și pierd doar trei la viteză. Mă încadrez exact în limita de 5%.</textarea>
     </section>
     <section id="cap-14">
       <div class="chapter">Secțiunea 14 <small></small></div>
@@ -277,7 +277,7 @@ Când i-am permis să schimbe și accesoriile, numărul de combinații a crescut
       <textarea class="heading" rows="1" aria-label="Titlul secțiunii 17">
 Care este contribuția lucrării?</textarea>
       <textarea rows="3" aria-label="Textul secțiunii 17">
-Am pornit de la o decizie pe care o ia un jucător înainte de cursă. Câtă viteză merită să piardă pentru a controla mai ușor vehiculul în curbe?
+Am pornit de la o decizie pe care o ia un jucător înainte de cursă. Câtă viteză merită să piardă pentru o accelerație mai bună?
 
 În RingLab, jucătorul stabilește limita. Contribuția mea este metoda prin care aplicația găsește o configurație care respectă acea limită, explică alegerea și arată când poate confirma că rezultatul e optim.
 

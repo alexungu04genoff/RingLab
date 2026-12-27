@@ -1,6 +1,6 @@
 # RingLab · Prezentarea lucrării de licență
 
-Un jucător vrea să păstreze pilotul preferat și acceptă să piardă cel mult 5% la viteză pentru o manevrabilitate mai bună. Cum alege o configurație cu piesele pe care le are deja?
+Un jucător vrea să păstreze pilotul preferat și acceptă să piardă cel mult 5% la viteză pentru o accelerație mai bună. Cum alege o configurație cu piesele pe care le are deja?
 
 Întrebarea lucrării este cum putem verifica dacă recomandarea respectă ordinea priorităților și toleranțele jucătorului când timpul de calcul este limitat. Jocul de curse oferă un studiu de caz cu restricții de compatibilitate, date care se schimbă între versiuni și multe combinații posibile.
 
@@ -8,13 +8,13 @@ Un jucător vrea să păstreze pilotul preferat și acceptă să piardă cel mul
 
 [Scenariul editabil](scenariu-ro.html) începe cu jocul, configurația și cele cinci statistici. Deschide fișierul local în browser și editează direct titlurile sau paragrafele. „Salvează HTML” descarcă o copie editabilă, iar „Text (.txt)” exportă titlurile și textul pentru repetiție. Această versiune de lucru nu are timpi fixați.
 
-Exemplul din secțiunea 13 folosește punctaje ilustrative. Pentru filmare, alege modul echilibrat, viteza pe primul loc cu o toleranță de 5%, manevrabilitatea pe al doilea loc cu 0% și „Ignore” pentru restul. Înregistrează rezultatele reale din editor separat de explicația numerică. Aceasta folosește trei perechi de punctaje, în ordinea viteză și manevrabilitate.
+Exemplul din secțiunea 13 folosește punctaje ilustrative. Pentru filmare, alege modul echilibrat, viteza pe primul loc cu o toleranță de 5%, accelerația pe al doilea loc cu 0% și „Ignore” pentru restul. Înregistrează rezultatele reale din editor separat de explicația numerică. Aceasta folosește trei perechi de punctaje, în ordinea viteză și accelerație.
 
-| Varianta | Viteză | Manevrabilitate | Decizia în modul echilibrat |
+| Varianta | Viteză | Accelerație | Decizia în modul echilibrat |
 | --- | ---: | ---: | --- |
 | A | 60 | 40 | Stabilește maximul de viteză. |
-| B | 57 | 45 | Atinge pragul de 57 și câștigă la manevrabilitate. |
-| C | 56 | 50 | Este eliminată înainte de comparația manevrabilității. |
+| B | 57 | 45 | Atinge pragul de 57 și câștigă la accelerație. |
+| C | 56 | 50 | Este eliminată înainte de a compara accelerațiile. |
 
 ## Înregistrarea anterioară
 
