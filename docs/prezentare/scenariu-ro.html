@@ -56,7 +56,7 @@ footer a{color:var(--green)}
 }
 </style>
 </head>
-<body data-draft="ringlab-ro-acceleratie-03">
+<body data-draft="ringlab-ro-sega-04">
 <header>
   <div class="tools">
     <div class="brand">RingLab</div>
@@ -96,16 +96,16 @@ Pe un circuit cu multe viraje, frânez des și vreau să prind din nou viteză c
 
 Cu două variante în față, pot face comparația imediat. Când am sute de combinații, devine greu să verific pentru fiecare în parte dacă piesele sunt compatibile și dacă le-am deblocat în joc.
 
-De aici am pornit în lucrarea mea. Cum poate aplicația să găsească o configurație care respectă preferințele jucătorului și cum pot verifica dacă a făcut alegerea corectă?</textarea>
+De aici am pornit în lucrarea mea. Cum poate aplicația să îmi recomande o configurație care să respecte preferințele mele? Și cum pot verifica dacă a făcut alegerea corectă?</textarea>
     </section>
     <section id="cap-03" data-group="Demonstrație">
       <div class="chapter">Secțiunea 03 <small></small></div>
       <textarea class="heading" rows="1" aria-label="Titlul secțiunii 03">
 Ce pot face după autentificare?</textarea>
       <textarea rows="3" aria-label="Textul secțiunii 03">
-Încep cu pagina pe care o vede orice vizitator. Pot să caut o configurație pentru Tails și să văd ce piese a folosit alt jucător.
+Încep cu pagina pe care o vede orice vizitator. Pot să caut o configurație pentru Tails și să văd ce piese a folosit alt utilizator.
 
-Să presupunem că îmi place configurația, dar îmi lipsește una dintre piese. Mă autentific ca să pot lucra pe o copie și să salvez propria variantă. Configurația autorului rămâne neschimbată.</textarea>
+Să presupunem că îmi place configurația, dar îmi lipsește una dintre piese. Mă autentific ca să pot lucra pe o copie și să salvez propria variantă. Configurația publicată de celălalt utilizator rămâne neschimbată.</textarea>
     </section>
     <section id="cap-04">
       <div class="chapter">Secțiunea 04 <small></small></div>
@@ -114,7 +114,7 @@ Ce am în colecție?</textarea>
       <textarea rows="3" aria-label="Textul secțiunii 04">
 În colecția personală marchez ce am deblocat în joc. De exemplu, dacă debifez piesa care îmi lipsește, aplicația o va exclude din recomandările mele. Același lucru este valabil pentru piloți și accesorii.
 
-Pot totuși să salvez manual o configurație pe care vreau să o încerc mai târziu. Colecția limitează doar ce poate alege automat algoritmul.</textarea>
+Pot totuși să salvez manual o idee de configurație pe care vreau să o încerc mai târziu. Colecția limitează doar ce poate alege automat algoritmul.</textarea>
     </section>
     <section id="cap-05">
       <div class="chapter">Secțiunea 05 <small></small></div>
@@ -145,7 +145,7 @@ Cum citesc și salvez recomandarea?</textarea>
       <textarea rows="3" aria-label="Textul secțiunii 07">
 Înainte să aplic recomandarea, văd ce piese a ales sistemul și câte puncte obțin la fiecare caracteristică. Pot urmări câte variante au trecut de pragul de viteză și câte au rămas după ce algoritmul a comparat accelerația.
 
-Aplic propunerea în editor. Am modificat doar schița. Pot să mai schimb o piesă, să salvez configurația ca privată sau să o public.</textarea>
+Aplic propunerea în editor. Am modificat doar schița. Pot să modific în continuare orice element al configurației propuse de algoritm. Aleg apoi dacă o salvez ca privată sau o public.</textarea>
     </section>
     <section id="cap-08">
       <div class="chapter">Secțiunea 08 <small></small></div>
@@ -165,9 +165,11 @@ De ce apare prima o configurație cu un vot negativ?</textarea>
       <textarea rows="3" aria-label="Textul secțiunii 09">
 Cum stabilesc însă ordinea în clasament? Am două exemple din mediul meu de dezvoltare. Prima configurație a primit trei voturi, toate favorabile. A doua a primit 41 de voturi, dintre care 40 favorabile.
 
-Dacă m-aș uita doar la procent, prima ar câștiga cu 100%. Dar este suficient un singur vot negativ ca procentul ei să scadă la 75%. În cazul celei de-a doua, un vot în plus ar schimba mult mai puțin rezultatul.
+Dacă m-aș uita doar la procent, prima ar câștiga cu 100%. Dacă următorul vot este negativ, procentul ei scade de la 100% la 75%. În cazul celei de-a doua configurații, un vot negativ în plus ar duce la o scădere de la aproximativ 98% la 95%.
 
-De aceea folosesc limita inferioară a intervalului de încredere Wilson. Aceasta ține cont atât de proporția voturilor favorabile, cât și de numărul total de voturi. În acest exemplu, configurația cu 40 de voturi favorabile din 41 apare prima.</textarea>
+Diferența se explică prin mărimea eșantionului, adică numărul de voturi pe care se bazează fiecare procent. În primul caz avem doar trei voturi, iar în al doilea avem 41.
+
+De aceea folosesc limita inferioară a intervalului de încredere Wilson. Ea ține cont atât de proporția voturilor favorabile, cât și de mărimea eșantionului. În acest exemplu, configurația cu 40 de voturi favorabile din 41 apare prima.</textarea>
     </section>
     <section id="cap-10">
       <div class="chapter">Secțiunea 10 <small></small></div>
@@ -187,17 +189,15 @@ Astfel, ambele pagini folosesc același clasament. Celălalt site nu are nevoie 
       <textarea class="heading" rows="1" aria-label="Titlul secțiunii 11">
 Ce se întâmplă dacă Steam nu răspunde?</textarea>
       <textarea rows="3" aria-label="Textul secțiunii 11">
-Să vedem acum ce se întâmplă dacă schimbăm sursa datelor. În mod normal, RingLab preia știrile despre joc de la Steam, platforma prin care se distribuie jocul.
+Un alt exemplu este modul în care RingLab afișează informații despre schimbările din joc. În mod normal, aplicația preia aceste anunțuri de pe Steam, platforma prin care se distribuie jocul.
 
-Acum simulez o întrerupere a conexiunii cu Steam. Titlurile au rămas pe ecran. Mesajul de deasupra lor îmi arată când a fost salvată copia pe care o citesc.
+Ce se întâmplă dacă Steam nu răspunde? RingLab poate afișa ultima copie salvată în PostgreSQL. Utilizatorul vede și data salvării, ca să știe cât de recente sunt informațiile.
 
-Cum e posibil? Serviciul de știri face de fiecare dată aceeași cerere. Cere cel mult cinci știri, începând cu cea mai recentă. În cod, acest contract se numește GameNewsRepository.
+Indiferent de sursă, serviciul din RingLab cere cel mult cinci anunțuri, începând cu cel mai recent. În cod, interfața care definește această cerere se numește GameNewsRepository.
 
-Am două adaptoare care respectă același contract. Unul citește de la Steam, celălalt din PostgreSQL. Ambele returnează o listă de știri în același format. Fiecare știre are un identificator, un titlu, un link și data publicării. Data salvării se transmite separat, în antetul răspunsului HTTP.
+Am două adaptoare care respectă același contract. Unul citește de pe Steam, celălalt din PostgreSQL. Ambele returnează o listă de obiecte de tip GameNewsItem. Fiecare conține un identificator, un titlu, un link și data publicării. Data salvării copiei se transmite separat, în headerul răspunsului HTTP.
 
-Un al treilea adaptor se ocupă de comutare. Încearcă mai întâi Steam. Dacă Steam nu răspunde, cere copia din baza de date. Am putut adăuga această alternativă fără să modific serviciul de știri sau modelul unei știri.
-
-RingLab încearcă să actualizeze copia la fiecare 24 de ore, chiar dacă nimeni nu deschide pagina. Restabilesc acum conexiunea. La următoarea cerere, știrile vin din nou de la Steam.</textarea>
+Un al treilea adaptor decide la ce sursă să apeleze. Încearcă mai întâi Steam și, dacă acesta nu răspunde, cere copia din baza de date. Astfel, am putut adăuga o sursă de rezervă fără să modific serviciul, interfața sau modelul de date.</textarea>
     </section>
     <section id="cap-12">
       <div class="chapter">Secțiunea 12 <small></small></div>
@@ -208,7 +208,7 @@ Am dezvoltat interfața în React, cu TypeScript, iar pe server folosesc Java ș
 
 După o actualizare a jocului, aceeași piesă poate avea alt punctaj. De aceea păstrez statisticile piloților și ale pieselor, precum și regulile pentru accesorii, în funcție de versiunea jocului.
 
-Dacă o valoare lipsește, o păstrez ca necunoscută. Un zero introdus automat ar putea schimba recomandarea.</textarea>
+Dacă o valoare lipsește, o păstrez ca necunoscută. Înlocuirea ei automată cu zero ar putea schimba recomandarea.</textarea>
     </section>
     <section id="cap-13" data-group="Algoritm și evaluare">
       <div class="chapter">Secțiunea 13 <small></small></div>
@@ -253,9 +253,11 @@ Cum verific dacă am eliminat variantele corecte?</textarea>
       <textarea rows="3" aria-label="Textul secțiunii 15">
 Cum verific dacă, încercând să economisesc timp, am eliminat tocmai soluția corectă?
 
-Am scris o a doua metodă, care încearcă toate combinațiile valide. Pe cataloage mici îmi permit să fac asta, așa că pot folosi rezultatul ei ca punct de comparație.
+Pentru asta, am creat 240 de cataloage mici de test. Prin catalog înțeleg lista de piloți, vehicule, piese și accesorii disponibile într-o versiune a jocului, împreună cu punctajele și regulile lor. Colecția personală îmi spune ce a deblocat jucătorul din acel catalog.
 
-Am folosit 240 de cataloage mici. Pentru fiecare am făcut două comparații, una cu toleranțe diferite și una cu toate toleranțele la zero. În toate cele 480 de comparații, metodele au ales aceeași configurație.
+Am scris și o metodă de referință care încearcă toate combinațiile valide. Tocmai de aceea am ales cataloage mici, ca să pot verifica fiecare posibilitate într-un timp rezonabil.
+
+Pentru fiecare catalog am făcut două comparații. Prima dată am variat toleranțele, iar a doua oară le-am fixat pe toate la zero. În toate cele 480 de comparații, metodele au ales aceeași configurație.
 
 Ambele metode calculează punctajele la fel. Așadar, testul verifică selecția. Datele despre joc trebuie verificate separat.</textarea>
     </section>
@@ -277,11 +279,17 @@ Când i-am permis să schimbe și accesoriile, numărul de combinații a crescut
       <textarea class="heading" rows="1" aria-label="Titlul secțiunii 17">
 Care este contribuția lucrării?</textarea>
       <textarea rows="3" aria-label="Textul secțiunii 17">
-Am pornit de la o decizie pe care o ia un jucător înainte de cursă. Câtă viteză merită să piardă pentru o accelerație mai bună?
+La început am întrebat dacă merită să pierd trei puncte la viteză ca să câștig cinci la accelerație. În exemplul nostru, da. Am obținut o accelerație mai bună și am respectat limita de 5% stabilită de jucător.
 
-În RingLab, jucătorul stabilește limita. Contribuția mea este metoda prin care aplicația găsește o configurație care respectă acea limită, explică alegerea și arată când poate confirma că rezultatul e optim.
+Contribuția mea principală este sistemul de recomandare. Jucătorul poate vedea de ce a fost aleasă o configurație, iar eu pot verifica rezultatul și pot preciza când algoritmul a găsit soluția optimă.
 
-În continuare, aș vrea să le dau mai multor jucători aceeași sarcină, cu și fără recomandări. Aș măsura cât timp le ia să aleagă o configurație și aș verifica dacă pot explica ce au câștigat și la ce au renunțat.
+Am folosit React și TypeScript pentru interfața în care jucătorul își stabilește prioritățile și urmărește selecția. Pe server am implementat algoritmul în Java, folosind Quarkus pentru aplicația web. Datele sunt stocate în PostgreSQL.
+
+Ce îmi permite arhitectura hexagonală să fac în continuare? Să presupunem că SEGA ar pune la dispoziție un API oficial cu toate statisticile piloților și ale pieselor, pentru fiecare versiune a jocului.
+
+Aș scrie un adaptor care să transforme datele primite de la SEGA în formatul pe care RingLab îl folosește deja. De exemplu, dacă SEGA ar numi punctajul pentru viteză „topSpeed”, adaptorul ar prelua valoarea și ar pune-o în câmpul „speed” din modelul meu.
+
+Cât timp adaptorul respectă același contract, pot schimba sursa statisticilor fără să modific modelul de date, algoritmul de recomandare sau interfața pe care o folosește jucătorul.
 
 Vă mulțumesc!</textarea>
     </section>
