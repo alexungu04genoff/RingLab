@@ -6,7 +6,7 @@ Un jucător vrea să păstreze pilotul preferat și acceptă să piardă cel mul
 
 ## Prezentarea pe scurt
 
-[RingLab pe scurt](pe-scurt.html) păstrează cele 17 capitole ale scenariului actualizat, cu valorile numerice scrise în cifre. Secțiunile despre verificarea algoritmului și limitele căutării se pot deschide separat. Cele 3 clipuri arată colecția personală, crearea configurației pentru Tails și copierea unei configurații publice.
+[RingLab pe scurt](pe-scurt.html) păstrează cele 17 capitole ale scenariului actualizat, cu valorile numerice scrise în cifre. Secțiunile despre verificarea algoritmului și limitele căutării se pot deschide separat. Primele 2 clipuri arată colecția personală și crearea configurației pentru Tails. În al treilea clip, trec cu mouse-ul peste accesoriul Speed Character Kit și peste valorile modificate la Proto Man. Viteza crește de la 41 la 48, iar accelerația scade de la 44 la 39. Apoi caut „Vector”, filtrez după piesele de la Buster M, votez, adaug configurația la favorite și creez o copie.
 
 Cele 2 capturi și [diagrama API-ului public](figuri/api-clasament.svg) se pot mări. Diagramele din text explică sursa de rezervă pentru anunțuri, voturile și eliminarea combinațiilor care nu ating pragul de viteză. În exemplul cu 3 variante, modifică pierderea admisă între 0% și 10% pentru a vedea cum se schimbă rezultatul.
 
