@@ -9,6 +9,7 @@ import com.tngtech.archunit.lang.SimpleConditionEvent;
 import com.tngtech.archunit.core.importer.ImportOption;
 import com.tngtech.archunit.lang.ArchRule;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
 import dev.ringlab.domain.build.ranking.*;
 import java.time.Instant;
 import java.util.*;
@@ -17,43 +18,42 @@ import static org.junit.jupiter.api.Assertions.*;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class ArchitectureTest {
+
+    private final JavaClasses productionClasses = new ClassFileImporter()
+            .withImportOption(new ImportOption.DoNotIncludeTests())
+            .importPackages("dev.ringlab");
 
     @Test
     void publicationRulesAreApplicationPolicyAndInboundCodeCannotBypassPorts() {
-        var imported = new ClassFileImporter().withImportOption(new ImportOption.DoNotIncludeTests())
-                .importPackages("dev.ringlab");
         classes().that().haveSimpleName("BuildAccessPolicy").should()
-                .resideInAPackage("dev.ringlab.application.build").check(imported);
+                .resideInAPackage("dev.ringlab.application.build").check(productionClasses);
         classes().that().haveSimpleName("BuildService").or().haveSimpleName("SavedBuildService")
                 .or().haveSimpleName("CommunitySnapshotAssembler").should().dependOnClassesThat()
-                .haveFullyQualifiedName("dev.ringlab.application.build.BuildAccessPolicy").check(imported);
-        inbound_adapters_use_input_ports.check(imported);
+                .haveFullyQualifiedName("dev.ringlab.application.build.BuildAccessPolicy").check(productionClasses);
+        inbound_adapters_use_input_ports.check(productionClasses);
     }
 
     @Test
     void layer_dependencies_follow_the_architecture() {
-        JavaClasses classes = new ClassFileImporter()
-                .withImportOption(new ImportOption.DoNotIncludeTests())
-                .importPackages("dev.ringlab");
-
-        domain_depends_only_on_jdk_or_domain.check(classes);
-        application_does_not_depend_on_adapters_or_rest_or_persistence.check(classes);
-        ports_remain_independent_of_application_and_adapters.check(classes);
-        persistence_does_not_own_ranking.check(classes);
-        ports_depend_only_on_jdk_or_domain.check(classes);
-        inbound_adapters_use_input_ports.check(classes);
-        outbound_adapters_do_not_depend_on_input_ports.check(classes);
-        adapters_do_not_execute_recommendations.check(classes);
+        domain_depends_only_on_jdk_or_domain.check(productionClasses);
+        application_does_not_depend_on_adapters_or_rest_or_persistence.check(productionClasses);
+        ports_remain_independent_of_application_and_adapters.check(productionClasses);
+        persistence_does_not_own_ranking.check(productionClasses);
+        ports_depend_only_on_jdk_or_domain.check(productionClasses);
+        inbound_adapters_use_input_ports.check(productionClasses);
+        outbound_adapters_do_not_depend_on_input_ports.check(productionClasses);
+        adapters_do_not_execute_recommendations.check(productionClasses);
         noClasses().that().resideInAnyPackage("..adapter..", "..application.build.recommendation..")
                 .should().dependOnClassesThat().haveFullyQualifiedName("dev.ringlab.domain.gamedata.ScenarioStatsCalculator")
-                .check(classes);
+                .check(productionClasses);
         noClasses().that().resideInAPackage("..domain.build.recommendation..")
                 .should().dependOnClassesThat().haveSimpleNameStartingWith("Scenario")
-                .check(classes);
+                .check(productionClasses);
         noClasses().that().haveSimpleName("ScenarioStatsService").should().dependOnClassesThat()
                 .resideInAnyPackage("..domain.build.recommendation..", "..domain.collection..", "..adapter..")
-                .check(classes);
+                .check(productionClasses);
     }
 
     private static final ArchRule domain_depends_only_on_jdk_or_domain = classes()
@@ -173,7 +173,6 @@ class ArchitectureTest {
             public void check(JavaClass type, ConditionEvents events) {
                 for (var dependency : type.getDirectDependenciesFromSelf()) {
                     String target = dependency.getTargetClass().getName();
-                    // The enclosing class can appear as metadata for its nested Candidate record.
                     if (target.startsWith("dev.ringlab.domain.build.ranking.")
                             && !target.equals(BuildRanking.Candidate.class.getName())
                             && !target.equals(BuildRanking.class.getName())) {
@@ -183,9 +182,6 @@ class ArchitectureTest {
                 for (var call : type.getMethodCallsFromSelf()) {
                     String owner = call.getTarget().getOwner().getName();
                     String method = call.getTarget().getName();
-                    // Private bookmark chronology is database pagination, not public build ranking.
-                    // This exception permits only Criteria ordering in this adapter; ranking policy
-                    // dependencies, comparators and local sorting remain forbidden everywhere.
                     boolean bookmarkChronology = type.getName().equals(
                             "dev.ringlab.adapter.out.db.build.SavedBuildDbAdapter")
                             && owner.equals("jakarta.persistence.criteria.CriteriaQuery") && method.equals("orderBy");

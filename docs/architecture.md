@@ -286,7 +286,9 @@ not presented as volumetric DDoS prevention.
 
 Application services own input validity as well as orchestration. AuthService validates private input records with the existing Jakarta Validator, preserving the same username/email/password constraints as REST without depending on REST DTOs. Login preserves legacy credential acceptance, including whitespace passwords, and never trims passwords. BuildService delegates draft text, references, composition, patch and gadget validation to BuildDraftValidator; it retains query validation, ownership and persistence orchestration. CommentService explicitly validates text, null inputs and pagination bounds. REST Bean Validation remains an early transport check; no HTTP types flow inward.
 
-Outbound method documentation specifies literal search, any-part source-machine matching, comment/version ordering, vote absence/bulk-summary conventions and atomic replacement. UserDbAdapter translates only PostgreSQL uniqueness violations for the Flyway username/email constraints; unrelated failures reach the safe unexpected-error boundary.
+Build searches treat titles literally and match a source machine when any selected part belongs to it. `BuildService` validates the map filter once for both Explore and My Builds. After loading a ranked page, it checks each build against the same `BuildAccessPolicy` used for details. A build made private between ranking and loading therefore drops out of a public page.
+
+UserDbAdapter translates only PostgreSQL uniqueness violations for the Flyway username/email constraints. Unrelated failures reach the safe unexpected-error boundary.
 
 ### News availability
 
@@ -652,9 +654,11 @@ the existing comparison route. Route changes preserve selection; a reload clears
 page. `BaseStatsService.buildPage` uses the saved references and request-local maps,
 reading each distinct patch's racer and part maps once. It uses the same domain
 `BaseStatsBreakdown.calculate` as the single-build endpoint. Pagination, ranking,
-exclusions and response assembly precede enrichment. Failure omits the map and adds
-a safe `statsError` while preserving the normal page. Default callers receive the
-original four fields. Explore/My Builds consume this map; Top 3 keeps snapshot stats.
+exclusions and response assembly precede enrichment. Both the build list and saved
+builds use `BuildPageStats` to map the results. If the calculation fails, the page
+still loads with a safe `statsError` and no stats map. The default build list
+returns the original four fields. Explore and My Builds use the optional map.
+Top 3 keeps its snapshot stats.
 See [browsing improvements](browsing-improvements.md) for UI behavior and validation.
 
 ## Author-selected map preferences

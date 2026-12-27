@@ -131,6 +131,31 @@ class BuildServiceTest {
   }
 
   @Test
+  void validatesMapFilterOnlyOncePerOwnerPage() {
+    UUID mapId = addMap("Known", 1);
+    var filter = new BuildUseCase.Filter(null, null, null, null, null, Set.of(), mapId, false);
+    service.listMine(authorId, new BuildUseCase.Query(filter, BuildSort.NEWEST, 0, 12), null);
+    assertEquals(1, gameData.mapReads);
+  }
+
+  @Test
+  void buildPrivatizedAfterRankingIsOmittedFromPublicItemsAndVoteSummaries() {
+    var candidate = service.create(authorId, visibilityDraft(BuildVisibility.PUBLIC));
+    builds.searchResults = List.of(candidate);
+    votes.summaries.put(candidate.id(), new VoteSummary(10, 0));
+    var hidden = service.edit(candidate.id(), authorId, visibilityDraft(BuildVisibility.PRIVATE));
+    builds.hydrationResults = List.of(hidden);
+    var filter = new BuildUseCase.Filter(null, null, null, null, null);
+    var query = new BuildUseCase.Query(filter, BuildSort.BEST_RATED, 0, 12);
+
+    var publicPage = service.list(query);
+    assertEquals(1, publicPage.total());
+    assertTrue(publicPage.items().isEmpty());
+    assertTrue(publicPage.summaries().isEmpty());
+    assertEquals(List.of(hidden), service.listMine(authorId, query, null).items());
+  }
+
+  @Test
   void staleExplicitPublicationIsRejectedWhenEditorSuppliesItsLoadedTimestamp() {
     var original = service.create(authorId, visibilityDraft(BuildVisibility.PUBLIC));
     service.edit(original.id(), authorId, visibilityDraft(BuildVisibility.PRIVATE));
@@ -913,7 +938,11 @@ class BuildServiceTest {
 
   private static final class GameDataStub implements GameDataRepository {
     private final List<dev.ringlab.domain.gamedata.RaceMap> maps = new ArrayList<>();
-    public List<dev.ringlab.domain.gamedata.RaceMap> listRaceMaps() { return List.copyOf(maps); }
+    private int mapReads;
+    public List<dev.ringlab.domain.gamedata.RaceMap> listRaceMaps() {
+      mapReads++;
+      return List.copyOf(maps);
+    }
     private final Map<UUID, GameVersion> versions = new HashMap<>();
 
     public List<GameVersion> listGameVersions() {

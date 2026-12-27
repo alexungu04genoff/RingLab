@@ -1,17 +1,15 @@
 package dev.ringlab.application.build;
 
-import dev.ringlab.port.in.BuildUseCase;
-
-import lombok.RequiredArgsConstructor;
-
+import dev.ringlab.application.AuthenticationException;
+import dev.ringlab.application.NotFoundException;
+import dev.ringlab.application.ValidationException;
 import dev.ringlab.domain.build.Build;
 import dev.ringlab.domain.build.BuildVisibility;
 import dev.ringlab.domain.build.ranking.BuildRanking;
 import dev.ringlab.domain.build.ranking.BuildSort;
 import dev.ringlab.domain.gamedata.GameVersion;
 import dev.ringlab.domain.vote.VoteSummary;
-import dev.ringlab.application.NotFoundException;
-import dev.ringlab.application.ValidationException;
+import dev.ringlab.port.in.BuildUseCase;
 import dev.ringlab.port.out.BuildRepository;
 import dev.ringlab.port.out.GameDataRepository;
 import dev.ringlab.port.out.VoteRepository;
@@ -22,8 +20,10 @@ import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 
 @ApplicationScoped
 @RequiredArgsConstructor
@@ -45,7 +45,6 @@ public class BuildService implements BuildUseCase {
         builds.find(id).orElseThrow(() -> NotFoundException.missing("Build")), viewer);
   }
 
-  /** Community mutations and publication edits serialize on the same parent row. */
   public Build lockPublic(UUID id) {
     return BuildAccessPolicy.requirePublic(locked(id));
   }
@@ -65,16 +64,15 @@ public class BuildService implements BuildUseCase {
   }
 
   public Page listMine(UUID actor, Query query, BuildVisibility visibility) {
-    if (actor == null) throw new dev.ringlab.application.AuthenticationException("Account unavailable");
-    validateQuery(query);
-    if (query.filter().authorId() != null)
-      throw new ValidationException("My Builds cannot be combined with authorId");
+    if (actor == null) throw new AuthenticationException("Account unavailable");
     return list(query, actor, visibility);
   }
 
   private Page list(Query query, UUID owner, BuildVisibility visibility) {
     validateQuery(query);
     var filter = query.filter();
+    if (owner != null && filter.authorId() != null)
+      throw new ValidationException("My Builds cannot be combined with authorId");
     List<BuildRanking.Candidate> candidates = builds.searchCandidates(new BuildRepository.Filter(
         filter.search(), filter.racerId(), filter.machineId(), filter.authorId(), filter.gameVersionId(),
         filter.excludedIds(), filter.mapId(), filter.includeAllMaps(), owner, visibility));
@@ -90,8 +88,7 @@ public class BuildService implements BuildUseCase {
     int from = (int) offset;
     int to = (int) Math.min(offset + query.size(), ranked.size());
     List<UUID> pageIds = ranked.subList(from, to).stream().map(BuildRanking.Candidate::id).toList();
-    List<Build> items = hydrateInRankedOrder(pageIds).stream()
-        .filter(build -> BuildAccessPolicy.publiclyReadable(build) || build.authorId().equals(owner)).toList();
+    List<Build> items = loadReadablePage(pageIds, owner);
     return new Page(items, ranked.size(), pageSummaries(query.sort(), items, summaries));
   }
 
@@ -112,10 +109,14 @@ public class BuildService implements BuildUseCase {
         : Map.of();
   }
 
-  private List<Build> hydrateInRankedOrder(List<UUID> pageIds) {
+  private List<Build> loadReadablePage(List<UUID> pageIds, UUID viewer) {
     Map<UUID, Build> hydratedById = new HashMap<>();
     for (Build build : builds.findAll(pageIds)) hydratedById.put(build.id(), build);
-    return pageIds.stream().map(hydratedById::get).filter(java.util.Objects::nonNull).toList();
+    return pageIds.stream()
+        .map(hydratedById::get)
+        .filter(Objects::nonNull)
+        .filter(build -> BuildAccessPolicy.readableBy(build, viewer))
+        .toList();
   }
 
   private Map<UUID, VoteSummary> pageSummaries(

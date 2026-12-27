@@ -5,9 +5,11 @@ import dev.ringlab.port.in.GameNewsUseCase;
 import io.quarkus.scheduler.Scheduled;
 import jakarta.enterprise.context.ApplicationScoped;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.jbosslog.JBossLog;
 
 @ApplicationScoped
 @RequiredArgsConstructor
+@JBossLog
 public class NewsRefreshJob {
   private final GameNewsUseCase news;
 
@@ -16,7 +18,7 @@ public class NewsRefreshJob {
     try {
       news.latest();
     } catch (ExternalServiceUnavailableException unavailable) {
-      // Neither source is available. The next refresh will try again.
+      log.warn("Scheduled news refresh failed. Steam and the stored snapshot are unavailable.");
     }
   }
 }

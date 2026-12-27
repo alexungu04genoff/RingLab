@@ -6,7 +6,6 @@ import dev.ringlab.domain.build.Build;
 import dev.ringlab.domain.build.BuildVisibility;
 import java.util.UUID;
 
-/** One publication boundary for reads, community participation and owner mutations. */
 public final class BuildAccessPolicy {
   private BuildAccessPolicy() {}
 
@@ -19,9 +18,12 @@ public final class BuildAccessPolicy {
     return build;
   }
 
+  static boolean readableBy(Build build, UUID viewer) {
+    return publiclyReadable(build) || build.authorId().equals(viewer);
+  }
+
   public static Build requireReadable(Build build, UUID viewer) {
-    if (!publiclyReadable(build) && !build.authorId().equals(viewer))
-      throw NotFoundException.missing("Build");
+    if (!readableBy(build, viewer)) throw NotFoundException.missing("Build");
     return build;
   }
 

@@ -1,31 +1,27 @@
 package dev.ringlab.adapter.in.rest.build;
 
-import lombok.RequiredArgsConstructor;
-import lombok.extern.jbosslog.JBossLog;
-
-import dev.ringlab.port.in.BuildUseCase;
-import dev.ringlab.port.in.PassiveStatsUseCase;
-import dev.ringlab.adapter.in.rest.gamedata.response.BuildStatsResponse;
-import dev.ringlab.port.in.CommunityUseCase;
-import dev.ringlab.domain.build.ranking.BuildSort;
-import dev.ringlab.domain.build.BuildVisibility;
-import dev.ringlab.application.ValidationException;
+import dev.ringlab.adapter.in.rest.auth.CurrentUser;
 import dev.ringlab.adapter.in.rest.build.request.BuildRequest;
 import dev.ringlab.adapter.in.rest.build.response.BuildPageResponse;
 import dev.ringlab.adapter.in.rest.build.response.BuildResponse;
-import dev.ringlab.adapter.in.rest.auth.CurrentUser;
+import dev.ringlab.application.ValidationException;
+import dev.ringlab.domain.build.BuildVisibility;
+import dev.ringlab.domain.build.ranking.BuildSort;
+import dev.ringlab.port.in.BuildUseCase;
+import dev.ringlab.port.in.CommunityUseCase;
+import dev.ringlab.port.in.PassiveStatsUseCase;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import java.util.*;
+import lombok.RequiredArgsConstructor;
 
 @Path("/api/builds")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 @RequiredArgsConstructor
-@JBossLog
 public class BuildRestResource {
 
   private final BuildUseCase builds;
@@ -61,7 +57,6 @@ public class BuildRestResource {
       case "rated" -> BuildSort.BEST_RATED;
       default -> BuildSort.NEWEST;
     };
-    // Explicit IDs pin exclusions to the snapshot displayed by this client.
     Set<UUID> excludedIds = Set.of();
     if (excludedBuildIds != null && !excludedBuildIds.isEmpty()) {
       excludedIds = Set.copyOf(excludedBuildIds);
@@ -77,23 +72,10 @@ public class BuildRestResource {
     var result = ownerScope
         ? builds.listMine(owner, query, "ALL".equals(visibility) ? null : BuildVisibility.valueOf(visibility))
         : builds.list(query);
-    var items = result.items().isEmpty() ? List.<BuildResponse>of() : responses.assembleAll(result.items(), result.summaries());
-    Map<UUID, BuildStatsResponse> pageStats = null;
-    String statsError = null;
-    if (includeStats) {
-      try {
-        pageStats = new HashMap<>();
-        for (var entry : stats.buildPage(result.items()).entrySet()) {
-          pageStats.put(entry.getKey(), BuildStatsResponse.withPassive(entry.getValue()));
-        }
-        pageStats = Map.copyOf(pageStats);
-      } catch (RuntimeException failure) {
-        log.warn("Could not load optional build-page stats", failure);
-        pageStats = null;
-        statsError = "Could not load base stats. Please try again.";
-      }
-    }
-    return new BuildPageResponse(items, result.total(), page, size, pageStats, statsError);
+    var items = result.items().isEmpty() ? List.<BuildResponse>of()
+        : responses.assembleAll(result.items(), result.summaries());
+    var pageStats = includeStats ? BuildPageStats.load(stats, result.items()) : BuildPageStats.OMITTED;
+    return new BuildPageResponse(items, result.total(), page, size, pageStats.byBuildId(), pageStats.error());
   }
 
   @GET
