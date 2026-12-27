@@ -1,5 +1,7 @@
 # RingLab Backend Architecture Atlas
 
+For the [current cross-repository diagrams](architecture/README.md), see the Romanian guide. It covers the React client, the V38 news snapshot and the separate Registry comparison command. The inventory below describes the earlier backend snapshot.
+
 **A source-based study guide · updated 8 October 2026 · Flyway V1–V35**
 
 Publication-boundary update (9 October 2026): V37 adds persisted PRIVATE/PUBLIC

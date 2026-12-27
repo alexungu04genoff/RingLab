@@ -8,6 +8,8 @@ Builds bookmarks public setups. See [publication, API contracts and privacy acce
 
 ## Stack and structure
 
+The [Romanian architecture guide](docs/architecture/README.md) connects React screens to Java use cases and PostgreSQL. [Open the navigable PDF](output/pdf/RingLab-arhitectura.pdf), [edit the draw.io source](docs/architecture/RingLab.drawio) or [view the overview](docs/architecture/RingLab.svg).
+
 Catalog, versioned base stats and reviewed gadget rule facts live in [game-data/](game-data/README.md).
 Its explicit `validate`, `plan`, and `apply` commands maintain PostgreSQL;
 normal requests and restarts do not load or import CSV files.

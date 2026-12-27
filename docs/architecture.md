@@ -1,5 +1,7 @@
 # Architecture
 
+See the [Romanian visual guide](architecture/README.md) for a system overview, a request through the hexagonal backend, the news fallback sequence and the V38 data model.
+
 ## One modular monolith
 
 RingLab has one Quarkus process and one PostgreSQL database. Features are packages within the same deployment, not network services. The React client calls REST. This keeps local startup, transactions, and thesis explanation small while keeping feature responsibilities visible.
@@ -146,7 +148,9 @@ positive cases accept `BuildUseCase`, service/DB-to-repository calls and interna
 | `BaseStatsUseCase` | `BaseStatsService` | `BaseStatsRestResource` |
 | `PassiveStatsUseCase` | `PassiveStatsService` | `PassiveStatsRestResource`, `BuildRestResource`, `SavedBuildRestResource` |
 | `ScenarioStatsUseCase` | `ScenarioStatsService` | `ScenarioStatsRestResource` |
-| `GameNewsUseCase` | `GameNewsService` | `NewsRestResource` |
+| `GameNewsUseCase` | `GameNewsService` | `NewsRestResource`, `NewsRefreshJob` |
+| `ImportGameDataUseCase` | `GameDataImportService` | `GameDataImportCommand` |
+| `CompareRegistryUseCase` | `RegistryComparisonService` | `RegistryComparisonCommand` |
 
 ### Inbound audit and preserved sequencing
 

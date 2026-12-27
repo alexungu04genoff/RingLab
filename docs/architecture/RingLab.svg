@@ -1,0 +1,292 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="745" viewBox="0 0 1440 745">
+  <title>RingLab | Interfața React, aplicația Quarkus și PostgreSQL</title>
+  <rect width="1440" height="745" fill="#fff" />
+  <g>
+    <g>
+      <g transform="translate(0.5,0.5)">
+        <ellipse cx="66" cy="38" rx="11" ry="11" fill="#ffffff" stroke="#1554bc" stroke-width="5" />
+      </g>
+      <g>
+        <g fill="#112B46" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="19px">
+          <text x="89" y="45.5">RINGLAB</text>
+        </g>
+      </g>
+      <g>
+        <g fill="#1554BC" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="15px">
+          <text x="200" y="43.5">/    VEDERE DE ANSAMBLU</text>
+        </g>
+      </g>
+      <g>
+        <g fill="#112B46" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="37px">
+          <text x="52" y="98.5">Cum funcționează RingLab?</text>
+        </g>
+      </g>
+      <g>
+        <g fill="#435D74" font-family="Arial, Helvetica, sans-serif" font-size="20px">
+          <text x="53" y="132.5">Un jucător combină un personaj, piese și gadgeturi. RingLab verifică alegerea, calculează statisticile și permite publicarea.</text>
+        </g>
+      </g>
+      <g>
+        <rect x="52" y="151" width="1336" height="1.5" fill="#cdd9e4" stroke="none" />
+      </g>
+      <g>
+        <rect x="52" y="675" width="1336" height="1.5" fill="#cdd9e4" stroke="none" />
+      </g>
+      <g>
+        <rect x="52" y="697" width="5" height="27" fill="#1554bc" stroke="none" />
+      </g>
+      <g>
+        <g fill="#112B46" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="19px">
+          <text x="72" y="715.5">React afișează rezultatele. O singură aplicație Quarkus aplică regulile jocului și controlează accesul la date.</text>
+        </g>
+      </g>
+      <g>
+        <rect x="52" y="213" width="167" height="122" rx="10" ry="10" fill="#f0f5f9" stroke="#435d74" stroke-width="1.6" />
+      </g>
+      <g>
+        <g fill="#112B46" font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-anchor="middle" font-size="23px">
+          <text x="135.5" y="259">Jucător</text>
+        </g>
+      </g>
+      <g>
+        <g fill="#435D74" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-size="18px">
+          <text x="135.5" y="287">Creează și</text>
+        </g>
+      </g>
+      <g>
+        <g fill="#435D74" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-size="18px">
+          <text x="135.5" y="311">compară</text>
+        </g>
+      </g>
+      <g>
+        <rect x="284" y="197" width="245" height="154" rx="10" ry="10" fill="#ebf2ff" stroke="#1554bc" stroke-width="1.6" />
+      </g>
+      <g>
+        <g fill="#1554BC" font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-anchor="middle" font-size="14px">
+          <text x="406.5" y="237.5">frontend/src</text>
+        </g>
+      </g>
+      <g>
+        <g fill="#112B46" font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-anchor="middle" font-size="22px">
+          <text x="406.5" y="271.5">React + TypeScript</text>
+        </g>
+      </g>
+      <g>
+        <g fill="#435D74" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-size="18px">
+          <text x="406.5" y="299.5">Căutare, editor,</text>
+        </g>
+      </g>
+      <g>
+        <g fill="#435D74" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-size="18px">
+          <text x="406.5" y="323.5">colecție și voturi</text>
+        </g>
+      </g>
+      <g>
+        <rect x="654" y="178" width="355" height="375" rx="14" ry="14" fill="#112b46" stroke="none" />
+      </g>
+      <g>
+        <g fill="#A9D7FD" font-family="Consolas, monospace" font-weight="bold" text-anchor="middle" font-size="16px">
+          <text x="831.5" y="216.5">backend/src/main/java</text>
+        </g>
+      </g>
+      <g>
+        <g fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-anchor="middle" font-size="28px">
+          <text x="831.5" y="264.5">Quarkus  /  Java 21</text>
+        </g>
+      </g>
+      <g>
+        <g fill="#C7D9E7" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-size="19px">
+          <text x="831.5" y="297.5">Monolit modular</text>
+        </g>
+      </g>
+      <g>
+        <rect x="681" y="319" width="301" height="1" fill="#476079" stroke="none" />
+      </g>
+      <g>
+        <g fill="#9DEADD" font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-anchor="middle" font-size="20px">
+          <text x="831.5" y="351.5">API REST</text>
+        </g>
+      </g>
+      <g>
+        <g fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-size="17px">
+          <text x="831.5" y="375.5">Autentificare și cereri HTTP</text>
+        </g>
+      </g>
+      <g>
+        <rect x="681" y="395" width="301" height="1" fill="#476079" stroke="none" />
+      </g>
+      <g>
+        <g fill="#9DEADD" font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-anchor="middle" font-size="20px">
+          <text x="831.5" y="427.5">Servicii</text>
+        </g>
+      </g>
+      <g>
+        <g fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-size="17px">
+          <text x="831.5" y="451.5">Editare, publicare, clasament</text>
+        </g>
+      </g>
+      <g>
+        <rect x="681" y="471" width="301" height="1" fill="#476079" stroke="none" />
+      </g>
+      <g>
+        <g fill="#9DEADD" font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-anchor="middle" font-size="20px">
+          <text x="831.5" y="503.5">Domeniu</text>
+        </g>
+      </g>
+      <g>
+        <g fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-size="17px">
+          <text x="831.5" y="527.5">Compatibilitate și optimizare</text>
+        </g>
+      </g>
+      <g>
+        <rect x="52" y="414" width="477" height="139" rx="10" ry="10" fill="#f0f5f9" stroke="#435d74" stroke-width="1.6" />
+      </g>
+      <g>
+        <g fill="#112B46" font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-anchor="middle" font-size="22px">
+          <text x="290.5" y="468">Site extern sau client API</text>
+        </g>
+      </g>
+      <g>
+        <g fill="#435D74" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-size="18px">
+          <text x="290.5" y="496">Citește clasamentul public în format JSON.</text>
+        </g>
+      </g>
+      <g>
+        <g fill="#435D74" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-size="18px">
+          <text x="290.5" y="520">GET /api/community/top-builds</text>
+        </g>
+      </g>
+      <g>
+        <rect x="1122" y="178" width="266" height="155" rx="10" ry="10" fill="#e1f6f1" stroke="#006f64" stroke-width="1.6" />
+      </g>
+      <g>
+        <g fill="#006F64" font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-anchor="middle" font-size="14px">
+          <text x="1255" y="218.5">27 DE TABELE</text>
+        </g>
+      </g>
+      <g>
+        <g fill="#112B46" font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-anchor="middle" font-size="23px">
+          <text x="1255" y="253.5">PostgreSQL 17</text>
+        </g>
+      </g>
+      <g>
+        <g fill="#435D74" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-size="18px">
+          <text x="1255" y="281.5">Conturi, configurații,</text>
+        </g>
+      </g>
+      <g>
+        <g fill="#435D74" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-size="18px">
+          <text x="1255" y="305.5">catalog și voturi</text>
+        </g>
+      </g>
+      <g>
+        <rect x="1122" y="368" width="266" height="185" rx="10" ry="10" fill="#f2edfc" stroke="#6942ac" stroke-width="1.6" />
+      </g>
+      <g>
+        <g fill="#112B46" font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-anchor="middle" font-size="22px">
+          <text x="1255" y="433">Servicii externe</text>
+        </g>
+      </g>
+      <g>
+        <g fill="#435D74" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-size="18px">
+          <text x="1255" y="461">Steam pentru știri</text>
+        </g>
+      </g>
+      <g>
+        <g fill="#435D74" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-size="18px">
+          <text x="1255" y="485">Google pentru identitate</text>
+        </g>
+      </g>
+      <g>
+        <g fill="#435D74" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-size="18px">
+          <text x="1255" y="509">SMTP pentru e-mail</text>
+        </g>
+      </g>
+      <g>
+        <path d="M 219 274 L 270.13 274" fill="none" stroke="#1554bc" stroke-width="2.3" stroke-miterlimit="10" />
+        <path d="M 281.43 274 L 270.13 279.65 L 270.13 268.35 Z" fill="#1554bc" stroke="#1554bc" stroke-width="2.3" stroke-miterlimit="10" />
+      </g>
+      <g>
+        <path d="M 529 274 L 640.13 274" fill="none" stroke="#1554bc" stroke-width="2.3" stroke-miterlimit="10" />
+        <path d="M 651.43 274 L 640.13 279.65 L 640.13 268.35 Z" fill="#1554bc" stroke="#1554bc" stroke-width="2.3" stroke-miterlimit="10" />
+      </g>
+      <g>
+        <g fill="#1554BC" font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-anchor="middle" font-size="16px">
+          <text x="591" y="256.5">HTTP</text>
+        </g>
+      </g>
+      <g>
+        <g fill="#1554BC" font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-anchor="middle" font-size="16px">
+          <text x="591" y="299.5">JSON</text>
+        </g>
+      </g>
+      <g>
+        <path d="M 529 483.5 L 640.13 483.5" fill="none" stroke="#435d74" stroke-width="2.3" stroke-miterlimit="10" />
+        <path d="M 651.43 483.5 L 640.13 489.15 L 640.13 477.85 Z" fill="#435d74" stroke="#435d74" stroke-width="2.3" stroke-miterlimit="10" />
+      </g>
+      <g>
+        <g fill="#58728A" font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-anchor="middle" font-size="16px">
+          <text x="591.5" y="465.5">GET</text>
+        </g>
+      </g>
+      <g>
+        <path d="M 1009 255.5 L 1108.13 255.5" fill="none" stroke="#006f64" stroke-width="2.3" stroke-miterlimit="10" />
+        <path d="M 1119.43 255.5 L 1108.13 261.15 L 1108.13 249.85 Z" fill="#006f64" stroke="#006f64" stroke-width="2.3" stroke-miterlimit="10" />
+      </g>
+      <g>
+        <g fill="#006F64" font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-anchor="middle" font-size="16px">
+          <text x="1065" y="238.5">SQL</text>
+        </g>
+      </g>
+      <g>
+        <path d="M 1009 460.5 L 1108.13 460.5" fill="none" stroke="#6942ac" stroke-width="2.3" stroke-miterlimit="10" />
+        <path d="M 1119.43 460.5 L 1108.13 466.15 L 1108.13 454.85 Z" fill="#6942ac" stroke="#6942ac" stroke-width="2.3" stroke-miterlimit="10" />
+      </g>
+      <g>
+        <g fill="#6942AC" font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-anchor="middle" font-size="15px">
+          <text x="1065" y="440.5">Adaptoare</text>
+        </g>
+      </g>
+      <g>
+        <rect x="52" y="587" width="436" height="3" fill="#006f64" stroke="none" />
+      </g>
+      <g>
+        <g fill="#006F64" font-family="Consolas, monospace" font-weight="bold" font-size="19px">
+          <text x="52" y="618.5">game-data/</text>
+        </g>
+      </g>
+      <g>
+        <g fill="#435D74" font-family="Arial, Helvetica, sans-serif" font-size="18px">
+          <text x="52" y="646.5">Catalog CSV și reguli verificate</text>
+        </g>
+      </g>
+      <g>
+        <rect x="505" y="587" width="438" height="3" fill="#984908" stroke="none" />
+      </g>
+      <g>
+        <g fill="#984908" font-family="Consolas, monospace" font-weight="bold" font-size="19px">
+          <text x="505" y="618.5">scripts/  +  .github/</text>
+        </g>
+      </g>
+      <g>
+        <g fill="#435D74" font-family="Arial, Helvetica, sans-serif" font-size="18px">
+          <text x="505" y="646.5">Verificări și livrare</text>
+        </g>
+      </g>
+      <g>
+        <rect x="960" y="587" width="428" height="3" fill="#1554bc" stroke="none" />
+      </g>
+      <g>
+        <g fill="#1554BC" font-family="Consolas, monospace" font-weight="bold" font-size="19px">
+          <text x="960" y="618.5">docs/</text>
+        </g>
+      </g>
+      <g>
+        <g fill="#435D74" font-family="Arial, Helvetica, sans-serif" font-size="18px">
+          <text x="960" y="646.5">Arhitectură și prezentare</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
