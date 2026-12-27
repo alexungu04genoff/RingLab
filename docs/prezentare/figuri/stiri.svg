@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" xml:lang="ro">
+  <title>Un singur contract pentru două surse de știri</title>
+  <desc>GameNewsService cere cinci știri prin GameNewsRepository. Adaptorul de comutare încearcă Steam, apoi PostgreSQL în caz de indisponibilitate. Ambele surse furnizează o listă de GameNewsItem.</desc>
+  <defs>
+    <style>
+      text{font-family:"Segoe UI",sans-serif;fill:#152e43}
+      .k{font-weight:700;font-size:19px;letter-spacing:2px;fill:#006b5c}
+      .code{font:600 26px Consolas,monospace}
+      .body{font-size:23px}
+      .light{fill:white}
+      .flow{fill:none;stroke:#27726c;stroke-width:4;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#27726c"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="900" fill="#f7faf9"/>
+  <text x="74" y="69" class="k">RINGLAB   /   ARHITECTURĂ HEXAGONALĂ</text>
+  <text x="70" y="142" font-size="54" font-weight="700">Un singur contract pentru două surse de știri</text>
+  <rect x="72" y="191" width="1456" height="116" rx="14" fill="#122d42"/>
+  <text x="110" y="239" class="light k">PORT DE IEȘIRE</text>
+  <text x="110" y="276" class="light code">GameNewsRepository</text>
+  <text x="697" y="262" class="light code" style="font-size:34px">List&lt;GameNewsItem&gt; latest(int count)</text>
+  <rect x="72" y="441" width="348" height="166" rx="13" fill="#fff" stroke="#afc7c2" stroke-width="2"/>
+  <text x="100" y="485" class="k">SERVICIU</text>
+  <text x="100" y="531" class="code">GameNewsService</text>
+  <text x="100" y="574" class="body">Cere cel mult cinci știri.</text>
+  <path class="flow" d="M420 524H500"/>
+  <rect x="505" y="418" width="447" height="212" rx="13" fill="#d9f1ea"/>
+  <text x="534" y="464" class="k">COMUTARE</text>
+  <text x="534" y="509" class="code">FallbackGameNewsRepository</text>
+  <text x="534" y="557" class="body">Încearcă mai întâi Steam.</text>
+  <text x="534" y="592" class="body">La eroare, cere copia salvată.</text>
+  <path class="flow" d="M952 524H1015V428H1070"/>
+  <path class="flow" d="M1015 524V622H1070"/>
+  <rect x="1076" y="353" width="452" height="150" rx="13" fill="white" stroke="#afc7c2" stroke-width="2"/>
+  <text x="1103" y="394" class="k">1   /   STEAM</text>
+  <text x="1103" y="438" class="code">SteamNewsAdapter</text>
+  <text x="1103" y="474" class="body">Citește știrile prin HTTP.</text>
+  <rect x="1076" y="547" width="452" height="150" rx="13" fill="white" stroke="#afc7c2" stroke-width="2"/>
+  <text x="1103" y="588" class="k">2   /   POSTGRESQL</text>
+  <text x="1103" y="632" class="code">GameNewsSnapshotDbAdapter</text>
+  <text x="1103" y="668" class="body">Citește ultima copie validă.</text>
+  <path d="M72 741H1528" stroke="#bad0ca" stroke-width="2"/>
+  <text x="74" y="790" class="k">ACELAȘI MODEL</text>
+  <text x="74" y="840" class="code" style="font-size:32px">GameNewsItem(id, title, url, publishedAt)</text>
+  <text x="878" y="791" class="body">Data salvării apare separat în antetul HTTP.</text>
+  <text x="878" y="835" class="body">Dacă lipsește și copia, API-ul răspunde cu 503.</text>
+</svg>

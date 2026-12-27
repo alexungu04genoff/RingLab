@@ -1,14 +1,24 @@
 # RingLab · Prezentarea lucrării de licență
 
-Un jucător găsește o configurație populară, dar îi lipsesc două piese. Ce poate folosi din colecția lui dacă vrea să păstreze pilotul preferat și acceptă să piardă cel mult 5% la turbo?
+Un jucător vrea să păstreze pilotul preferat și acceptă să piardă cel mult 5% la viteză pentru o manevrabilitate mai bună. Cum alege o configurație cu piesele pe care le are deja?
 
 Întrebarea lucrării este cum putem verifica dacă recomandarea respectă ordinea priorităților și toleranțele jucătorului când timpul de calcul este limitat. Jocul de curse oferă un studiu de caz cu restricții de compatibilitate, date care se schimbă între versiuni și multe combinații posibile.
 
-## Traseul prezentării
+## Scenariul de lucru
 
 [Scenariul editabil](scenariu-ro.html) începe cu jocul, configurația și cele cinci statistici. Deschide fișierul local în browser și editează direct titlurile sau paragrafele. „Salvează HTML” descarcă o copie editabilă, iar „Text (.txt)” exportă titlurile și textul pentru repetiție. Această versiune de lucru nu are timpi fixați.
 
-[Textul integral](text-ro.txt) urmărește o singură configurație de la alegerea pilotului până la verificarea rezultatului. Timpii marchează începutul și sfârșitul fiecărei secțiuni din înregistrare. La repetiție, urmărește întrebările și lasă rezultatele vizibile cât timp le explici.
+Exemplul din secțiunea 13 folosește punctaje ilustrative. Pentru filmare, alege modul echilibrat, viteza pe primul loc cu o toleranță de 5%, manevrabilitatea pe al doilea loc cu 0% și „Ignore” pentru restul. Înregistrează rezultatele reale din editor separat de explicația numerică. Aceasta folosește trei perechi de punctaje, în ordinea viteză și manevrabilitate.
+
+| Varianta | Viteză | Manevrabilitate | Decizia în modul echilibrat |
+| --- | ---: | ---: | --- |
+| A | 60 | 40 | Stabilește maximul de viteză. |
+| B | 57 | 45 | Atinge pragul de 57 și câștigă la manevrabilitate. |
+| C | 56 | 50 | Este eliminată înainte de comparația manevrabilității. |
+
+## Înregistrarea anterioară
+
+[Textul cu timpi](text-ro.txt) și tabelul de mai jos descriu înregistrarea anterioară, cu turbo și accelerație. Acea versiune a fost filmată înainte de introducerea copiei de rezervă pentru știri.
 
 | Timp | Întrebare | Ce se vede |
 | --- | --- | --- |
@@ -68,7 +78,33 @@ node docs/prezentare/clasament.mjs
 
 Deschide [pagina independentă](http://127.0.0.1:15495/) și compară primele trei poziții cu cele de pe pagina principală. Serverul paginii citește [clasamentul public](../community-top-builds.md) prin `GET /api/community/top-builds`, fără autentificare sau acces la baza de date. Afișează ordinea primită. În RingLab, adaptorul REST apelează portul de intrare. Oprește pagina cu Ctrl+C.
 
-**O sursă nouă.** În [testul serviciului de știri](../../backend/src/test/java/dev/ringlab/application/news/GameNewsServiceTest.java), o implementare în memorie preia rolul adaptorului Steam prin portul de ieșire `GameNewsRepository`. Serviciul rămâne același. Dacă Steam nu răspunde, aplicația semnalează indisponibilitatea știrilor. Pentru trecerea automată la alt furnizor ar trebui implementate un adaptor și o regulă de comutare.
+### Întreruperea conexiunii cu Steam
+
+[Diagrama pentru filmare](figuri/stiri.svg) urmărește [serviciul](../../backend/src/main/java/dev/ringlab/application/news/GameNewsService.java) și [contractul comun](../../backend/src/main/java/dev/ringlab/port/out/GameNewsRepository.java). [Testul de integrare](../../backend/src/test/java/dev/ringlab/adapter/out/db/news/GameNewsSnapshotIntegrationTest.java) transmite pe rând cele două adaptoare aceluiași tip de serviciu și compară rezultatele. În aplicație, [adaptorul de comutare](../../backend/src/main/java/dev/ringlab/adapter/out/news/FallbackGameNewsRepository.java) alege sursa pentru fiecare cerere. Scrierea copiei are un contract separat.
+
+Pentru a reporni exemplul pe acest calculator, pornește PostgreSQL din Docker și deschide trei terminale PowerShell în rădăcina acestei ramuri. Exemplul folosește o bază locală separată, creată deja pe acest calculator. Pe un sistem nou, creează mai întâi baza goală `ringlab_news_local_301131e` cu proprietarul local RingLab și generează cheile locale conform [instrucțiunilor proiectului](../../README.md#start-locally).
+
+1. Pornește intermediarul local cu `node docs/prezentare/stiri.mjs`.
+2. În al doilea terminal pornește serverul pentru demonstrație.
+
+```powershell
+Set-Location backend
+$env:DB_URL = 'jdbc:postgresql://localhost:5432/ringlab_news_local_301131e'
+$env:STEAM_BASE_URL = 'http://127.0.0.1:15496'
+mvn quarkus:dev "-Dquarkus.http.port=8094" "-Ddebug=false"
+```
+
+3. În al treilea terminal pornește interfața.
+
+```powershell
+Set-Location frontend
+$env:RINGLAB_API_TARGET = 'http://127.0.0.1:8094'
+npm run dev -- --port 5174
+```
+
+Deschide [pagina de control](http://127.0.0.1:15496/). Așteaptă să apară știrile. Apasă „Simulează o întrerupere” și arată mesajul „Saved copy” cu data salvării. Apasă „Restabilește conexiunea” și urmărește revenirea mesajului „From Steam”. Intermediarul răspunde cu HTTP 503 doar la cererea către Steam. RingLab citește copia reală din PostgreSQL și răspunde cu 200. Dacă ambele surse sunt indisponibile, RingLab răspunde cu 503. Prima salvare necesită o conexiune funcțională la Steam.
+
+Pentru filmare fără bara de control, deschide [RingLab](http://127.0.0.1:5174/) separat și reîncarcă pagina după fiecare schimbare. Simularea se limitează la acest server local. Oprește cele trei procese cu Ctrl+C.
 
 ## Ce susțin rezultatele
 
