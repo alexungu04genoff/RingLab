@@ -6,23 +6,23 @@ Un jucător găsește o configurație populară, dar îi lipsesc două piese. Ce
 
 ## Traseul prezentării
 
-[Textul integral](text-ro.txt) este împărțit în 20 de secțiuni de câte 30 de secunde. Pentru repetiție, urmărește câte o întrebare la fiecare pas.
+[Textul integral](text-ro.txt) urmărește o singură configurație de la alegerea pilotului până la verificarea rezultatului. Timpii marchează începutul și sfârșitul fiecărei secțiuni din înregistrare. La repetiție, urmărește întrebările și lasă rezultatele vizibile cât timp le explici.
 
 | Timp | Întrebare | Ce se vede |
 | --- | --- | --- |
-| 00:00–01:00 | Câtă viteză aș sacrifica pentru o mașină mai ușor de controlat? | Comparația a două configurații și [nevoia jucătorului](figuri/utilizator.png). |
-| 01:00–02:00 | Ce poate face un jucător după autentificare? | Intră în cont, exclude din colecție un pilot pe care nu îl deține și verifică dacă are accesoriul Sea Dog Kit. |
-| 02:00–03:30 | Cum construiesc o configurație validă pentru Tails? | În editor, fixează pilotul și accesoriul, alege tipul Boost și cere o recomandare în modul echilibrat. Verifică rezultatul, aplică-l și salvează configurația privată. |
-| 03:30–04:00 | Se schimbă rezultatul pe apă? | În turul al doilea, schimbă mediul și urmărește [efectele temporare](../scenario-preview-evidence.md). |
-| 04:00–05:00 | Ce pot face cu o configurație publică? | Caută „Vector”, votează, adaugă configurația la favorite și creează o copie editabilă prin opțiunea Remix. Originalul rămâne intact. |
-| 05:00–05:30 | De ce trei voturi favorabile din trei nu garantează primul loc? | [Clasamentul Wilson](../ranking-qa.md) plasează 40 de voturi favorabile din 41 înaintea celor 3 din 3. |
-| 05:30–06:00 | Ce cod se execută la recomandare? | [Traseul recomandării](figuri/traseu.svg) și [diagrama de clase UML](figuri/clase.svg) arată datele necesare algoritmului. |
-| 06:00–06:30 | Cum poate un al doilea site să afișeze clasamentul? | [Interfața publică](figuri/api.png) și [arhitectura hexagonală](figuri/hexagon.svg) explică rolul celor două porturi. |
-| 06:30–07:00 | Ce se întâmplă dacă Steam nu răspunde? | [Portul de ieșire](figuri/port-stiri.png) și [diagrama de secvență UML](figuri/secventa.svg) prezintă sursa de test, răspunsul normal și eroarea 503. |
-| 07:00–07:30 | Ce garantează baza de date? | [Două fragmente din schema PostgreSQL](figuri/baza-de-date.png). Cel mult un vot pentru fiecare pereche de utilizator și configurație. Statistici distincte pentru fiecare versiune. |
-| 07:30–08:30 | Cum se schimbă alegerea când accept o pierdere mică? | [Cinci variante fictive](figuri/algoritm.png) și [calculul pragurilor](../balanced-auto-builder.md). Un grup cu cel mult 70 + 24 de puncte poate fi eliminat dacă pragul este 95. |
-| 08:30–09:30 | Cum verific rezultatul și când rămâne incert? | [Comparația cu enumerarea completă](figuri/validare.png) și efectul limitei de calcul. |
-| 09:30–10:00 | Ce beneficiu ar trebui măsurat la utilizatori? | Timpul de alegere și capacitatea de a explica un compromis. |
+| 00:00–00:53 | Câtă viteză aș sacrifica pentru o mașină mai ușor de controlat? | Comparația a două configurații și [nevoia jucătorului](figuri/utilizator.png). |
+| 00:53–01:38 | Ce poate face un jucător după autentificare? | Intră în cont, exclude din colecție un pilot pe care nu îl deține și verifică dacă are accesoriul Sea Dog Kit. |
+| 01:38–02:52 | Cum construiesc o configurație validă pentru Tails? | În editor, fixează pilotul și accesoriul, alege tipul Boost și cere o recomandare în modul echilibrat. Verifică rezultatul, aplică-l și salvează configurația privată. |
+| 02:52–03:16 | Se schimbă rezultatul pe apă? | În turul al doilea, schimbă mediul și urmărește [efectele temporare](../scenario-preview-evidence.md). |
+| 03:16–03:53 | Ce pot face cu o configurație publică? | Caută „Vector”, votează, adaugă configurația la favorite și creează o copie editabilă prin opțiunea Remix. Originalul rămâne intact. |
+| 03:53–04:18 | De ce trei voturi favorabile din trei nu garantează primul loc? | [Clasamentul Wilson](../ranking-qa.md) plasează 40 de voturi favorabile din 41 înaintea celor 3 din 3. |
+| 04:18–04:46 | Cum poate un al doilea site să afișeze clasamentul? | [Interfața publică](figuri/api.png) și [arhitectura hexagonală](figuri/hexagon.svg) explică rolul celor două porturi. |
+| 04:46–05:12 | Ce se întâmplă dacă Steam nu răspunde? | [Portul de ieșire](figuri/port-stiri.png) și [diagrama de secvență UML](figuri/secventa.svg) prezintă sursa de test, răspunsul normal și eroarea 503. |
+| 05:12–05:38 | Ce garantează baza de date? | [Două fragmente din schema PostgreSQL](figuri/baza-de-date.png). Cel mult un vot pentru fiecare pereche de utilizator și configurație. Statistici distincte pentru fiecare versiune. |
+| 05:38–06:06 | Ce cod se execută la recomandare? | [Traseul recomandării](figuri/traseu.svg) și [diagrama de clase UML](figuri/clase.svg) arată datele necesare algoritmului. |
+| 06:06–07:14 | De ce rămâne în calcul varianta cu 62 de puncte la turbo? | [Pragul de 61,75 puncte](../balanced-auto-builder.md) păstrează 84 dintre cele 144 de combinații. După accelerație și viteză rămân două. Dacă într-un grup maximul posibil ar fi 61, întregul grup ar ieși din calcul. |
+| 07:14–08:15 | Cum verific rezultatul și când rămâne incert? | [Comparația cu enumerarea completă](figuri/validare.png) și efectul limitei de calcul. |
+| 08:15–08:43 | Ce beneficiu ar trebui măsurat la utilizatori? | Timpul de alegere și capacitatea de a explica un compromis. |
 
 ## De la editor la cod
 
