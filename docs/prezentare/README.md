@@ -6,6 +6,8 @@ Un jucător vrea să păstreze pilotul preferat și acceptă să piardă cel mul
 
 ## Scenariul de lucru
 
+[Varianta de 10 minute](scenariu-10-minute.html) rezervă primele două minute explicației jocului și a configurațiilor. Exemplul cu cele trei variante apare în secțiunea 5. Estimarea inițială este de 9 minute și 55 de secunde la 132 de cuvinte pe minut, inclusiv un minut pentru pauze și demonstrație. Modifică ritmul sau textul pentru a recalcula timpii. Titlurile și indicațiile de timp nu se citesc cu voce tare.
+
 [Scenariul editabil](scenariu-ro.html) începe cu jocul, configurația și cele cinci statistici. Deschide fișierul local în browser și editează direct titlurile sau paragrafele. „Salvează HTML” descarcă o copie editabilă, iar „Text (.txt)” exportă titlurile și textul pentru repetiție. Această versiune de lucru nu are timpi fixați.
 
 Exemplul din secțiunea 13 folosește punctaje ilustrative. Pentru filmare, alege modul echilibrat, viteza pe primul loc cu o toleranță de 5%, accelerația pe al doilea loc cu 0% și „Ignore” pentru restul. Înregistrează rezultatele reale din editor separat de explicația numerică. Aceasta folosește trei perechi de punctaje, în ordinea viteză și accelerație.

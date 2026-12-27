@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RingLab • Prezentarea de 10 minute</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172b32;--muted:#50666b;--green:#006654;--hair:#dbe3df;--paper:#fffefa;--bar:76px}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 "Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--hair)}
+.tools,.layout{max-width:1220px;margin:auto;padding:0 32px;display:flex}
+.tools{align-items:center;gap:12px;min-height:var(--bar)}
+.brand{font-size:21px;font-weight:750;letter-spacing:-.7px;display:flex;align-items:center;gap:10px}
+.brand:before{content:"";width:16px;height:16px;border:5px solid #d9900b;border-radius:50%;box-shadow:inset 0 0 0 2px var(--paper)}
+#status{margin-left:auto;font-size:13px;color:var(--muted)}
+button,select{background:transparent;color:var(--green);font:600 14px "Segoe UI",sans-serif;border:1px solid #b1c8c0;border-radius:8px;cursor:pointer;padding:10px 15px}
+button:hover{background:#e8f2ed}
+#html{background:var(--green);border-color:var(--green);color:white}
+#html:hover{background:#004d40}
+.layout{justify-content:space-between;align-items:start;gap:5%}
+nav{width:26%;position:sticky;top:calc(var(--bar) + 1px);max-height:calc(100vh - var(--bar) - 1px);overflow:auto;padding:16px 12px 32px 0;scrollbar-width:thin;scrollbar-color:#cad8d2 transparent}
+nav h2,.overline,.chapter{font-size:12px;letter-spacing:1.55px;font-weight:700;text-transform:uppercase;color:var(--green)}
+nav h2{margin:23px 10px 9px}
+nav a{display:flex;gap:12px;padding:8px 10px;color:var(--muted);text-decoration:none;font-size:14px;line-height:1.35;border-radius:6px;overflow-wrap:anywhere}
+nav a:hover,nav a[aria-current]{background:#e5f2eb;color:#005746}
+nav a[aria-current]{font-weight:600}
+nav span{font-variant-numeric:tabular-nums;font-size:12px;padding-top:1px}
+main{width:69%;max-width:770px;padding:38px 0 96px;margin-right:2%;min-width:0}
+h1{font:normal clamp(33px,4vw,48px)/1.13 Georgia,serif;letter-spacing:-1.3px;margin:12px 0}
+p,footer{margin:0;color:var(--muted);font-size:15px}
+#jump{display:none}
+section{margin-top:32px;padding-top:28px;border-top:1px solid var(--hair);scroll-margin-top:calc(var(--bar) + 10px)}
+.chapter{display:flex;align-items:center;gap:12px}
+.chapter small{color:var(--muted);font-size:13px;letter-spacing:0;font-weight:400;text-transform:none}
+textarea{display:block;color:inherit;width:100%;margin:12px 0 0;padding:0;border:none;resize:none;overflow:hidden;background:transparent;font:20px/1.62 Georgia,serif;outline-offset:6px;border-radius:2px;caret-color:var(--green)}
+textarea:hover{outline:1px solid var(--hair)}
+textarea:focus{outline:2px solid #5b9988}
+.heading{font:650 clamp(23px,2.4vw,30px)/1.24 "Segoe UI",sans-serif;letter-spacing:-.65px;margin-bottom:18px}
+footer{padding-top:32px;font-size:13px}
+footer a{color:var(--green)}
+@media(max-width:850px){
+  nav{display:none}
+  .tools,.layout{padding:0 20px}
+  main{width:100%;margin:auto;padding-top:24px}
+  #jump{display:block;margin-top:18px;width:100%;text-overflow:ellipsis}
+  textarea{font-size:18px}
+}
+@media(max-width:650px){
+  :root{--bar:86px}
+  .tools{flex-wrap:wrap;gap:6px;padding:10px 14px}
+  .brand{margin-right:auto;font-size:18px;gap:6px}
+  .brand:before{width:12px;height:12px;border-width:4px}
+  #status{order:4;width:100%;font-size:12px}
+  button{font-size:13px;padding:9px}
+}
+nav span{flex:none;white-space:nowrap}
+.pacing{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;margin:20px 0 12px;color:var(--green);font-size:15px}
+.pacing label{color:var(--muted)}
+#pace{width:72px;font:inherit;color:var(--ink);border:1px solid #b1c8c0;border-radius:6px;padding:4px 6px;background:white}
+.chapter{flex-wrap:wrap;gap:6px 12px}
+.chapter small{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body data-draft="ringlab-ro-10-minute-01">
+<header>
+  <div class="tools">
+    <div class="brand">RingLab</div>
+    <div id="status" role="status">Scenariu editabil</div>
+    <button id="txt">Text (.txt)</button>
+    <button id="html">Salvează HTML</button>
+  </div>
+</header>
+<div class="layout">
+  <nav aria-label="Cuprins"></nav>
+  <main>
+    <div class="overline">Lucrare de licență · RingLab</div>
+    <h1>Prezentarea de 10 minute</h1>
+    <div class="pacing">
+      <strong id="duration"></strong>
+      <label>Ritm <input id="pace" type="number" min="60" max="220" value="132"> cuvinte/min</label>
+    </div>
+    <p>Estimarea include un minut pentru demonstrație și pauze. Citește doar paragrafele de sub titluri.</p>
+    <p>Scrie direct în titluri și în text. Alege „Salvează HTML” pentru a păstra o copie editabilă cu modificările tale.</p>
+    <select id="jump" aria-label="Mergi la o secțiune"></select>
+    <section id="cap-01" data-group="Introducere">
+      <div class="chapter">Secțiunea 01 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 01">
+Ce este o configurație?</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 01">
+Bună ziua! Pentru lucrarea mea de licență am dezvoltat RingLab, o aplicație web care îi ajută pe jucători să își pregătească vehiculul înainte de o cursă.
+
+Am ales ca studiu de caz Sonic Racing: CrossWorlds. Mai mulți jucători concurează pe același circuit. Fiecare încearcă să treacă primul linia de sosire, iar strategia începe înainte de start.
+
+Îl aleg ca pilot pe Tails, unul dintre personajele jocului. Apoi asamblez vehiculul din piese și pot adăuga accesorii, în limita spațiului disponibil. Unele oferă avantaje doar în anumite situații, de exemplu când cursa se desfășoară pe apă.
+
+Pilotul, piesele și accesoriile formează împreună o configurație. Dacă un alt jucător îl alege tot pe Tails, dar folosește alte piese, vehiculul lui se poate comporta foarte diferit de al meu.</textarea>
+    </section>
+    <section id="cap-02">
+      <div class="chapter">Secțiunea 02 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 02">
+Viteză sau accelerație?</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 02">
+Cum compar două configurații? Jocul acordă punctaje pentru cinci caracteristici. Acestea sunt viteza maximă, accelerația, manevrabilitatea, puterea și încărcarea bonusului turbo.
+
+Să ne imaginăm două mașini care ies dintr-un viraj. Prima prinde viteză mai repede, deci are o accelerație mai bună. A doua are o viteză maximă mai mare. Dacă porțiunea dreaptă e suficient de lungă, a doua o poate depăși pe prima.
+
+Să spunem că schimb o piesă. Câștig cinci puncte la accelerație, dar pierd trei la viteză. Merită?
+
+Pe un circuit cu multe viraje, s-ar putea să merite. Cu două variante în față, pot decide imediat. Dar cum aleg dintre sute de combinații, dacă vreau să folosesc doar piesele pe care le am?
+
+Întrebarea lucrării mele este cum pot verifica dacă recomandarea respectă preferințele jucătorului.</textarea>
+    </section>
+    <section id="cap-03" data-group="Demonstrație">
+      <div class="chapter">Secțiunea 03 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 03">
+De la o copie la propria configurație</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 03">
+Pe pagina principală pot să caut configurații publice, să le filtrez după pilot și să le ordonez după evaluările comunității.
+
+Găsesc o configurație pentru Tails, dar îmi lipsește o piesă. Mă autentific și adaug configurația la favorite.
+
+În colecția personală marchez ce am deblocat în joc. Debifez piesa care îmi lipsește. Algoritmul o va exclude din recomandări. Pot însă să salvez manual o idee de configurație pentru mai târziu.
+
+Deschid o copie în editor. Originalul rămâne neschimbat. Aleg versiunea jocului, îl fixez pe Tails și păstrez accesoriul Sea Dog Kit. Astfel, algoritmul poate înlocui piesele, dar păstrează pilotul și accesoriul.
+
+Aleg un vehicul de tip Boost. Pentru acest tip am nevoie doar de partea din față și de cea din spate. Pentru celelalte tipuri, trebuie să aleg și anvelope.</textarea>
+    </section>
+    <section id="cap-04">
+      <div class="chapter">Secțiunea 04 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 04">
+Cum stabilesc prioritățile?</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 04">
+Pun viteza maximă pe primul loc și accelerația pe al doilea.
+
+În modul strict, câștigă varianta cu cel mai mare punctaj la viteză. Doar la egalitate compar accelerația.
+
+Aleg modul echilibrat. Accept să pierd cel mult cinci la sută din punctajul maxim la viteză. La accelerație las zero la sută, fiindcă vreau cea mai bună accelerație dintre variantele rămase. Ignor celelalte trei caracteristici și pornesc căutarea.</textarea>
+    </section>
+    <section id="cap-05">
+      <div class="chapter">Secțiunea 05 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 05">
+De ce câștigă a doua variantă?</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 05">
+Să luăm un exemplu simplificat cu trei configurații compatibile.
+
+Prima variantă are 60 de puncte la viteză și 40 la accelerație.
+
+A doua are 57 la viteză și 45 la accelerație.
+
+A treia are 56 la viteză și 50 la accelerație.
+
+În modul strict ar câștiga prima. În modul echilibrat pornesc de la același maxim de 60 de puncte. Cinci la sută din 60 înseamnă trei puncte. Scad trei din 60 și obțin pragul de 57.
+
+A treia variantă accelerează cel mai bine, dar cade sub prag. Compar accelerația primelor două. A doua câștigă cu 45 de puncte față de 40.
+
+În editor pot urmări fiecare pas, pot aplica recomandarea și o pot modifica. Aleg apoi dacă salvez configurația ca privată sau o public.</textarea>
+    </section>
+    <section id="cap-06" data-group="Clasament și arhitectură">
+      <div class="chapter">Secțiunea 06 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 06">
+Cum se stabilește clasamentul?</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 06">
+Revin la o configurație publică. Pot lăsa un comentariu sau pot vota. Un vot favorabil crește scorul afișat cu un punct.
+
+Cum stabilesc ordinea în clasament? O configurație are trei voturi favorabile din trei. Alta are 40 din 41.
+
+Dacă mă uit doar la procent, prima câștigă cu sută la sută. Dar un singur vot negativ ar coborî procentul la 75 la sută. Pentru a doua, același vot ar conta mult mai puțin. Contează deci mărimea eșantionului, adică numărul total de voturi.
+
+Folosesc limita inferioară a intervalului de încredere Wilson, care ține cont atât de mărimea eșantionului, cât și de proporția voturilor favorabile. În exemplul nostru, configurația cu 40 de voturi favorabile apare prima.</textarea>
+    </section>
+    <section id="cap-07">
+      <div class="chapter">Secțiunea 07 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 07">
+Cum poate un alt site să afișeze clasamentul?</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 07">
+Am pregătit și o pagină independentă care cere primele trei configurații prin API-ul public RingLab. Ambele pagini folosesc același calcul Wilson. Pagina externă nu are nevoie de acces direct la baza mea de date.
+
+Aici intervine arhitectura hexagonală. Aplicația comunică cu exteriorul prin interfețe numite porturi. Un adaptor web primește cererea și apelează serviciul printr-un port de intrare. Serviciul obține datele printr-un port de ieșire.</textarea>
+    </section>
+    <section id="cap-08">
+      <div class="chapter">Secțiunea 08 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 08">
+Ce se întâmplă dacă Steam nu răspunde?</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 08">
+Un alt exemplu este panoul de anunțuri. RingLab preia informații despre schimbările din joc de pe Steam, platforma care distribuie jocul. Dacă Steam nu răspunde, un adaptor de comutare cere ultima copie salvată în PostgreSQL.
+
+Adaptorul pentru Steam și cel pentru baza de date implementează aceeași interfață, GameNewsRepository. Ambele returnează o listă de obiecte de tip GameNewsItem. Utilizatorul vede când a fost salvată copia. Această dată se transmite separat, în headerul răspunsului HTTP. Am putut adăuga sursa de rezervă fără să schimb serviciul sau modelul de date.</textarea>
+    </section>
+    <section id="cap-09">
+      <div class="chapter">Secțiunea 09 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 09">
+Ce păstrez în baza de date?</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 09">
+În PostgreSQL păstrez și configurațiile, comentariile și voturile. Am impus o restricție de unicitate. Chiar dacă un utilizator trimite două cereri aproape simultan, poate avea un singur vot pentru aceeași configurație.
+
+Statisticile depind de versiunea jocului. Aceeași piesă poate avea alt punctaj după o actualizare. Dacă o valoare lipsește, o păstrez ca necunoscută. Înlocuirea ei cu zero ar putea schimba recomandarea.</textarea>
+    </section>
+    <section id="cap-10" data-group="Verificare și concluzii">
+      <div class="chapter">Secțiunea 10 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 10">
+Cum verific recomandările?</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 10">
+Cum evit să verific fiecare combinație? Revin la pragul de 57 de puncte. Dacă o piesă din față îmi permite să ating cel mult 56, chiar și cu cea mai bună piesă din spate, elimin toate combinațiile cu acea piesă din față.
+
+Am verificat metoda pe 240 de cataloage mici de test. Un catalog cuprinde piloții, vehiculele, piesele și accesoriile disponibile, cu punctajele și regulile lor.
+
+Pentru fiecare catalog am comparat algoritmul cu o metodă care încearcă toate combinațiile valide. Am variat toleranțele, apoi le-am fixat la zero. În toate cele 480 de comparații, metodele au ales aceeași configurație.
+
+Căutarea se oprește după cel mult două secunde sau o sută de mii de pași. În testele locale am păstrat accesoriile și am putut confirma rezultatul optim pentru toate cele cinci tipuri de vehicule. Când am permis schimbarea accesoriilor, am atins limita de pași în toate cele cinci cazuri. Rezultatul era valid, dar putea exista o variantă mai bună.</textarea>
+    </section>
+    <section id="cap-11">
+      <div class="chapter">Secțiunea 11 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 11">
+Contribuția lucrării și o posibilă extindere</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 11">
+În exemplul nostru, am câștigat cinci puncte la accelerație și am pierdut trei la viteză. Contribuția mea este un sistem de recomandare care explică acest compromis și îmi permite să verific rezultatul.
+
+Am dezvoltat interfața în React și TypeScript, iar pe server am folosit Java și Quarkus.
+
+Arhitectura hexagonală îmi permite să extind aplicația. Dacă SEGA ar oferi un API oficial cu statisticile jocului, aș scrie un adaptor care să transforme datele primite în formatul folosit de RingLab.
+
+De exemplu, dacă SEGA ar numi punctajul pentru viteză „topSpeed”, adaptorul ar pune valoarea în câmpul „speed” din modelul meu. Cât timp adaptorul respectă contractul existent, pot schimba sursa datelor fără să modific modelul, algoritmul de recomandare sau interfața utilizatorului.
+
+Vă mulțumesc!</textarea>
+    </section>
+    <footer>Reper pentru explicarea statisticilor · <a href="https://store.epicgames.com/news/sonic-racing-crossworlds-guide-best-builds-gadgets-earn-donpa-tickets-fast?lang=en-US" target="_blank" rel="noopener noreferrer">Ghidul jocului, Epic Games Store</a></footer>
+  </main>
+</div>
+<script>
+const chapters = Array.from(document.querySelectorAll('section'));
+const statusLine = document.querySelector('#status');
+const nav = document.querySelector('nav');
+const jump = document.querySelector('#jump');
+const key = document.body.dataset.draft;
+const pace = document.querySelector('#pace');
+const pauses = [3, 3, 15, 8, 8, 6, 5, 2, 2, 5, 3];
+function clock(seconds) {
+  const t = Math.round(seconds);
+  return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+}
+function timing() {
+  const rate = pace.validity.valid && pace.value ? pace.valueAsNumber : 132;
+  let elapsed = 0;
+  let total = 0;
+  chapters.forEach((section, i) => {
+    const count = (section.querySelector('textarea:not(.heading)').value.match(/\S+/g) || []).length;
+    const start = elapsed;
+    total += count;
+    elapsed += count * 60 / rate + pauses[i];
+    section.querySelector('small').textContent = clock(start) + ' – ' + clock(elapsed)
+      + '  ·  ' + pauses[i] + ' s pentru pauze';
+  });
+  document.querySelector('#duration').textContent = 'Durată estimată ' + clock(elapsed)
+    + '  ·  ' + total.toLocaleString('ro-RO') + ' de cuvinte';
+}
+pace.addEventListener('input', timing);
+pace.addEventListener('change', () => {
+  if (!pace.validity.valid || !pace.value) pace.value = '132';
+  timing();
+});
+const read = () => chapters.map(section => Array.from(section.querySelectorAll('textarea'), field => field.value));
+const number = i => String(i + 1).padStart(2, '0');
+
+try {
+  const saved = JSON.parse(localStorage.getItem(key));
+  if (Array.isArray(saved) && saved.length === chapters.length &&
+      saved.every(pair => Array.isArray(pair) && pair.length === 2 && pair.every(s => typeof s === 'string'))) {
+    chapters.forEach((section, i) => section.querySelectorAll('textarea').forEach((field, j) => {
+      field.value = saved[i][j];
+    }));
+    statusLine.textContent = 'Modificări locale restaurate';
+  }
+} catch {
+  statusLine.textContent = 'Folosește „Salvează HTML” pentru a păstra textul.';
+}
+
+function grow(field) {
+  const scroll = field.scrollTop;
+  field.style.height = 'auto';
+  field.style.height = field.scrollHeight + 'px';
+  if (scroll) field.scrollTop = 0;
+}
+
+chapters.forEach((section, i) => {
+  const [title, body] = section.querySelectorAll('textarea');
+  if (section.dataset.group) {
+    const group = document.createElement('h2');
+    group.textContent = section.dataset.group;
+    nav.append(group);
+  }
+  const link = document.createElement('a');
+  link.href = '#' + section.id;
+  const index = document.createElement('span');
+  index.textContent = number(i);
+  const label = document.createElement('div');
+  link.append(index, label);
+  nav.append(link);
+  const option = new Option('', section.id);
+  jump.add(option);
+  function refresh() {
+    label.textContent = title.value.trim() || 'Fără titlu';
+    option.textContent = number(i) + ' · ' + label.textContent;
+  }
+  refresh();
+  section.addEventListener('input', event => {
+    grow(event.target);
+    refresh();
+    timing();
+    try {
+      localStorage.setItem(key, JSON.stringify(read()));
+      statusLine.textContent = 'Salvat în acest browser';
+    } catch {
+      statusLine.textContent = 'Salvarea locală a eșuat. Folosește „Salvează HTML”.';
+    }
+  });
+});
+timing();
+jump.addEventListener('change', () => document.getElementById(jump.value).scrollIntoView());
+const links = nav.querySelectorAll('a');
+let current = -1;
+function highlight() {
+  const top = document.querySelector('header').offsetHeight + 40;
+  let active = 0;
+  chapters.forEach((section, i) => {
+    if (section.getBoundingClientRect().top <= top) active = i;
+  });
+  if (active === current) return;
+  if (current >= 0) links[current].removeAttribute('aria-current');
+  current = active;
+  links[current].setAttribute('aria-current', 'location');
+  jump.selectedIndex = current;
+}
+function fit() {
+  document.querySelectorAll('textarea').forEach(grow);
+  highlight();
+}
+window.addEventListener('resize', fit);
+window.addEventListener('scroll', highlight, {passive:true});
+fit();
+
+function download(contents, type, extension) {
+  const url = URL.createObjectURL(new Blob([contents], {type:type + ';charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'RingLab-Scenariu-10-minute.' + extension;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+document.querySelector('#txt').onclick = () => {
+  const text = read().map(pair => pair.join('\n\n')).join('\n\n\n');
+  download('\uFEFF' + text + '\n', 'text/plain', 'txt');
+};
+function saveCopy() {
+  const copy = document.documentElement.cloneNode(true);
+  copy.querySelector('body').dataset.draft = 'ringlab-ro-' + Date.now();
+  copy.querySelector('#pace').setAttribute('value', pace.value);
+  copy.querySelector('nav').replaceChildren();
+  copy.querySelector('#jump').replaceChildren();
+  copy.querySelector('#status').textContent = 'Scenariu editabil';
+  copy.querySelectorAll('small').forEach(count => count.textContent = '');
+  const fields = document.querySelectorAll('textarea');
+  copy.querySelectorAll('textarea').forEach((field, i) => {
+    field.removeAttribute('style');
+    field.textContent = '\n' + fields[i].value;
+  });
+  download('<!doctype html>\n' + copy.outerHTML + '\n', 'text/html', 'html');
+}
+document.querySelector('#html').onclick = saveCopy;
+document.addEventListener('keydown', event => {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
+    event.preventDefault();
+    saveCopy();
+  }
+});
+</script>
+</body>
+</html>
