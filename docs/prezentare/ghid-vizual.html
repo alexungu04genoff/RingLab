@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RingLab • Ghid vizual al lucrării de licență</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112944;--teal:#086956;--blue:#174eae;--faint:#52667c;--rule:#d8e0e6;--tint:#edf5f8;--orange:#f7ac21;--font:"Segoe UI",Arial,sans-serif;--size:18px;--nav:286px}
+html{scroll-padding-top:18px}
+body{margin:0;color:var(--ink);font:var(--size)/1.62 var(--font);background:#fff;overflow-wrap:anywhere}
+button,select,input{font:inherit;color:inherit;accent-color:var(--teal)}
+a{color:var(--blue)}
+button{cursor:pointer;background:transparent;border:0;padding:0}
+:focus-visible{outline:3px solid #2978ce;outline-offset:3px}
+#progress{height:4px;position:fixed;inset:0 auto auto 0;background:#f8ad1a;z-index:6;width:0}
+.wrap{max-width:1390px;display:grid;grid-template-columns:var(--nav) minmax(0,1fr);margin:0 auto}
+aside{position:sticky;top:0;align-self:start;height:100dvh;border-right:1px solid var(--rule);padding:30px 20px;overflow:auto;scrollbar-width:thin;background:#fff}
+.brand{font-weight:850;font-style:italic;display:inline-flex;align-items:center;color:var(--ink);font-size:26px;line-height:1;text-decoration:none;letter-spacing:-1.1px}
+.brand b{color:#1763ae}
+.brand:before{content:"";width:17px;height:17px;transform:skew(-12deg);border:5px solid var(--orange);border-radius:50%;margin-right:9px}
+aside .brand{margin:0 10px 24px}
+.group,.eyebrow,.label,.folio,.tiny{font-weight:700;letter-spacing:1.55px;font-size:12px;line-height:1.45;text-transform:uppercase;color:var(--teal)}
+.group{margin:20px 10px 6px;font-size:11px}
+nav a{display:flex;gap:12px;padding:8px 10px;margin-bottom:1px;text-decoration:none;color:#40576c;font-size:14px;line-height:1.4;border-radius:6px;align-items:baseline}
+nav a span{font-size:12px;flex-shrink:0;font-variant-numeric:tabular-nums}
+nav a[aria-current],nav a:hover{color:var(--teal);background:#e8f4ef}
+nav a[aria-current]{font-weight:650}
+main{width:100%;max-width:1030px;margin:auto;padding:0 clamp(32px,5vw,75px);min-width:0}
+.tools{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:27px 0 15px}
+.tools .tiny{color:var(--faint);font-size:11px}
+.actions{display:flex;gap:14px}
+.actions button,.navtop{font-size:14px;font-weight:600;text-decoration:none;color:var(--blue)}
+.actions button:hover,.navtop:hover{text-decoration:underline}
+#jump{display:none}
+section{padding:42px 0 54px;border-top:1px solid var(--rule)}
+section:first-of-type{padding-top:8px;border-top:none}
+h1,h2,h3,p,figure,dl{margin:0}
+h1,h2{font-weight:730;line-height:1.1;letter-spacing:-.043em;text-wrap:balance}
+h1{font-size:clamp(42px,5vw,72px);line-height:1.06}
+h2{font-size:clamp(32px,3.55vw,47px);margin:13px 0 18px}
+h3{font-weight:700;font-size:1.18em;line-height:1.35;letter-spacing:-.02em;margin:28px 0 7px}
+p{margin-top:14px}
+p,li{max-width:77ch}
+strong{font-weight:680}
+code{font: .89em/1.45 Consolas,monospace;color:#144f8e}
+.lead{font:normal 1.28em/1.43 Georgia,serif;letter-spacing:-.018em;max-width:68ch;color:#284460;margin:0 0 21px}
+.eyebrow{display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:"";width:26px;height:3px;background:var(--orange)}
+.hero{display:grid;grid-template-columns:57% 43%;align-items:center;position:relative;isolation:isolate;overflow:hidden;padding:38px 0 38px 5%;border-radius:16px;background:#102e4c;color:white}
+.hero .eyebrow{color:#ffcb5b;margin-bottom:18px}
+.hero p{font-size:1.01em;line-height:1.42;max-width:34ch;color:#dfebf7;margin-top:18px}
+.hero img{width:99%;position:relative;filter:drop-shadow(0 10px 18px #03162b49)}
+.hero svg{position:absolute;z-index:-1;right:0;height:100%;width:61%;top:0}
+.hero a{display:inline-block;color:white;font-size:14px;font-weight:600;margin-top:22px;text-decoration:underline;text-underline-offset:5px}
+.hero a:hover{color:#ffcb5b}
+.intro{margin:24px 0}
+.tip{margin:23px 0 0;padding:15px 20px;border-left:4px solid var(--orange);background:#fff7e6;font-size:.95em;line-height:1.5}
+.tip strong{color:#774806}
+.tip p{margin:5px 0}
+.steps{padding:0;list-style:none;counter-reset:step;display:grid;gap:12px;margin:21px 0}
+.steps li{position:relative;counter-increment:step;padding-left:42px}
+.steps li:before{content:counter(step);position:absolute;top:2px;left:0;background:#e6f4f0;color:#056252;display:grid;place-items:center;width:28px;height:28px;font-size:15px;border-radius:50%;font-weight:700}
+.photo,.diagram{margin:24px 0}
+.photo .tabs{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:9px}
+.tabs button{font-size:14px;line-height:1.35;font-weight:600;padding:9px 13px;border-radius:8px;color:#294660;border:1px solid var(--rule)}
+.tabs button:hover{background:#f1f6fc}
+.tabs button[aria-pressed=true]{background:#e6f0ff;color:#154a94;border-color:#aac3e9}
+.tabs button.play{background:var(--teal);color:white;margin-left:auto;border-color:var(--teal)}
+.tabs button.play:before{content:"▶";font-size:12px;margin-right:8px}
+.tabs button.play:hover{background:#054b41}
+.tabs button.play[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px #148870}
+.enlarge{position:relative;display:block;width:100%;cursor:zoom-in}
+.enlarge img,video{aspect-ratio:16/9;width:100%;height:auto;object-fit:contain;display:block;border-radius:12px;border:1px solid #14283e1f}
+video{background:#11151b}
+.enlarge:after{content:"⤢";display:grid;place-items:center;position:absolute;right:12px;bottom:12px;min-width:36px;height:36px;border-radius:6px;background:#fff;color:var(--ink);font:24px/1 var(--font);box-shadow:0 1px 5px #05182a40;border:1px solid #21385425}
+.enlarge:hover:after{background:#efb342}
+figcaption,.note,.help{font-size:.84em;color:var(--faint);line-height:1.5;margin:10px 0 0}
+.help{margin-top:12px;color:#365669}
+.folio,.paper{display:none}
+[hidden]{display:none!important}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);margin:25px 0;border-block:1px solid var(--rule);padding:17px 0}
+.statrow div{padding:0 15px;border-right:1px solid var(--rule)}
+.statrow div:first-child{padding-left:0}
+.statrow div:last-child{border:0}
+.statrow b{font-size:2.1em;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.035em;color:var(--teal);display:block}
+.statrow span{font-size:.84em;display:block;line-height:1.42;margin-top:6px}
+.formula{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:16px;align-items:end;margin:22px 0 12px}
+.formula div{text-align:center;background:var(--tint);padding:18px 8px;border-radius:12px}
+.formula span{display:block;font-weight:650;font-size:.9em}
+.formula small{display:block;font-size:.76em;line-height:1.35;color:#465b71}
+.formula img{display:block;width:100%;object-fit:contain;height:105px;margin:auto auto 12px}
+.pair{display:flex;position:relative;justify-content:center}
+.pair img{width:50%}
+.formula .pair{display:flex}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:18px 0;font-size:.93em;line-height:1.4}
+td,th{padding:12px;text-align:left;border-bottom:1px solid var(--rule)}
+thead th{font-weight:650;background:#eff4f7}
+tbody th{font-weight:620}
+td:last-child{font-size:.94em}
+tr.win{background:#dff5eb;color:#064b3c;font-weight:650}
+tr.out{color:#607081}
+.interactive{margin:25px 0;border:1px solid #b8cbd0;border-radius:14px;padding:22px;background:#fcfdfc}
+.tune{display:flex;align-items:center;gap:18px}
+.tune input{flex:1;cursor:pointer;min-width:75px}
+.tune output{font-size:1.35em;font-weight:700;min-width:52px;color:var(--teal)}
+.tune button{font-size:14px;text-decoration:underline;text-underline-offset:3px;color:var(--blue)}
+#choice{font-weight:600;margin:0;color:var(--teal);line-height:1.45}
+.score{margin:25px 0;padding:22px 25px;background:#f1f6fa;border-radius:12px}
+.score .row{display:grid;grid-template-columns:132px 1fr 70px;align-items:center;gap:15px;margin-top:16px;font-size:.97em}
+.rail{height:20px;background:#dbe5ed;border-radius:3px;overflow:hidden}
+.rail i{background:var(--blue);display:block;height:100%;border-radius:3px}
+.row:last-child i{background:var(--teal)}
+.row b{font-size:1.12em;text-align:right;font-variant-numeric:tabular-nums}
+#zoom{border:0;background:#0e202e;color:white;border-radius:12px;padding:14px;width:96vw;max-width:1780px;max-height:97dvh}
+#zoom::backdrop{background:#081726e8}
+#zoom header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:14px;font-size:15px}
+#zoom header button{font-size:15px;white-space:nowrap;padding:6px 12px;border:1px solid #8595a3;border-radius:6px}
+#zoom .viewport{overflow:auto;max-height:80dvh}
+#zoom img{width:100%;max-height:79dvh;display:block;object-fit:contain;cursor:zoom-in}
+#zoom .large img{width:185%;max-height:none;min-width:1180px;cursor:zoom-out}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:25px 0 45px;border-top:1px solid var(--rule);gap:10px}
+@media(max-width:1050px){
+ :root{--nav:245px;--size:17px}
+ aside{padding:20px 10px}
+ main{padding:0 30px}
+ .hero p{font-size:.95em}
+ .tabs button{padding:8px}
+}
+@media(max-width:820px){
+ .wrap{display:block}
+ aside{display:none}
+ #jump{display:block;width:100%;position:sticky;top:0;z-index:5;min-height:49px;appearance:auto;padding:5px 14px;background:#fff;border:0;border-bottom:1px solid var(--rule);font-size:16px;font-weight:650;color:var(--teal);text-overflow:ellipsis}
+ html{scroll-padding-top:50px}
+ main{max-width:740px;padding:0 22px}
+ .tools{padding:15px 0 10px}
+}
+@media(max-width:580px){
+ .hero{padding:25px 22px 22px;display:block}
+ .hero img{width:42%;max-height:165px;object-fit:contain;position:absolute;right:3%;bottom:16px}
+ .hero p{max-width:56%;font-size:15px;margin-top:14px}
+ .hero svg{width:70%;height:70%;top:40%}
+ .hero h1{font-size:39px}
+ .hero .eyebrow{font-size:10px;margin-bottom:12px}
+ .hero a{font-size:13px;margin-top:13px}
+ .tools .tiny{font-size:10px;letter-spacing:.8px}
+ .actions{gap:10px}
+ .actions button,.navtop{font-size:13px}
+ main{padding:0 16px}
+ section{padding:30px 0 35px}
+ h2{font-size:33px}
+ .lead{font-size:1.17em}
+ .formula{gap:5px}
+ .formula img{height:58px}
+ .formula div{padding:12px 4px}
+ .formula span{font-size:13px}
+ .formula small{font-size:11px}
+ .tabs button.play{margin-left:0}
+ .tabs button{font-size:13px}
+ .statrow b{font-size:1.6em}
+ .statrow div{padding:0 8px}
+ .statrow span{font-size:13px}
+ .interactive,.score{padding:13px}
+ .tune{flex-wrap:wrap;gap:8px}
+ .tune label{width:100%}
+ table{font-size:14px}
+ td,th{padding:10px 5px}
+ .score .row{grid-template-columns:95px 1fr 54px;gap:8px;font-size:15px}
+}
+@page{size:A4;margin:0}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ :root{--size:11.4pt!important}
+ body{font-size:11.4pt;line-height:1.48}
+ aside,.tools,#jump,.foot,#progress,.tabs,.enlarge:after,.screen,.movie,#zoom,.hero a{display:none!important}
+ .wrap,main{display:block;width:auto;max-width:none;padding:0;margin:0}
+ section,section:first-of-type{box-sizing:border-box;position:relative;break-after:page;padding:16mm 16mm 19mm;border:0;height:296.6mm}
+ section:last-of-type{break-after:auto}
+ .folio{display:flex;position:absolute;bottom:10mm;left:16mm;right:16mm;border-top:1px solid var(--rule);padding-top:2.5mm;justify-content:space-between;font-size:8pt}
+ .paper{display:block}
+ h1{font-size:39pt} h2{font-size:28pt;margin:11px 0 16px}
+ .hero{border-radius:8px;padding:27px 0 27px 28px}
+ .hero p{font-size:12.5pt}
+ h3{margin-top:19px}
+ p{margin-top:11px;max-width:none}
+ .lead{font-size:14pt;margin:0 0 14px}
+ .enlarge img{border-radius:7px;max-height:101mm}
+ figcaption,.note,.help{font-size:10pt}
+ .photo,.diagram{margin:18px 0}
+ .photo figure,.photo figure[hidden]{display:none!important}
+ .photo figure:first-of-type,.photo figure:first-of-type[hidden]{display:block!important}
+ .steps{gap:9px;margin:17px 0}
+ .steps li{max-width:none;padding-left:34px}
+ .steps li:before{width:24px;height:24px;font-size:13px;top:0}
+ .statrow{margin:20px 0}
+ .tip{margin-top:17px}
+ .formula img{height:80px}
+ .formula div{padding:10px 6px}
+ .interactive{padding:17px}
+}
+
+.hero+.eyebrow{margin-top:30px}
+#joc h2{font-size:clamp(30px,3vw,40px)}
+.compare,.flowtest,.future,.tree{margin:27px 0;padding:24px;border:1px solid var(--rule);border-radius:12px;background:#f8fafc}
+.double{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.double h3{margin:14px 0;font-size:1.04em}
+.line{display:grid;grid-template-columns:18px auto 30px;align-items:center;gap:10px;font-size:.95em}
+.line+.line{margin-top:8px}
+.line+.line i{background:var(--teal)}
+.line .rail{height:15px}
+.double p{font-size:.92em;line-height:1.5;margin:6px 0 12px}
+.tune{margin-top:13px}
+.three{border-left:3px solid #197768;background:#f0f7f5;margin:18px 0;padding:14px 20px;counter-reset:option}
+.three p{margin:0;counter-increment:option;display:flex;align-items:baseline;gap:12px}
+.three p+p{margin-top:6px}
+.three p:before{content:counter(option,upper-alpha);font-weight:750;color:var(--teal)}
+.branch,.match{margin:20px auto 0;padding:17px 20px;background:#143455;color:#fff;text-align:center;border-radius:10px;width:fit-content}
+.branch span,.match span{display:block;font-size:.87em}
+.tree svg{width:100%;height:50px;display:block}
+.leaves{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.leaves div{border:1px solid #c1d3df;background:white;border-radius:8px;padding:13px 3px;text-align:center;font-size:.9em}
+.leaves b{display:block;font-size:1.65em;color:var(--blue)}
+.cut{color:#8f431c;background:#ffedd9;text-align:center;margin:15px auto;padding:10px;font-weight:650;border-radius:8px}
+.match{margin:14px 0 0;width:100%;background:#075e50}
+.match strong{font-size:1.73em}
+.route{display:flex;align-items:center;gap:12px;margin:17px 0}
+.route div{flex:1;background:#e4ecfc;text-align:center;line-height:1.42;font-weight:650;border-radius:8px;padding:18px 6px}
+.route span{color:var(--teal);font-size:1.4em}
+.route div:nth-child(3){background:#d6f1e7;color:#065646}
+.route code,.route small{display:block;font-weight:400;font-size:.8em;margin-top:3px}
+.credit{border-top:1px solid var(--rule);padding-top:16px;margin-top:23px}
+#limite td:nth-child(2){color:#006655;font-weight:650}
+#limite td:nth-child(3){color:#914509;font-weight:650}
+#exemplu td,#exemplu th{overflow-wrap:normal}
+#joc .help{margin-top:20px}
+#font[aria-pressed=true]{color:var(--teal)}
+@media(max-width:580px){
+ .double{grid-template-columns:1fr;gap:4px}
+ .compare,.flowtest,.tree,.future{padding:15px}
+ .route{flex-direction:column;gap:1px}
+ .route div{width:100%;padding:11px 6px}
+ .route span{transform:rotate(90deg)}
+ .three{padding:10px 12px}
+ .leaves div{font-size:.8em}
+ #exemplu table{font-size:clamp(11px,3.55vw,14px)}
+ #exemplu td,#exemplu th{padding:9px 3px}
+ #exemplu .interactive{padding:10px}
+}
+@media print{
+ .hero+.eyebrow{margin-top:21px}
+ .hero a{display:none}
+ .hero img{max-height:228px;object-fit:contain}
+ .hero{padding-block:12px}
+ .hero .eyebrow{margin-bottom:10px}
+ .formula{margin:16px 0}
+ .formula img{height:73px;margin-bottom:6px}
+ #joc h2{font-size:24pt;margin:6px 0 13px}
+ #joc .prose{font-size:11pt}
+ #steam h2,#exemplu h2{font-size:25pt}
+ .prose.lead{font-size:13.6pt;line-height:1.42}
+ .diagram,.photo{margin:17px 0}
+ .enlarge:after{display:none}
+ .three{margin:12px 0;padding:10px 15px}
+ .three p+p{margin-top:3px}
+ .interactive{margin:15px 0;padding:12px 18px}
+ .interactive table{margin:10px 0}
+ .interactive td,.interactive th{padding-block:6px}
+ #floor{margin:6px 0}
+ .compare,.flowtest,.future,.tree{margin:20px 0}
+ .prose{orphans:1;widows:1}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="wrap">
+<aside>
+<a class="brand" href="#joc">RING<b>LAB</b></a>
+<nav aria-label="Cuprins"></nav>
+</aside>
+<select id="jump" aria-label="Cuprins"></select>
+<main>
+<header class="tools">
+<span class="tiny">17 capitole · 5 clipuri video</span>
+<div class="actions"><button id="font" aria-pressed="false" aria-label="Mărește textul">A+</button><button id="print">Tipărește</button></div>
+</header>
+<section id="joc" data-title="Jocul și configurația" data-group="Punctul de plecare">
+<div class="hero">
+<svg viewBox="0 0 510 430" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<path d="M600 55Q130 -4 273 265T-185 506" fill="none" stroke="#1b4467" stroke-width="150"/>
+<path d="M600 55Q130 -4 273 265T-185 506" fill="none" stroke="#3b6785" stroke-width="3" stroke-dasharray="23 15"/>
+<circle cx="337" cy="227" r="151" fill="#154e70" stroke="#f4a91d" stroke-width="20"/>
+<circle cx="337" cy="227" r="129" fill="none" stroke="#c3e8ec" stroke-width="1.5" stroke-dasharray="2 10"/>
+</svg>
+<div><div class="eyebrow">Ghid vizual · Lucrare de licență</div>
+<h1>RingLab</h1>
+<p>Câtă viteză merită să pierzi pentru a accelera mai repede?</p>
+<a href="#cont">Vezi aplicația în acțiune ↓</a></div>
+<img src="../../frontend/public/assets/racers/tails.png" width="512" style="height:auto" alt="Tails, pilotul ales pentru exemplul din RingLab">
+</div>
+<div class="eyebrow">01 · Introducere</div><h2>Ce este o configurație?</h2>
+<p class="prose">Bună ziua! Pentru lucrarea mea de licență am dezvoltat RingLab, o aplicație web în care jucătorii pot crea și compara configurații pentru un joc de curse. Pot căuta și configurații publicate de alți jucători, pe care apoi le pot copia și adapta.</p>
+<p class="prose">Am ales ca studiu de caz Sonic Racing: CrossWorlds. În acest joc, doi jucători pot alege același personaj și totuși să aibă vehicule care se comportă foarte diferit pe circuit.</p>
+<p class="prose">De exemplu, îl aleg ca pilot pe Tails, unul dintre personajele jocului. Aleg apoi piesele vehiculului și adaug accesorii în limita spațiului disponibil. Pilotul, piesele și accesoriile formează împreună o configurație.</p>
+<div class="formula">
+<div><img src="../../frontend/public/assets/racers/tails.png" alt=""><span>Pilotul</span><small>Tails</small></div>
+<div><span class="pair"><img src="../../frontend/public/assets/machines/diva-macchina.png" alt=""><img src="../../frontend/public/assets/machines/jaws-rocket.webp" alt=""></span><span>Vehiculul</span><small>Piese din două modele</small></div>
+<div><img src="../../frontend/public/assets/gadgets/sea-dog-kit.webp" alt=""><span>Accesoriul</span><small>Sea Dog Kit</small></div>
+</div>
+<p class="prose">Fiecare configurație are cinci caracteristici, exprimate în puncte. Acestea sunt viteza maximă, accelerația, manevrabilitatea, puterea și capacitatea de a încărca bonusul turbo. Pentru exemplul de azi mă interesează primele două. Viteza maximă îmi spune cât de repede poate merge vehiculul, iar accelerația îmi spune cât de repede prinde viteză.</p>
+<p class="help screen">Alege un capitol din cuprins. Apasă pe o imagine pentru a o mări sau pe „Video” pentru o demonstrație fără sunet. Toate exemplele pot fi urmărite și din text.</p>
+<div class="folio"><span>RingLab · Introducere</span><span>01 / 17</span></div>
+</section>
+<section id="alegere" data-title="Viteză și accelerație" data-group="Punctul de plecare">
+<div class="eyebrow">02 · Problema jucătorului</div><h2>Câtă viteză aș sacrifica pentru o accelerație mai bună?</h2>
+<p class="prose lead">Să spunem că păstrez același pilot și schimb o singură piesă. Câștig cinci puncte la accelerație, dar pierd trei puncte la viteză. Merită schimbarea?</p>
+<p class="prose">Pe un circuit cu multe viraje, frânez des și vreau să prind din nou viteză cât mai repede. Pentru asta, sunt dispus să pierd cel mult 5% din punctajul maxim la viteză.</p>
+<figure class="compare">
+<div class="label">Exemplu ilustrativ · punctaje înainte și după schimbarea piesei</div>
+<div class="double"><div><h3>Viteză maximă</h3>
+<div class="line"><span>A</span><div class="rail"><i style="width:100%"></i></div><b>60</b></div>
+<div class="line"><span>B</span><div class="rail"><i style="width:95%"></i></div><b>57</b></div>
+<p><strong>−3 puncte</strong> la viteză</p></div>
+<div><h3>Accelerație</h3>
+<div class="line"><span>A</span><div class="rail"><i style="width:66.6667%"></i></div><b>40</b></div>
+<div class="line"><span>B</span><div class="rail"><i style="width:75%"></i></div><b>45</b></div>
+<p><strong>+5 puncte</strong> la accelerație</p></div></div>
+<figcaption>A este configurația inițială, iar B este cea modificată. Diferența la viteză reprezintă 3 din 60 de puncte, adică 5%. Valorile sunt punctaje din exemplu, nu viteze în km/h.</figcaption>
+</figure>
+<p class="prose">Cu două variante în față, pot face comparația imediat. Când am sute de combinații, devine greu să verific pentru fiecare în parte dacă piesele sunt compatibile și dacă le-am deblocat în joc.</p>
+<p class="prose">De aici am pornit în lucrarea mea. Cum poate aplicația să îmi recomande o configurație care să respecte preferințele mele? Și cum pot verifica dacă a făcut alegerea corectă?</p>
+<div class="tip"><strong>La ieșirea dintr-un viraj</strong><p>Mașina cu accelerație mai bună prinde viteză prima. Pe o porțiune dreaptă suficient de lungă, vehiculul cu viteză maximă mai mare o poate depăși.</p></div>
+<p class="screen note"><a href="#exemplu">Încearcă exemplul cu trei variante în capitolul 13.</a></p>
+<div class="folio"><span>RingLab · Problema jucătorului</span><span>02 / 17</span></div>
+</section>
+<section id="cont" data-title="Explorare și autentificare" data-group="Aplicația">
+<div class="eyebrow">03 · Contul personal</div><h2>Ce pot face după autentificare?</h2>
+<p class="prose lead">Încep cu pagina pe care o vede orice vizitator. Pot să caut o configurație pentru Tails și să văd ce piese a folosit alt utilizator.</p>
+
+<div class="photo">
+<div class="tabs" role="group" aria-label="Capturi și demonstrație">
+<button aria-pressed="true">Explore</button>
+<button aria-pressed="false">Favorită</button>
+<button aria-pressed="false">Copie în editor</button>
+<button class="play" aria-pressed="false">Video · 0:30</button>
+</div>
+<figure><button class="enlarge" aria-label="Mărește imaginea · Explore"><img src="ghid/explore.png" alt="Pagina publică prezintă configurațiile comunității. Linkul „Log in” se află în dreapta sus." width="1920" height="1080"></button><figcaption>Pagina publică prezintă configurațiile comunității. Linkul „Log in” se află în dreapta sus.</figcaption></figure>
+<figure hidden><button class="enlarge" aria-label="Mărește imaginea · Favorită"><img src="ghid/favorite.png" alt="În exemplul pentru Vector, semnul de carte colorat arată că am adăugat configurația la favorite." width="1920" height="1080"></button><figcaption>În exemplul pentru Vector, semnul de carte colorat arată că am adăugat configurația la favorite.</figcaption></figure>
+<figure hidden><button class="enlarge" aria-label="Mărește imaginea · Copie în editor"><img src="ghid/copiere.png" alt="„Remix of Vector for Sunday races” este o schiță nouă. Titlul și piesele pot fi modificate." width="1920" height="1080"></button><figcaption>„Remix of Vector for Sunday races” este o schiță nouă. Titlul și piesele pot fi modificate.</figcaption></figure>
+<figure class="movie" hidden><video preload="none" controls muted playsinline aria-label="În acest exemplu folosesc o configurație pentru Vector. O adaug la favorite, o redeschid din Saved Builds și aleg Remix this build. Aceiași pași se aplică și pentru Tails." data-file="ghid/copiere.mp4"></video><figcaption>În acest exemplu folosesc o configurație pentru Vector. O adaug la favorite, o redeschid din Saved Builds și aleg Remix this build. Aceiași pași se aplică și pentru Tails.</figcaption></figure>
+</div>
+<p class="prose">Să presupunem că îmi place configurația, dar îmi lipsește una dintre piese. Mă autentific ca să pot lucra pe o copie și să salvez propria variantă. Configurația publicată de celălalt utilizator rămâne neschimbată.</p>
+<ol class="steps"><li><strong>Explore</strong> deschide lista publică. Filtrul <em>Racer</em> restrânge rezultatele la un singur pilot.</li><li><strong>Log in</strong> permite accesul la cont. Semnul de carte adaugă configurația la favorite, în <em>Saved Builds</em>.</li><li><strong>Remix this build</strong> deschide o copie editabilă. Pot înlocui piesa care îmi lipsește fără să modific originalul.</li></ol>
+<div class="folio"><span>RingLab · Contul personal</span><span>03 / 17</span></div>
+</section>
+<section id="colectie" data-title="Colecția personală" data-group="Aplicația">
+<div class="eyebrow">04 · Disponibilitate</div><h2>Ce am în colecție?</h2>
+<p class="prose lead">În colecția personală marchez ce am deblocat în joc. De exemplu, dacă debifez piesa care îmi lipsește, aplicația o va exclude din recomandările mele. Același lucru este valabil pentru piloți și accesorii.</p>
+<div class="photo">
+<div class="tabs" role="group" aria-label="Capturi și demonstrație">
+<button aria-pressed="true">Pilot exclus</button>
+<button aria-pressed="false">Accesoriu disponibil</button>
+<button class="play" aria-pressed="false">Video · 0:33</button>
+</div>
+<figure><button class="enlarge" aria-label="Mărește imaginea · Pilot exclus"><img src="ghid/colectie.png" alt="Pe fișa personajului Amy Rose apare „Not owned”. Algoritmul nu o va alege pentru o recomandare nouă." width="1920" height="1080"></button><figcaption>Pe fișa personajului Amy Rose apare „Not owned”. Algoritmul nu o va alege pentru o recomandare nouă.</figcaption></figure>
+<figure hidden><button class="enlarge" aria-label="Mărește imaginea · Accesoriu disponibil"><img src="ghid/accesoriu.png" alt="O căutare după „Sea Dog” găsește accesoriul Sea Dog Kit. Fișa arată efectele și cele trei locuri necesare." width="1920" height="1080"></button><figcaption>O căutare după „Sea Dog” găsește accesoriul Sea Dog Kit. Fișa arată efectele și cele trei locuri necesare.</figcaption></figure>
+<figure class="movie" hidden><video preload="none" controls muted playsinline aria-label="Debifez personajul Amy Rose, deschid lista de accesorii și caut Sea Dog Kit." data-file="ghid/colectie.mp4"></video><figcaption>Debifez personajul Amy Rose, deschid lista de accesorii și caut Sea Dog Kit.</figcaption></figure>
+</div>
+<p class="prose">Pot totuși să salvez manual o idee de configurație pe care vreau să o încerc mai târziu. Colecția limitează doar ce poate alege automat algoritmul.</p>
+<div class="tip"><strong>Catalog sau colecție?</strong><p>Catalogul arată ce există în joc. Colecția arată ce am la dispoziție. În <em>Game Collection</em> toate opțiunile sunt bifate inițial. Jucătorul își actualizează manual colecția.</p></div>
+<p class="note">În imagine, „Not owned” înseamnă că personajul Amy Rose a fost exclus. În fila Gadgets verific accesoriul Sea Dog Kit pentru exemplul următor.</p>
+<div class="folio"><span>RingLab · Disponibilitate</span><span>04 / 17</span></div>
+</section>
+<section id="editor" data-title="Crearea unei configurații" data-group="Aplicația">
+<div class="eyebrow">05 · Editorul</div><h2>Cum păstrez pilotul și accesoriul preferat?</h2>
+<p class="prose lead">În editor aleg versiunea jocului și păstrez configurația privată. Îl fixez pe Tails ca pilot, adaug accesoriul Sea Dog Kit și aleg opțiunea de păstrare a accesoriilor actuale. Astfel, algoritmul poate schimba piesele, dar trebuie să păstreze pilotul și accesoriul.</p>
+<div class="photo">
+<div class="tabs" role="group" aria-label="Capturi și demonstrație">
+<button aria-pressed="true">Pilot și vehicul</button>
+<button aria-pressed="false">Titlu și versiune</button>
+<button aria-pressed="false">Accesoriu</button>
+<button class="play" aria-pressed="false">Video · 0:36</button>
+</div>
+<figure><button class="enlarge" aria-label="Mărește imaginea · Pilot și vehicul"><img src="ghid/editor.png" alt="Lacătul albastru fixează pilotul Tails. Câmpurile Front și Rear sunt încă libere." width="1920" height="1080"></button><figcaption>Lacătul albastru fixează pilotul Tails. Câmpurile Front și Rear sunt încă libere.</figcaption></figure>
+<figure hidden><button class="enlarge" aria-label="Mărește imaginea · Titlu și versiune"><img src="ghid/titlu.png" alt="Schița este privată. Versiunea jocului stabilește ce valori va folosi RingLab la calcul." width="1920" height="1080"></button><figcaption>Schița este privată. Versiunea jocului stabilește ce valori va folosi RingLab la calcul.</figcaption></figure>
+<figure hidden><button class="enlarge" aria-label="Mărește imaginea · Accesoriu"><img src="ghid/gadget.png" alt="Sea Dog Kit ocupă trei locuri. Punctajele din dreapta sunt încă parțiale, pentru că vehiculul nu are toate piesele." width="1920" height="1080"></button><figcaption>Sea Dog Kit ocupă trei locuri. Punctajele din dreapta sunt încă parțiale, pentru că vehiculul nu are toate piesele.</figcaption></figure>
+<figure class="movie" hidden><video preload="none" controls muted playsinline aria-label="Creez schița privată, aleg versiunea jocului, selectez vehiculul de tip Boost și fixez pilotul și accesoriul." data-file="ghid/editor.mp4"></video><figcaption>Creez schița privată, aleg versiunea jocului, selectez vehiculul de tip Boost și fixez pilotul și accesoriul.</figcaption></figure>
+</div>
+<p class="prose">Aleg un vehicul de tip Boost. Pentru acest tip am nevoie doar de partea din față și de cea din spate. La celelalte tipuri de vehicule trebuie să aleg și anvelope.</p>
+<ol class="steps"><li><strong>Create build.</strong> Aleg vizibilitatea <em>Private</em>, versiunea 1.4.1 și titlul „Tails / Water Boost”.</li><li><strong>Racer &amp; machine.</strong> Aleg Tails și tipul de vehicul Boost. Lacătul albastru fixează pilotul.</li><li><strong>Gadgets.</strong> Selectez și fixez Sea Dog Kit. Accesoriul ocupă un rând întreg din cele două rânduri a câte trei locuri.</li></ol>
+<div class="folio"><span>RingLab · Editorul</span><span>05 / 17</span></div>
+</section>
+<section id="prioritati" data-title="Stabilirea priorităților" data-group="Aplicația">
+<div class="eyebrow">06 · Recomandarea</div><h2>Cum stabilesc prioritățile?</h2>
+<p class="prose lead">Pun viteza maximă pe primul loc și accelerația pe al doilea.</p>
+<p class="prose">În modul strict, aleg configurația cu cel mai mare punctaj la viteză. Dacă două configurații au același punctaj la viteză, o aleg pe cea care accelerează mai repede.</p>
+<p class="prose">În modul echilibrat, pot să renunț la câteva puncte de viteză pentru o accelerație mai bună. Pentru exemplul de azi aleg acest mod.</p>
+
+<div class="photo">
+<div class="tabs" role="group" aria-label="Capturi și demonstrație">
+<button aria-pressed="true">Priorități</button>
+<button aria-pressed="false">Etape</button>
+<button class="play" aria-pressed="false">Video · 0:21</button>
+</div>
+<figure><button class="enlarge" aria-label="Mărește imaginea · Priorități"><img src="ghid/prioritati.png" alt="În fereastra „Recommend a build”, Speed și Acceleration sunt singurele criterii active. Valorile sunt 5% și 0%." width="1920" height="1080"></button><figcaption>În fereastra „Recommend a build”, Speed și Acceleration sunt singurele criterii active. Valorile sunt 5% și 0%.</figcaption></figure>
+<figure hidden><button class="enlarge" aria-label="Mărește imaginea · Etape"><img src="ghid/etape.png" alt="„Balanced filtering stages” arată pentru fiecare criteriu maximul, pragul și numărul de variante rămase." width="1920" height="1080"></button><figcaption>„Balanced filtering stages” arată pentru fiecare criteriu maximul, pragul și numărul de variante rămase.</figcaption></figure>
+<figure class="movie" hidden><video preload="none" controls muted playsinline aria-label="Mut viteza pe primul loc, introduc toleranța, aleg Calculate recommendation, verific etapele și aplic propunerea în editor." data-file="ghid/recomandare.mp4"></video><figcaption>Mut viteza pe primul loc, introduc toleranța, aleg Calculate recommendation, verific etapele și aplic propunerea în editor.</figcaption></figure>
+</div>
+<p class="prose">La viteză introduc 5%. La accelerație las 0%, pentru că vreau cea mai bună accelerație dintre variantele rămase. Bifez opțiunea „Ignore” pentru celelalte trei caracteristici și pornesc căutarea.</p>
+<p class="note">În modul Balanced, 0% înseamnă că păstrez cel mai bun punctaj disponibil la acel pas. Opțiunea Ignore scoate complet criteriul din selecție.</p>
+<div class="folio"><span>RingLab · Recomandarea</span><span>06 / 17</span></div>
+</section>
+<section id="rezultat" data-title="Rezultatul pentru Tails" data-group="Aplicația">
+<div class="eyebrow">07 · Rezultat real · Versiunea 1.4.1</div><h2>Cum citesc și salvez recomandarea?</h2>
+<p class="prose lead">Înainte să aplic recomandarea, văd ce piese a ales sistemul și câte puncte obțin la fiecare caracteristică. Pot urmări câte variante au trecut de pragul de viteză și câte au rămas după ce algoritmul a comparat accelerația.</p>
+<figure class="diagram">
+<button class="enlarge" aria-label="Mărește configurația recomandată"><img src="ghid/rezultat.png" alt="Configurația Tails cu partea din față de la Diva Macchina și partea din spate de la Jaws Rocket" width="1920" height="1080"></button>
+<figcaption>Rezultatul din aplicație pentru Tails și Sea Dog Kit. Piesa din față provine de la Diva Macchina, iar cea din spate de la Jaws Rocket. Configurația are 41 de puncte la viteză și 57 la accelerație.</figcaption>
+</figure>
+<div class="statrow">
+<div><b>144</b><span>combinații compatibile</span></div>
+<div><b>67</b><span>ating pragul de viteză</span></div>
+<div><b>2</b><span>ating și pragul de accelerație</span></div>
+</div>
+<p class="prose">Aplic propunerea în editor. Am modificat doar schița. Pot să modific în continuare orice element al configurației propuse de algoritm. Aleg apoi dacă o salvez ca privată sau o public.</p>
+<div class="tip"><strong>De unde vin cele două finaliste?</strong><p>Maximul la viteză este 43. Aplicând toleranța de 5%, obțin pragul de 40,85. Din cele 67 de variante care îl ating, două au accelerația maximă rămasă, de 57 de puncte. Algoritmul le departajează în ordinea priorităților.</p></div>
+<div class="folio"><span>RingLab · Rezultat real · Versiunea 1.4.1</span><span>07 / 17</span></div>
+</section>
+<section id="explorare" data-title="Vot, comentariu și copie" data-group="Aplicația">
+<div class="eyebrow">08 · Comunitatea</div><h2>Ce pot face cu o configurație publică?</h2>
+<p class="prose lead">Revin la configurațiile publice. Pot să caut după titlu, să filtrez după pilot și să ordonez rezultatele în funcție de evaluările comunității.</p>
+
+<div class="photo">
+<div class="tabs" role="group" aria-label="Capturi și demonstrație">
+<button aria-pressed="true">Căutare</button>
+<button aria-pressed="false">Detalii și vot</button>
+<button class="play" aria-pressed="false">Video · 0:30</button>
+</div>
+<figure><button class="enlarge" aria-label="Mărește imaginea · Căutare"><img src="ghid/explorare.png" alt="Introduc „Vector” în câmpul de căutare după titlu. Rezultatele arată configurații diferite pentru același personaj." width="1920" height="1080"></button><figcaption>Introduc „Vector” în câmpul de căutare după titlu. Rezultatele arată configurații diferite pentru același personaj.</figcaption></figure>
+<figure hidden><button class="enlarge" aria-label="Mărește imaginea · Detalii și vot"><img src="ghid/vot.png" alt="După vot, configurația „Vector for Sunday races” are 25 de voturi favorabile și două negative. Scorul este 23." width="1920" height="1080"></button><figcaption>După vot, configurația „Vector for Sunday races” are 25 de voturi favorabile și două negative. Scorul este 23.</figcaption></figure>
+<figure class="movie" hidden><video preload="none" controls muted playsinline aria-label="Caut „Vector”, deschid prima configurație și votez. Scorul afișat crește de la 22 la 23." data-file="ghid/explorare.mp4"></video><figcaption>Caut „Vector”, deschid prima configurație și votez. Scorul afișat crește de la 22 la 23.</figcaption></figure>
+</div>
+<p class="prose">Deschid o configurație și îi dau un vot favorabil. Scorul afișat crește cu un punct. El reprezintă diferența dintre voturile favorabile și cele negative.</p>
+<p class="prose">Tot aici pot să las un comentariu, să adaug configurația la favorite sau să lucrez pe o copie.</p>
+<div class="tip"><strong>Scorul din exemplul filmat</strong><p>Înainte de vot, 24 de voturi favorabile și două negative dau un scor de 22. După vot, scorul este 25 − 2 = 23. Pentru ordonarea „Best rated”, RingLab folosește calculul din capitolul următor.</p></div>
+<div class="folio"><span>RingLab · Comunitatea</span><span>08 / 17</span></div>
+</section>
+<section id="wilson" data-title="Clasamentul Wilson" data-group="Clasament și arhitectură">
+<div class="eyebrow">09 · Evaluarea comunității</div><h2>De ce apare prima o configurație cu un vot negativ?</h2>
+<p class="prose lead">Cum stabilesc însă ordinea în clasament? Am două exemple din mediul meu de dezvoltare. Prima configurație a primit trei voturi, toate favorabile. A doua a primit 41 de voturi, dintre care 40 favorabile.</p>
+<table aria-label="Exemplu de clasament">
+<thead><tr><th>Exemplu</th><th>Voturi pentru</th><th>Voturi contra</th><th>Procent favorabil</th></tr></thead>
+<tbody><tr><th scope="row">A</th><td>3</td><td>0</td><td>100%</td></tr>
+<tr><th scope="row">B</th><td>40</td><td>1</td><td>97,6%</td></tr></tbody>
+</table>
+<p class="prose">Dacă m-aș uita doar la procent, prima ar câștiga cu 100%. Dacă următorul vot este negativ, procentul ei scade de la 100% la 75%. În cazul celei de-a doua configurații, un vot negativ în plus ar duce la o scădere de la aproximativ 98% la 95%.</p>
+<p class="prose">Diferența se explică prin mărimea eșantionului, adică numărul de voturi pe care se bazează fiecare procent. În primul caz avem doar trei voturi, iar în al doilea avem 41.</p>
+<div class="score">
+<div class="label">Limita inferioară Wilson · înainte de votul suplimentar</div>
+<div class="row"><span>A · 3 din 3</span><div class="rail"><i style="width:43.85%"></i></div><b>0,438</b></div>
+<div class="row"><span>B · 40 din 41</span><div class="rail"><i style="width:87.40%"></i></div><b>0,874</b></div>
+</div>
+<p class="prose">De aceea folosesc limita inferioară a intervalului de încredere Wilson. Ea ține cont atât de proporția voturilor favorabile, cât și de mărimea eșantionului. În acest exemplu, configurația cu 40 de voturi favorabile din 41 apare prima.</p>
+<p class="note">Exemplele provin din date de test. Am folosit z = 1,96. Graficul arată valorile Wilson rotunjite, pe o scară de la 0 la 1. În aplicație, sortarea folosește valoarea calculată înainte de rotunjire.</p>
+<div class="folio"><span>RingLab · Evaluarea comunității</span><span>09 / 17</span></div>
+</section>
+<section id="arhitectura" data-title="Arhitectura hexagonală" data-group="Clasament și arhitectură">
+<div class="eyebrow">10 · Un client extern</div><h2>Cum poate un alt site să afișeze clasamentul?</h2>
+<p class="prose lead">Am pregătit o pagină independentă care afișează primele trei configurații publice din RingLab. Ea cere clasamentul prin interfața publică a aplicației, adică prin API.</p>
+<p class="prose">Aici se vede un principiu al arhitecturii hexagonale. Separ regulile aplicației de modul în care comunică ea cu exteriorul.</p>
+
+<figure class="diagram">
+<button class="enlarge" aria-label="Mărește diagrama · Arhitectura hexagonală și accesul la clasament"><img src="figuri/hexagon.svg" width="1920" height="1080" alt="Arhitectura hexagonală și accesul la clasament"></button>
+<figcaption>Diagrama se citește de la stânga la dreapta. O cerere web intră prin portul CommunityUseCase. Regula de clasare se află în BuildRanking. Adaptorul pentru PostgreSQL implementează portul BuildRepository.</figcaption>
+</figure>
+<p class="prose">Un adaptor web primește cererea și apelează serviciul printr-o interfață, numită port de intrare. Serviciul obține datele printr-un port de ieșire și stabilește ordinea.</p>
+<p class="prose">Astfel, ambele pagini folosesc același clasament. Celălalt site nu are nevoie de acces la baza mea de date și nici de propria implementare a calculului Wilson.</p>
+<div class="tip"><strong>Ce primește pagina externă?</strong><p>Printr-o cerere <code>GET /api/community/top-builds</code>, site-ul obține o listă deja ordonată. Rezultatul poate fi reutilizat timp de 60 de secunde înainte de recalculare.</p></div>
+<div class="folio"><span>RingLab · Un client extern</span><span>10 / 17</span></div>
+</section>
+<section id="steam" data-title="Două surse, același contract" data-group="Clasament și arhitectură">
+<div class="eyebrow">11 · Adaptoare de ieșire</div><h2>Ce se întâmplă dacă Steam nu răspunde?</h2>
+<p class="prose lead">Un alt exemplu este modul în care RingLab afișează informații despre schimbările din joc. În mod normal, aplicația preia aceste anunțuri de pe Steam, platforma prin care se distribuie jocul.</p>
+<p class="prose">Ce se întâmplă dacă Steam nu răspunde? RingLab poate afișa ultima copie salvată în PostgreSQL. Utilizatorul vede și data salvării, ca să știe cât de recente sunt informațiile.</p>
+
+<figure class="diagram">
+<button class="enlarge" aria-label="Mărește diagrama · Contractul comun pentru anunțurile din Steam și copia locală"><img src="figuri/stiri.svg" width="1920" height="1080" alt="Contractul comun pentru anunțurile din Steam și copia locală"></button>
+<figcaption>Cele două adaptoare implementează aceeași metodă, latest(int count). Pentru serviciu, rezultatul are întotdeauna aceeași structură.</figcaption>
+</figure>
+<p class="prose">Indiferent de sursă, serviciul din RingLab cere cel mult cinci anunțuri, începând cu cel mai recent. În cod, interfața care definește această cerere se numește GameNewsRepository.</p>
+<p class="prose">Am două adaptoare care respectă același contract. Unul citește de pe Steam, celălalt din PostgreSQL. Ambele returnează o listă de obiecte de tip GameNewsItem. Fiecare conține un identificator, un titlu, un link și data publicării. Data salvării copiei se transmite separat, în headerul răspunsului HTTP.</p>
+<p class="prose">Un al treilea adaptor decide la ce sursă să apeleze. Încearcă mai întâi Steam și, dacă acesta nu răspunde, cere copia din baza de date. Astfel, am putut adăuga o sursă de rezervă fără să modific serviciul, interfața sau modelul de date.</p>
+<div class="folio"><span>RingLab · Adaptoare de ieșire</span><span>11 / 17</span></div>
+</section>
+<section id="date" data-title="Baza de date" data-group="Clasament și arhitectură">
+<div class="eyebrow">12 · PostgreSQL</div><h2>Voturile și versiunile jocului în PostgreSQL</h2>
+<p class="prose lead">Am dezvoltat interfața în React, cu TypeScript, iar pe server folosesc Java și Quarkus. În PostgreSQL păstrez și configurațiile, comentariile și voturile. Am impus o restricție de unicitate pe perechea formată din utilizator și configurație. Astfel, chiar dacă un utilizator trimite două cereri aproape simultan, votul lui se numără o singură dată.</p>
+
+<figure class="diagram">
+<button class="enlarge" aria-label="Mărește diagrama · Relațiile dintre utilizatori, voturi și configurații, respectiv dintre piloți și versiunile jocului"><img src="figuri/baza-de-date.png" width="1920" height="1080" alt="Relațiile dintre utilizatori, voturi și configurații, respectiv dintre piloți și versiunile jocului"></button>
+<figcaption>Sus, un vot leagă un utilizator de o configurație. Jos, un set de punctaje leagă un pilot de o anumită versiune a jocului. Semnul 0..* indică zero sau mai multe înregistrări.</figcaption>
+</figure>
+<p class="prose">După o actualizare a jocului, aceeași piesă poate avea alt punctaj. De aceea păstrez statisticile piloților și ale pieselor, precum și regulile pentru accesorii, în funcție de versiunea jocului.</p>
+<p class="prose">Dacă o valoare lipsește, o păstrez ca necunoscută. Înlocuirea ei automată cu zero ar putea schimba recomandarea.</p>
+<div class="tip"><strong>Exemplu de integritate a datelor</strong><p>Perechea <code>(user_id, build_id)</code> trebuie să fie unică în tabelul voturilor. Un utilizator își poate schimba votul, dar nu poate acumula mai multe voturi pe aceeași configurație.</p></div>
+<div class="folio"><span>RingLab · PostgreSQL</span><span>12 / 17</span></div>
+</section>
+<section id="exemplu" data-title="Trei variante de comparat" data-group="Algoritm și evaluare">
+<div class="eyebrow">13 · Exemplu didactic</div><h2>Cum alege algoritmul între trei variante?</h2>
+<p class="prose lead">Revin la întrebarea de la început. Merită să pierd trei puncte la viteză ca să câștig cinci la accelerație?</p>
+<p class="prose">Să luăm un exemplu cu cifre simple. Am trei variante compatibile și toate piesele sunt în colecția mea.</p>
+<div class="three">
+<p class="prose">Prima are 60 de puncte la viteză și 40 la accelerație.</p>
+<p class="prose">A doua are 57 la viteză și 45 la accelerație.</p>
+<p class="prose">A treia are 56 la viteză și 50 la accelerație.</p>
+</div>
+<p class="prose">În modul strict, aleg prima variantă. E cea mai rapidă.</p>
+<div class="interactive">
+<div class="label">Trei variante · exemplu de calcul</div>
+<div class="tune screen"><label for="loss">Pierdere admisă la viteză</label><input id="loss" type="range" min="0" max="10" value="5" step="1"><output id="pct" for="loss">5%</output><button id="reset">Resetare</button></div>
+<p id="floor">Prag de viteză la 5% pierdere admisă · 60 × 0,95 = 57 puncte</p>
+<table aria-label="Comparația a trei variante">
+<thead><tr><th>Variantă</th><th>Viteză</th><th>Accelerație</th><th>Rezultat</th></tr></thead>
+<tbody id="variants">
+<tr><th scope="row">A</th><td>60</td><td>40</td><td>Eligibilă</td></tr>
+<tr class="win"><th scope="row">B</th><td>57</td><td>45</td><td>Aleasă</td></tr>
+<tr class="out"><th scope="row">C</th><td>56</td><td>50</td><td>Sub prag</td></tr>
+</tbody></table>
+<p id="choice" aria-live="polite">B câștigă. Dintre cele două variante eligibile, are accelerația cea mai bună.</p>
+<p class="note screen">Mută cursorul la 0%, apoi la 5% și la 7%. Urmărește când devine eligibilă fiecare variantă.</p>
+</div>
+<p class="prose">În modul echilibrat, primul pas este să aflu cât pot pierde la viteză. Maximul este 60. Cinci la sută din 60 înseamnă trei puncte. Scad trei din 60 și obțin pragul de 57.</p>
+<p class="prose">Al doilea pas este să elimin tot ce se află sub acest prag. A treia variantă are doar 56 de puncte. Chiar dacă accelerează cel mai repede, pierde prea mult la viteză.</p>
+<p class="prose">În ultimul pas compar accelerația celor două variante rămase. Prima are 40 de puncte, iar a doua are 45. O aleg pe a doua.</p>
+<p class="prose">Față de prima variantă, câștig cinci puncte la accelerație și pierd doar trei la viteză. Mă încadrez exact în limita de 5%.</p>
+<div class="folio"><span>RingLab · Exemplu didactic</span><span>13 / 17</span></div>
+</section>
+<section id="eliminare" data-title="Eliminarea combinațiilor" data-group="Algoritm și evaluare">
+<div class="eyebrow">14 · Eficiența căutării</div><h2>Cum evit să verific fiecare combinație?</h2>
+<p class="prose lead">Cum procedez când am sute de combinații? Păstrez pragul de 57 de puncte la viteză și aleg o piesă pentru partea din față a vehiculului.</p>
+<p class="prose">Să presupunem că, indiferent ce piesă aș monta în spate, pot ajunge la cel mult 56 de puncte. Mai are rost să încerc fiecare combinație?</p>
+<figure class="tree">
+<div class="label">O singură piesă din față · trei piese din spate posibile</div>
+<div class="branch"><b>Partea din față este fixată</b><span>Pragul de viteză este 57</span></div>
+<svg viewBox="0 0 600 50" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0V50 M100 50V25H500V50" stroke="#69859c" fill="none" stroke-width="2"/></svg>
+<div class="leaves"><div>Spate A<b>54</b></div><div>Spate B<b>55</b></div><div>Spate C<b>56</b></div></div>
+<p class="cut">Maximum posibil · 56 &lt; 57</p>
+<figcaption>Punctaje ilustrative pentru configurațiile complete. Chiar și valoarea cea mai mare rămâne cu un punct sub prag.</figcaption>
+</figure>
+<p class="prose">Pot elimina dintr-o dată toate variantele care folosesc acea piesă din față. Știu deja că niciuna nu ajunge la 57.</p>
+<div class="tip"><strong>De ce este sigură eliminarea?</strong><p>Valoarea folosită trebuie să fie o limită superioară. Dacă o combinație ar putea atinge chiar și exact 57 de puncte, algoritmul ar trebui să păstreze ramura pentru verificare.</p></div>
+<div class="folio"><span>RingLab · Eficiența căutării</span><span>14 / 17</span></div>
+</section>
+<section id="verificare" data-title="Verificarea rezultatului" data-group="Algoritm și evaluare">
+<div class="eyebrow">15 · Evaluarea algoritmului</div><h2>Cum verific dacă am eliminat variantele corecte?</h2>
+<p class="prose lead">Cum verific dacă, încercând să economisesc timp, am eliminat tocmai soluția corectă?</p>
+<p class="prose">Pentru asta, am creat 240 de cataloage mici de test. Prin catalog înțeleg lista de piloți, vehicule, piese și accesorii disponibile într-o versiune a jocului, împreună cu punctajele și regulile lor. Colecția personală îmi spune ce a deblocat jucătorul din acel catalog.</p>
+<p class="prose">Am scris și o metodă de referință care încearcă toate combinațiile valide. Tocmai de aceea am ales cataloage mici, ca să pot verifica fiecare posibilitate într-un timp rezonabil.</p>
+<figure class="flowtest">
+<div class="label">Două metode, aceleași date de intrare</div>
+<div class="double"><div><h3>Metoda de referință</h3><p>Enumeră toate combinațiile valide și selectează rezultatul.</p></div>
+<div><h3>Algoritmul RingLab</h3><p>Elimină grupurile care nu mai pot atinge pragul și compară variantele rămase.</p></div></div>
+<div class="match"><strong>480 din 480</strong><span>aceeași configurație aleasă</span></div>
+<figcaption>240 de cataloage × 2 seturi de toleranțe. Cele două metode au fost comparate pe aceleași intrări.</figcaption>
+</figure>
+<p class="prose">Pentru fiecare catalog am făcut două comparații. Prima dată am variat toleranțele, iar a doua oară le-am fixat pe toate la zero. În toate cele 480 de comparații, metodele au ales aceeași configurație.</p>
+<p class="prose">Ambele metode calculează punctajele la fel. Așadar, testul verifică selecția. Datele despre joc trebuie verificate separat.</p>
+<p class="note">Testul de selecție poate fi urmărit în <code>BalancedSolverTest</code>. Metoda de referință este implementată separat, în <code>RecommendationExhaustiveOracle</code>.</p>
+<div class="folio"><span>RingLab · Evaluarea algoritmului</span><span>15 / 17</span></div>
+</section>
+<section id="limite" data-title="Limitele căutării" data-group="Algoritm și evaluare">
+<div class="eyebrow">16 · Rezultate experimentale</div><h2>Când pot spune că am găsit cea mai bună variantă?</h2>
+<p class="prose lead">Cât timp las algoritmul să caute? Am stabilit două limite. Căutarea se oprește de îndată ce au trecut două secunde sau s-au efectuat o sută de mii de pași de calcul.</p>
+<p class="prose">Am testat toate cele cinci tipuri de vehicule. Când am păstrat accesoriile deja alese, algoritmul a putut confirma, în toate cele cinci cazuri, că nu exista o variantă mai bună după criteriile stabilite.</p>
+<table class="bench" aria-label="Pași de calcul pentru fiecare tip de vehicul">
+<thead><tr><th>Tip de vehicul</th><th>Accesorii păstrate</th><th>Accesorii modificabile</th></tr></thead>
+<tbody>
+<tr><th scope="row">Speed</th><td>5 805</td><td>100 000</td></tr>
+<tr><th scope="row">Acceleration</th><td>6 203</td><td>100 000</td></tr>
+<tr><th scope="row">Handling</th><td>3 707</td><td>100 000</td></tr>
+<tr><th scope="row">Power</th><td>6 803</td><td>100 000</td></tr>
+<tr><th scope="row">Boost</th><td>1 920</td><td>100 000</td></tr>
+</tbody>
+</table>
+<p class="note">Număr de pași de calcul în testele locale pentru versiunea 1.4.1, pornind de la o schiță goală. Aceste măsurători sunt separate de exemplul pentru Tails.</p>
+<p class="prose">Când i-am permis să schimbe și accesoriile, numărul de combinații a crescut. În toate cele cinci cazuri am atins limita de pași.</p>
+<p class="prose">În această situație, jucătorul primește cea mai bună variantă găsită până atunci. Printre combinațiile rămase ar putea exista una mai bună.</p>
+<div class="tip"><strong>Cum interpretez rezultatul?</strong><p>„Optim confirmat” înseamnă că nicio opțiune admisă nu este mai bună după criteriile alese. „Cel mai bun găsit” înseamnă că o soluție este disponibilă, dar căutarea s-a oprit înainte de confirmare.</p></div>
+<div class="folio"><span>RingLab · Rezultate experimentale</span><span>16 / 17</span></div>
+</section>
+<section id="concluzie" data-title="Contribuția lucrării" data-group="Concluzii">
+<div class="eyebrow">17 · Concluzii</div><h2>Care este contribuția lucrării?</h2>
+<p class="prose lead">La început am întrebat dacă merită să pierd trei puncte la viteză ca să câștig cinci la accelerație. În exemplul nostru, da. Am obținut o accelerație mai bună și am respectat limita de 5% stabilită de jucător.</p>
+<p class="prose">Contribuția mea principală este sistemul de recomandare. Jucătorul poate vedea de ce a fost aleasă o configurație, iar eu pot verifica rezultatul și pot preciza când algoritmul a găsit soluția optimă.</p>
+<p class="prose">Am folosit React și TypeScript pentru interfața în care jucătorul își stabilește prioritățile și urmărește selecția. Pe server am implementat algoritmul în Java, folosind Quarkus pentru aplicația web. Datele sunt stocate în PostgreSQL.</p>
+<p class="prose">Ce îmi permite arhitectura hexagonală să fac în continuare? Să presupunem că SEGA ar pune la dispoziție un API oficial cu toate statisticile piloților și ale pieselor, pentru fiecare versiune a jocului.</p>
+<figure class="future">
+<div class="label">Posibilă integrare · exemplu ipotetic</div>
+<div class="route"><div>API SEGA<code>topSpeed</code></div><span>→</span><div>Adaptor nou<small>Conversia datelor</small></div><span>→</span><div>RingLab<code>BaseStats.speed</code></div></div>
+<figcaption>Exemplul presupune aceeași semnificație a punctajelor pentru aceeași versiune a jocului. Integrarea cu SEGA este o propunere.</figcaption>
+</figure>
+<p class="prose">Aș scrie un adaptor care să transforme datele primite de la SEGA în formatul pe care RingLab îl folosește deja. De exemplu, dacă SEGA ar numi punctajul pentru viteză „topSpeed”, adaptorul ar prelua valoarea și ar pune-o în câmpul „speed” din modelul meu.</p>
+<p class="prose">Cât timp adaptorul respectă același contract, pot schimba sursa statisticilor fără să modific modelul de date, algoritmul de recomandare sau interfața pe care o folosește jucătorul.</p>
+<p class="prose">Vă mulțumesc!</p>
+<p class="note credit">Capturile și înregistrările provin din mediul local RingLab. Personajele, vehiculele și accesoriile ilustrate aparțin jocului Sonic Racing: CrossWorlds. Drepturile asupra materialelor de joc le revin SEGA și titularilor respectivi.</p>
+<div class="folio"><span>RingLab · Concluzii</span><span>17 / 17</span></div>
+</section>
+
+<footer class="foot">
+<a href="#joc" class="navtop">↑ Înapoi la început</a>
+<span class="note">RingLab · Ghid vizual</span>
+</footer></main></div>
+<dialog id="zoom" aria-label="Imagine mărită">
+<header><span>Apasă pe imagine pentru detalii.</span><button autofocus>Închide ×</button></header>
+<div class="viewport"><img alt=""></div>
+</dialog>
+<script>
+const chapters = Array.from(document.querySelectorAll('main section'));
+const nav = document.querySelector('nav');
+const jump = document.querySelector('#jump');
+const pad = i => String(i + 1).padStart(2,'0');
+let group;
+chapters.forEach((section,i) => {
+  if (group !== section.dataset.group) {
+    group = section.dataset.group;
+    const label = document.createElement('div');
+    label.className = 'group';
+    label.textContent = group;
+    nav.append(label);
+  }
+  const link = document.createElement('a');
+  const index = document.createElement('span');
+  index.textContent = pad(i);
+  link.href = '#' + section.id;
+  link.append(index,section.dataset.title);
+  nav.append(link);
+  jump.add(new Option(pad(i) + ' · ' + section.dataset.title,section.id));
+});
+jump.onchange = () => { location.hash = jump.value; };
+const links = nav.querySelectorAll('a');
+const side = document.querySelector('aside');
+let active = -1;
+function follow() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const end = scrollY >= max-2;
+  let next = 0;
+  chapters.forEach((chapter,i) => {
+    if (chapter.getBoundingClientRect().top <= Math.max(75,innerHeight * .17)) next = i;
+  });
+  if (end) next = chapters.length - 1;
+  document.querySelector('#progress').style.width = Math.min(100,100 * scrollY/Math.max(1,max)) + '%';
+  if (next === active) return;
+  if (active >= 0) links[active].removeAttribute('aria-current');
+  active = next;
+  const link = links[next];
+  link.setAttribute('aria-current','location');
+  jump.selectedIndex = next;
+  if (link.offsetTop < side.scrollTop || link.offsetTop + link.clientHeight > side.scrollTop + side.clientHeight)
+    side.scrollTop = Math.max(0, link.offsetTop - side.clientHeight / 3);
+}
+addEventListener('scroll',follow,{passive:true});
+addEventListener('resize',follow);
+addEventListener('load',follow);
+follow();
+document.querySelector('#print').onclick = () => window.print();
+document.querySelector('#font').onclick = event => {
+  const button = event.currentTarget;
+  const increase = button.textContent === 'A+';
+  button.textContent = increase ? 'A−' : 'A+';
+  button.setAttribute('aria-pressed',String(increase));
+  button.setAttribute('aria-label',increase ? 'Revino la textul inițial' : 'Mărește textul');
+  document.documentElement.style.setProperty('--size',increase ? '21px' : '');
+  follow();
+};
+const dialog = document.querySelector('#zoom');
+const enlarged = dialog.querySelector('img');
+const viewport = dialog.querySelector('.viewport');
+document.querySelectorAll('button.enlarge').forEach(button => {
+  button.onclick = () => {
+    const source = button.querySelector('img');
+    enlarged.src = source.src;
+    enlarged.alt = source.alt;
+    viewport.classList.remove('large');
+    dialog.showModal();
+    viewport.scrollTo(0,0);
+  };
+});
+dialog.querySelector('button').onclick = () => dialog.close();
+dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
+enlarged.onclick = event => {
+  const x = event.offsetX / enlarged.width;
+  const y = event.offsetY / enlarged.height;
+  viewport.classList.toggle('large');
+  viewport.scrollTo(x * enlarged.width - viewport.clientWidth/2, y * enlarged.height - viewport.clientHeight/2);
+};
+const clips = document.querySelectorAll('video');
+clips.forEach(clip => {
+  clip.addEventListener('play', () => clips.forEach(other => { if(other !== clip) other.pause(); }));
+});
+document.querySelectorAll('.photo').forEach(block => {
+  const tabs = block.querySelectorAll('.tabs button');
+  const frames = block.querySelectorAll('figure');
+  const clip = block.querySelector('video');
+  tabs.forEach((button,i) => button.onclick = () => {
+    tabs.forEach((tab,j) => tab.setAttribute('aria-pressed', String(i===j)));
+    frames.forEach((frame,j) => frame.hidden = i!==j);
+    if (!button.classList.contains('play')) {
+      clip.pause();
+    } else {
+      if (!clip.hasAttribute('src')) clip.src = clip.dataset.file;
+      if (clip.ended) clip.currentTime = 0;
+      clip.play().catch(() => { clip.controls = true; });
+    }
+  });
+});
+const loss = document.querySelector('#loss');
+const rows = Array.from(document.querySelectorAll('#variants tr'));
+const format = number => number.toLocaleString('ro-RO',{maximumFractionDigits:2});
+function compare() {
+  const allowed = Number(loss.value);
+  const limit = 60 * (100 - allowed);
+  const candidates = rows.filter(row => Number(row.cells[1].textContent) * 100 >= limit);
+  const winner = candidates.reduce((a,b) => +a.cells[2].textContent > +b.cells[2].textContent ? a : b);
+  rows.forEach(row => {
+    row.className = row === winner ? 'win' : candidates.includes(row) ? '' : 'out';
+    row.cells[3].textContent = row === winner ? 'Aleasă' : candidates.includes(row) ? 'Eligibilă' : 'Sub prag';
+  });
+  document.querySelector('#pct').textContent = allowed + '%';
+  document.querySelector('#floor').textContent = 'Prag de viteză la ' + allowed + '% pierdere admisă · 60 × ' + format((100-allowed)/100) + ' = ' + format(limit/100) + ' puncte';
+  document.querySelector('#choice').textContent = [
+    'A câștigă. Este singura variantă care atinge pragul de viteză.',
+    'B câștigă. Dintre cele două variante eligibile, are accelerația cea mai bună.',
+    'C câștigă. Toate variantele ating pragul, iar C are 50 de puncte la accelerație.'
+  ][candidates.length-1];
+}
+loss.oninput = compare;
+document.querySelector('#reset').onclick = () => {loss.value = 5;compare()};
+let oldLoss;
+addEventListener('beforeprint',()=>{oldLoss=loss.value;loss.value=5;compare()});
+addEventListener('afterprint',()=>{loss.value=oldLoss;compare()});
+compare();
+</script>
+</body>
+</html>

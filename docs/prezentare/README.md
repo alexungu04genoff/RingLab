@@ -4,6 +4,14 @@ Un jucător vrea să păstreze pilotul preferat și acceptă să piardă cel mul
 
 Întrebarea lucrării este cum putem verifica dacă recomandarea respectă ordinea priorităților și toleranțele jucătorului când timpul de calcul este limitat. Jocul de curse oferă un studiu de caz cu restricții de compatibilitate, date care se schimbă între versiuni și multe combinații posibile.
 
+## Ghidul vizual
+
+[Ghidul în 17 capitole](ghid-vizual.html) păstrează textul scenariului actualizat. Capturile se pot mări, iar cele cinci clipuri fără sunet arată explorarea și copierea configurațiilor, gestionarea colecției, crearea unei configurații cu Tails, recomandarea și votul. În capitolul 13, cititorul poate modifica pierderea admisă la viteză și urmări cum se schimbă alegerea.
+
+Pentru a trimite ghidul într-un singur fișier, rulează din rădăcina proiectului `node docs/prezentare/exporta-ghid.mjs`. Fișierul rezultat, `RingLab-Ghid-vizual.html`, include toate imaginile și clipurile. Se poate deschide local în browser, fără conexiune la internet. Poți specifica o altă cale de ieșire ca prim argument.
+
+Pentru PDF, alege „Tipărește” în Chrome, apoi „Salvează ca PDF”. Folosește formatul A4, scara de 100%, fundalurile grafice activate și anteturile și subsolurile browserului dezactivate. Fiecare capitol ocupă o pagină. Capturile înlocuiesc clipurile, iar exemplul din capitolul 13 folosește toleranța de 5%.
+
 ## Scenariul de lucru
 
 [Varianta de 10 minute](scenariu-10-minute.html) rezervă primele două minute explicației jocului și a configurațiilor. Exemplul cu cele trei variante apare în secțiunea 5. Estimarea inițială este de 9 minute și 55 de secunde la 132 de cuvinte pe minut, inclusiv un minut pentru pauze și demonstrație. Modifică ritmul sau textul pentru a recalcula timpii. Titlurile și indicațiile de timp nu se citesc cu voce tare.
