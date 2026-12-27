@@ -215,7 +215,7 @@ try{
     Assert-True (@($features.builds|Where-Object fixtureKind -eq 'SCENARIO').Count -eq 8) 'Scenario examples missing'
     Assert-True (!$features.votes.Count -and !$features.comments.Count) 'Teaching fixtures were promoted with engagement'
     foreach($entry in $features.builds){
-      Assert-True ($entry.title -match '^\[Demo · (Scenario|Recommendation|Ownership)\] ') 'Teaching fixture can enter Top 3'
+      Assert-True ($entry.title -match '^\[Demo · (Scenario|Recommendation|Ownership)\] ') 'Teaching fixture lost its searchable label'
       Assert-True ($entry.gameVersionId -eq $definition.gameVersionId) 'Scenario example uses an unverified patch'
       Assert-True (!$entry.PSObject.Properties['scenario']) 'Ephemeral scenario settings were stored on a build'
       Assert-True (Test-GadgetPlateFit @($featureCatalog.gadgets|Where-Object id -in $entry.gadgetIds|ForEach-Object slotCost)) 'Illegal feature plate'

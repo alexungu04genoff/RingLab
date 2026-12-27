@@ -84,8 +84,8 @@ use its configuration. No old migration needs editing or repairing.
 
 The optional `scripts/Add-MapDemo.ps1` takes a signed-in user's token and a loopback API URL.
 It adds only the three named `[Map Demo]` builds, leaves existing matches unchanged, and
-does not create votes/comments/bookmarks or regenerate a community. Those demo titles
-are excluded from global Top 3. Supply the token from a local session, without saving it
+does not create votes/comments/bookmarks or regenerate a community. The `[Map Demo]`
+label has no effect on Top 3 eligibility. Supply the token from a local session, without saving it
 in source or command-history literals:
 
 ```powershell

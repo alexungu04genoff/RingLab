@@ -10,6 +10,8 @@ import java.lang.reflect.Proxy;
 import java.time.*;
 import java.util.*;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import static org.junit.jupiter.api.Assertions.*;
 
 class CommunitySelectionTest {
@@ -88,9 +90,8 @@ class CommunitySelectionTest {
     return new CommunitySelectionService(repository, voteRepository, game, users, stats);
   }
 
-  @Test void excludesBeforeLimitingAndKeepsOrdinaryDemoAccountsAndUnknownStats() {
-    for (int i = 0; i < 55; i++) build("[Wilson Demo] " + i, 100, 0, tire, List.of());
-    build("Invalid missing tire", 100, 0, null, List.of());
+  @Test void skipsInvalidBuildsAcrossBatchesAndKeepsDemoAccountsAndUnknownStats() {
+    for (int i = 0; i < 55; i++) build("Missing tire " + i, 100, 0, null, List.of());
     var a = build("Ordinary demo drive", 40, 1, tire, List.of());
     var b = build("Unlabelled Sonic showcase", 8, 0, tire, List.of());
     var c = build("Third", 3, 0, tire, List.of());
@@ -116,10 +117,9 @@ class CommunitySelectionTest {
     assertFalse(expected.contains(fiveDown.id()));
   }
 
-  @Test void topThreeAppliesPatchChronologyAndStillExcludesControlledDemos() {
-    build("[Wilson Demo] very popular", 100, 0, tire, List.of(), patch);
+  @Test void topThreeAppliesPatchChronologyForLabelledBuilds() {
     var oldUnrated = build("Old unrated", 0, 0, tire, List.of(), oldPatch);
-    var newDown = build("New one down", 0, 1, tire, List.of(), patch);
+    var newDown = build("[Wilson Demo] New one down", 0, 1, tire, List.of(), patch);
     var newUnrated = build("New unrated", 0, 0, tire, List.of(), patch);
     var oldNegative = build("Old negative with upvotes", 20, 40, tire, List.of(), oldPatch);
 
@@ -195,12 +195,29 @@ class CommunitySelectionTest {
     assertEquals(1, authorReads);
   }
 
-  @Test void exactDemoPrefixesOnly() {
-    for (var label : List.of("Wilson", "Comment", "Pagination", "Compare", "Remix", "Machine",
-        "Gadget", "Ownership", "Vote", "Version", "Optimizer")) assertTrue(CommunityEligibility.controlledDemo("[" + label + " Demo] test"));
-    assertTrue(CommunityEligibility.controlledDemo("[DEMO] old"));
-    assertFalse(CommunityEligibility.controlledDemo("My demo build"));
-    assertFalse(CommunityEligibility.controlledDemo("My [DEMO] build"));
+  @Test void ranksLabelledAndUnlabelledBuildsTogetherByWilsonConfidence() {
+    var knuckles = build("[Demo · Ranking] Knuckles, my weekend main", 62, 0, tire, List.of());
+    var sonic = build("[Demo · Ranking] Sonic and the handling setup", 65, 1, tire, List.of());
+    var proto = build("[Demo · Ranking] Proto Man on Extreme Gear", 64, 1, tire, List.of());
+    build("Amy Rose, my usual build", 43, 1, tire, List.of());
+
+    assertEquals(List.of(knuckles.id(), sonic.id(), proto.id()),
+        service().select().items().stream().map(entry -> entry.build().id()).toList());
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"[Demo · Comments]", "[Demo · Recommendation]", "[Demo · Scenario]",
+      "[Demo · Ownership]", "[Demo · Stats]", "[Demo · Maps]", "[Demo · Machines]", "[Demo · Remix]",
+      "[Wilson Demo]", "[Comment Demo]", "[Pagination Demo]", "[Compare Demo]", "[Remix Demo]",
+      "[Machine Demo]", "[Gadget Demo]", "[Ownership Demo]", "[Vote Demo]", "[Version Demo]",
+      "[Map Demo]", "[Optimizer Demo]", "[DEMO]", "[Demo]", "My demo", "My [DEMO]"})
+  void titlesNeitherPromoteNorExcludePublicBuilds(String prefix) {
+    var first = build("Best rated", 20, 0, tire, List.of());
+    var second = build(prefix + " example", 10, 0, tire, List.of());
+    var third = build("Third", 5, 0, tire, List.of());
+    build(prefix + " unrated", 0, 0, tire, List.of());
+    assertEquals(List.of(first.id(), second.id(), third.id()),
+        service().select().items().stream().map(entry -> entry.build().id()).toList());
   }
 
   @Test void invalidGadgetsAndIncompatiblePartsAreReadOnly() {

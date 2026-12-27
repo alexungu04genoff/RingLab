@@ -9,7 +9,7 @@ flowchart TB
   ranking["BuildRanking.comparator(BEST_RATED)"]:::domain
   wilson["WilsonScore.lowerBound<br/>VoteSummary: upvotes / downvotes"]:::domain
   assembler["CommunitySnapshotAssembler<br/>constructed per selection"]:::app
-  eligible["CommunityEligibility<br/>controlledDemo + valid loadout"]:::app
+  eligible["CommunityEligibility.valid<br/>machine parts and gadget plate"]:::app
   rules["application MachineCompatibility<br/>domain MachineComposition + GadgetPlate"]:::app
   up["UserRepository.byId"]:::port
   sp["BaseStatsRepository<br/>per selected patch"]:::port

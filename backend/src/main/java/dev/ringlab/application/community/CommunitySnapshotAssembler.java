@@ -46,7 +46,7 @@ final class CommunitySnapshotAssembler {
   }
 
   boolean eligible(Build build) {
-    return build != null && BuildAccessPolicy.publiclyReadable(build) && !CommunityEligibility.controlledDemo(build.title())
+    return build != null && BuildAccessPolicy.publiclyReadable(build)
         && racers.containsKey(build.racerId())
         && (build.gameVersionId() == null || versions.containsKey(build.gameVersionId()))
         && CommunityEligibility.valid(build, parts, machines, gadgets);

@@ -474,7 +474,9 @@ instead of the map. Default callers are unchanged. Explore/My Builds use this en
 Top 3 continues to use its snapshot stats. See [the browsing guide](docs/browsing-improvements.md)
 for comparison selection, accessible stats disclosures, the provenance limitation, and measurements.
 
-PostgreSQL returns all filtered build candidates and raw vote counts. Domain `BuildRanking` and `WilsonScore` define ranking; `BuildService` ranks globally before pagination and derives the total from the candidate set. BEST_RATED uses full-precision Wilson confidence descending, actual patch release date descending (unspecified last), fewer downvotes at Wilson zero, creation time descending, then UUID ascending. This intentionally loads all matching candidates into memory. Comments remain paginated in PostgreSQL, with creation time ascending then UUID ascending.
+PostgreSQL returns all filtered build candidates and raw vote counts. `BuildService` ranks the full matching set in memory before pagination. `BuildRanking` orders Best Rated by the full-precision Wilson lower bound, then by newer patch release date (unspecified last), fewer downvotes at Wilson zero, newer first publication and ascending UUID. My Builds uses creation time for the chronology tie-break. Comments remain paginated in PostgreSQL, with creation time ascending then UUID ascending.
+
+[Top 3 community builds](docs/community-top-builds.md) takes the first 3 valid public builds in Best Rated order across all patches. Title text, including any demo label, has no effect on eligibility or rank. Cards display the net vote count (upvotes minus downvotes). The API and Discord formatter share the same ranked snapshot.
 
 Build deletion atomically removes its votes, comments and gadget relations through database cascades. Remixes survive with their parent reference cleared. If a parent disappears during response assembly, optional `remixedFrom` is null; a missing requested build still returns 404. These lifecycle and query guarantees are documented on the outbound ports and covered by `RepositoryContractIntegrationTest`.
 

@@ -961,7 +961,7 @@ flowchart TB
   ranking["BuildRanking.comparator(BEST_RATED)"]:::domain
   wilson["WilsonScore.lowerBound<br/>VoteSummary: upvotes / downvotes"]:::domain
   assembler["CommunitySnapshotAssembler<br/>constructed per selection"]:::app
-  eligible["CommunityEligibility<br/>controlledDemo + valid loadout"]:::app
+  eligible["CommunityEligibility.valid<br/>machine parts and gadget plate"]:::app
   rules["application MachineCompatibility<br/>domain MachineComposition + GadgetPlate"]:::app
   up["UserRepository.byId"]:::port
   sp["BaseStatsRepository<br/>per selected patch"]:::port
@@ -1002,19 +1002,17 @@ message JSON. [Diagram source](architecture/community-flow.mmd).
 
 | Sort | Exact order in `BuildRanking` |
 | --- | --- |
-| `newest` / `NEWEST` | Creation time descending, textual UUID ascending. |
+| `newest` / `NEWEST` | First publication descending (creation time in My Builds), textual UUID ascending. |
 | `score` / `SCORE` | Upvotes minus downvotes descending, then newest ordering. |
-| `rated` / `BEST_RATED` | Wilson lower bound descending; patch release date descending with unspecified/unknown last; at Wilson zero, fewer downvotes; creation time descending; textual UUID ascending. |
+| `rated` / `BEST_RATED` | Wilson lower bound descending, patch release date descending with unspecified/unknown last, fewer downvotes at Wilson zero, then newest ordering. |
 
 `WilsonScore` uses `Z = 1.96` and returns zero for no votes or no upvotes. It is calculated
-from counts, never stored as a build score. `CommunityEligibility` excludes exact controlled
-fixture title patterns/prefixes, including `[Optimizer Demo]`, `[Map Demo]`, legacy demo
-prefixes and the current `[Demo · …] …` form. This avoids showcasing controlled examples.
-An ordinary title containing “demo” or a demo-account author alone is not the exclusion rule.
-Normal browsing does not invoke this policy.
+from counts, never stored as a build score. The selector considers every public build,
+including all labelled examples. It never uses the title to decide eligibility or order.
 
-Eligibility requires coherent required slots and valid gadgets/plate, an existing racer,
-and an existing patch if specified. Unknown numerical stats alone do not disqualify a build.
+`CommunitySnapshotAssembler` checks visibility, the racer and any specified patch.
+`CommunityEligibility.valid` checks required parts, machine compatibility and the
+Gadget Plate. Unknown numerical stats alone do not disqualify a build.
 No one-per-author rule exists. `CommunitySnapshotAssembler` calculates base breakdowns
 directly from contribution maps; `CommunityUseCase.passiveStats`, implemented by the cache, reuses static
 application resolution when the response is assembled.
@@ -2230,7 +2228,7 @@ listed separately: one is a pure domain rule, the other an application error tra
 | [CollectionService] | Collection | Reads private exclusions and validates catalog items before changing ownership state. |
 | [CommentService] | Comments | Checks build existence, validates flat comment text and enforces author-only deletion. |
 | [CommunitySelectionService] | Community | Ranks candidate builds and assembles up to three eligible entries within a read transaction. |
-| [CommunityEligibility] | Community | Excludes controlled fixtures and rejects structurally ineligible community candidates. |
+| [CommunityEligibility] | Community | Checks machine composition and Gadget Plate validity for ranked candidates. |
 | [CommunitySnapshotAssembler] | Community | Resolves reusable catalog/author/stat data and turns ranked eligible builds into snapshot entries. |
 | [CommunitySnapshotCache] | Community | Implements `CommunityUseCase`: synchronized short-lived Top 3 retrieval and separate passive projection from detached facts. |
 | [BaseStatsService] | Stats | Loads versioned contributions and builds canonical or partial draft base-stat breakdowns. |
@@ -2580,7 +2578,7 @@ then passed. See the exact commands and run sequence in
 | Reviewed rule loading | `ReviewedGadgetRulesTest`: one shared successful load, concurrent callers, and retry after missing/error loads. |
 | Account/security behavior | `AuthServiceTest`, `ExternalAuthServiceTest`, `PasswordResetServiceTest`, `CurrentUserTest`; real transaction boundaries in `AccountRegistrationIntegrationTest`, `GoogleAuthIntegrationTest` and `PasswordResetIntegrationTest`. |
 | Personal/social state | `CollectionServiceTest`, `SavedBuildServiceTest`, `CommentServiceTest`, `VoteServiceTest`; real persistence boundaries in their integration counterparts. |
-| Community | `CommunityEligibilityTest`, `CommunitySelectionTest`, `CommunitySnapshotCacheTest`, `CommunityExportTest`, conditional projection in `CommunityRestResourceTest`, and `CommunityApiIntegrationTest`. |
+| Community | `CommunitySelectionTest`, `CommunitySnapshotCacheTest`, `CommunityExportTest`, conditional projection in `CommunityRestResourceTest`, and `CommunityApiIntegrationTest`. |
 | HTTP failures and rate limits | `RateLimitTest`, the three exception-mapper tests and `HttpRobustnessIntegrationTest`. |
 | Relational evolution | Migration-specific tests, `ParentDeletionIntegrationTest`, `RecommendedMapsIntegrationTest` and `RepositoryContractIntegrationTest`. |
 
