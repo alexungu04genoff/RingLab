@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RingLab • Scenariu pentru prezentarea lucrării de licență</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172b32;--muted:#50666b;--green:#006654;--hair:#dbe3df;--paper:#fffefa;--bar:76px}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 "Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--hair)}
+.tools,.layout{max-width:1220px;margin:auto;padding:0 32px;display:flex}
+.tools{align-items:center;gap:12px;min-height:var(--bar)}
+.brand{font-size:21px;font-weight:750;letter-spacing:-.7px;display:flex;align-items:center;gap:10px}
+.brand:before{content:"";width:16px;height:16px;border:5px solid #d9900b;border-radius:50%;box-shadow:inset 0 0 0 2px var(--paper)}
+#status{margin-left:auto;font-size:13px;color:var(--muted)}
+button,select{background:transparent;color:var(--green);font:600 14px "Segoe UI",sans-serif;border:1px solid #b1c8c0;border-radius:8px;cursor:pointer;padding:10px 15px}
+button:hover{background:#e8f2ed}
+#html{background:var(--green);border-color:var(--green);color:white}
+#html:hover{background:#004d40}
+.layout{justify-content:space-between;align-items:start;gap:5%}
+nav{width:26%;position:sticky;top:calc(var(--bar) + 1px);max-height:calc(100vh - var(--bar) - 1px);overflow:auto;padding:16px 12px 32px 0;scrollbar-width:thin;scrollbar-color:#cad8d2 transparent}
+nav h2,.overline,.chapter{font-size:12px;letter-spacing:1.55px;font-weight:700;text-transform:uppercase;color:var(--green)}
+nav h2{margin:23px 10px 9px}
+nav a{display:flex;gap:12px;padding:8px 10px;color:var(--muted);text-decoration:none;font-size:14px;line-height:1.35;border-radius:6px;overflow-wrap:anywhere}
+nav a:hover,nav a[aria-current]{background:#e5f2eb;color:#005746}
+nav a[aria-current]{font-weight:600}
+nav span{font-variant-numeric:tabular-nums;font-size:12px;padding-top:1px}
+main{width:69%;max-width:770px;padding:38px 0 96px;margin-right:2%;min-width:0}
+h1{font:normal clamp(33px,4vw,48px)/1.13 Georgia,serif;letter-spacing:-1.3px;margin:12px 0}
+p,footer{margin:0;color:var(--muted);font-size:15px}
+#jump{display:none}
+section{margin-top:32px;padding-top:28px;border-top:1px solid var(--hair);scroll-margin-top:calc(var(--bar) + 10px)}
+.chapter{display:flex;align-items:center;gap:12px}
+.chapter small{color:var(--muted);font-size:13px;letter-spacing:0;font-weight:400;text-transform:none}
+textarea{display:block;color:inherit;width:100%;margin:12px 0 0;padding:0;border:none;resize:none;overflow:hidden;background:transparent;font:20px/1.62 Georgia,serif;outline-offset:6px;border-radius:2px;caret-color:var(--green)}
+textarea:hover{outline:1px solid var(--hair)}
+textarea:focus{outline:2px solid #5b9988}
+.heading{font:650 clamp(23px,2.4vw,30px)/1.24 "Segoe UI",sans-serif;letter-spacing:-.65px;margin-bottom:18px}
+footer{padding-top:32px;font-size:13px}
+footer a{color:var(--green)}
+@media(max-width:850px){
+  nav{display:none}
+  .tools,.layout{padding:0 20px}
+  main{width:100%;margin:auto;padding-top:24px}
+  #jump{display:block;margin-top:18px;width:100%;text-overflow:ellipsis}
+  textarea{font-size:18px}
+}
+@media(max-width:650px){
+  :root{--bar:86px}
+  .tools{flex-wrap:wrap;gap:6px;padding:10px 14px}
+  .brand{margin-right:auto;font-size:18px;gap:6px}
+  .brand:before{width:12px;height:12px;border-width:4px}
+  #status{order:4;width:100%;font-size:12px}
+  button{font-size:13px;padding:9px}
+}
+</style>
+</head>
+<body data-draft="ringlab-ro-intro-01">
+<header>
+  <div class="tools">
+    <div class="brand">RingLab</div>
+    <div id="status" role="status">Scenariu editabil</div>
+    <button id="txt">Text (.txt)</button>
+    <button id="html">Salvează HTML</button>
+  </div>
+</header>
+<div class="layout">
+  <nav aria-label="Cuprins"></nav>
+  <main>
+    <div class="overline">Lucrare de licență · RingLab</div>
+    <h1>Scenariul prezentării</h1>
+    <p>Scrie direct în titluri și în text. Alege „Salvează HTML” pentru a păstra o copie editabilă cu modificările tale.</p>
+    <select id="jump" aria-label="Mergi la o secțiune"></select>
+    <section id="cap-01" data-group="Introducere">
+      <div class="chapter">Secțiunea 01 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 01">
+Ce este o configurație?</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 01">
+Bună ziua! Pentru lucrarea mea de licență am dezvoltat RingLab, o aplicație web care îi ajută pe jucători să își pregătească vehiculul înainte de o cursă.
+
+Am ales ca studiu de caz Sonic Racing: CrossWorlds. E un joc de curse în care doi jucători pot alege același personaj și totuși să aibă vehicule care se comportă foarte diferit.
+
+Să luăm un exemplu. Îl aleg ca pilot pe Tails, unul dintre personajele jocului. Apoi aleg piesele din care asamblez vehiculul. Pot adăuga și accesorii. Unul dintre ele îmi oferă un avantaj atunci când cursa se desfășoară pe apă.
+
+Pilotul, piesele și accesoriile formează împreună o configurație. Dacă îl păstrez pe Tails și schimb doar partea din spate a vehiculului, am deja o a doua configurație.</textarea>
+    </section>
+    <section id="cap-02">
+      <div class="chapter">Secțiunea 02 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 02">
+Ce îmi spun cele cinci statistici?</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 02">
+Cum îmi dau seama ce efect are schimbarea piesei? În RingLab pot compara cele două configurații după cinci caracteristici. Fiecare are un punctaj. Acestea sunt statisticile pe care le vedeți în aplicație.
+
+Imaginați-vă două mașini care ies dintr-un viraj. Prima prinde viteză mai repede, deci are o accelerație mai bună. A doua are o viteză maximă mai mare. Dacă porțiunea dreaptă e suficient de lungă, a doua mașină o poate depăși pe prima.
+
+La următoarea curbă contează manevrabilitatea, adică cât de ușor pot lua virajul. Dacă mașinile se ciocnesc, contează și puterea fiecăreia. O mașină mai puternică o poate împinge mai ușor pe cealaltă în lateral.
+
+A cincea caracteristică se numește „boost”. Eu îi voi spune „turbo”. În joc, dacă iau o curbă printr-un derapaj controlat, acumulez un bonus de viteză pentru ieșirea din viraj. Cu cât am mai multe puncte la turbo, cu atât bonusul se încarcă mai repede.</textarea>
+    </section>
+    <section id="cap-03">
+      <div class="chapter">Secțiunea 03 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 03">
+Cum aleg între două configurații?</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 03">
+Să spunem că schimb o piesă și câștig la accelerație, dar pierd trei puncte la turbo. Merită schimbarea?
+
+Depinde de prioritățile mele. Pentru cursa de azi, mă interesează în primul rând să încarc rapid bonusul de viteză. Aș accepta totuși să pierd până la cinci la sută din punctajul maxim la turbo pentru o accelerație mai bună.
+
+În exemplul pe care vi-l voi arăta, chiar și după ce aleg pilotul, tipul vehiculului și accesoriul, îmi rămân o sută patruzeci și patru de combinații de piese.
+
+Aici intervine RingLab. Îi spun ce piese am și ce contează pentru mine, iar aplicația îmi propune o combinație și îmi arată cum a ales-o.
+
+De aici pornește întrebarea lucrării mele. Cum pot verifica dacă recomandarea respectă prioritățile jucătorului atunci când timpul de calcul este limitat?</textarea>
+    </section>
+    <section id="cap-04" data-group="Demonstrație">
+      <div class="chapter">Secțiunea 04 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 04">
+Autentificarea și alegerea pilotului</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 04">
+Haideți să vedem cum fac asta în aplicație. Oricine poate consulta configurațiile publice. Ca să îmi salvez propriile alegeri, mă autentific.
+
+Vreau să îl păstrez pe Tails și să folosesc accesoriul pentru apă, care în joc se numește Sea Dog Kit. Mai am de ales piesele vehiculului. Înainte de asta, îi arăt aplicației ce am deja în joc.</textarea>
+    </section>
+    <section id="cap-05">
+      <div class="chapter">Secțiunea 05 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 05">
+Colecția personală</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 05">
+Pentru situația aceasta am introdus colecția personală. Aici pot să marchez ce am deblocat în joc.
+
+Dacă scot un pilot din colecție, algoritmul îl exclude din recomandările mele. Îl pot adăuga din nou oricând.
+
+Pot totuși să salvez manual o idee pentru mai târziu, chiar dacă îmi lipsesc anumite piese. Colecția restrânge doar căutarea automată.</textarea>
+    </section>
+    <section id="cap-06">
+      <div class="chapter">Secțiunea 06 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 06">
+Tails și piesele compatibile</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 06">
+Acum vreau să îmi construiesc propria variantă. În editor aleg versiunea jocului și păstrez configurația privată.
+
+Selectez pilotul preferat și îl fixez. Algoritmul poate schimba piesele, dar trebuie să păstreze pilotul.
+
+În meniu aleg tipul de vehicul numit Boost. Aici, denumirea îmi spune ce fel de piese pot combina. Pentru acest tip am nevoie doar de partea din față și de cea din spate. Pentru alte tipuri, aplicația cere și anvelope.</textarea>
+    </section>
+    <section id="cap-07">
+      <div class="chapter">Secțiunea 07 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 07">
+Recomandarea în editor</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 07">
+Am implementat două moduri de alegere. În modul strict, primul criteriu la care două variante diferă decide între ele.
+
+În modul echilibrat pot accepta o pierdere mică la primul criteriu, pentru a obține un rezultat mai bun la următorul.
+
+Pun pe primul loc punctajul la turbo și pe al doilea, accelerația. La turbo aleg o toleranță de cinci la sută. Păstrez accesoriile actuale și pornesc calculul.</textarea>
+    </section>
+    <section id="cap-08">
+      <div class="chapter">Secțiunea 08 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 08">
+Rezultatul și salvarea</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 08">
+Înainte să accept propunerea, pot vedea ce piese a ales sistemul și ce punctaj obțin.
+
+Deschid explicația. La fiecare pas văd cea mai bună valoare dintre opțiunile rămase, pragul minim și câte variante îl respectă.
+
+Aplic propunerea în editor. Am modificat doar schița. Eu decid dacă o salvez în cont sau dacă o public.</textarea>
+    </section>
+    <section id="cap-09">
+      <div class="chapter">Secțiunea 09 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 09">
+În turul al doilea, pe apă</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 09">
+Pe lângă comparația directă, pot verifica ce se întâmplă într-o anumită situație din cursă.
+
+Am ales o configurație cu un accesoriu care se activează pe apă. Păstrez turul al doilea și schimb doar mediul.
+
+În acest exemplu, fiecare caracteristică primește douăzeci de puncte în plus. Separ aceste efecte temporare de valorile folosite pentru recomandare.</textarea>
+    </section>
+    <section id="cap-10">
+      <div class="chapter">Secțiunea 10 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 10">
+Votul și scorul net</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 10">
+Caut după titlu o configurație pentru Vector. Vreau să văd ce combinații de piese au ales alți jucători.
+
+Deschid primul rezultat. Scorul net reprezintă diferența dintre voturile favorabile și cele negative.
+
+Votez și scorul crește de la douăzeci și doi la douăzeci și trei.</textarea>
+    </section>
+    <section id="cap-11">
+      <div class="chapter">Secțiunea 11 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 11">
+Favoritele și copierea unei configurații</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 11">
+Adaug configurația la favorite ca să o regăsesc ușor.
+
+Dacă vreau să schimb ceva, aleg opțiunea de copiere. În editor se deschide o schiță nouă. Originalul rămâne intact.</textarea>
+    </section>
+    <section id="cap-12" data-group="Implementare">
+      <div class="chapter">Secțiunea 12 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 12">
+Voturile și clasamentul Wilson</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 12">
+Încep cu două configurații publice din mediul meu de dezvoltare. Pe care ar trebui să o afișez prima?
+
+Una are trei voturi favorabile din trei. Cealaltă are patruzeci din patruzeci și unu.
+
+Dacă folosesc doar procentul, prima pare mai bună. Am ales limita inferioară a intervalului Wilson. Ea ține cont și de numărul voturilor, așa că a doua trece în față.</textarea>
+    </section>
+    <section id="cap-13">
+      <div class="chapter">Secțiunea 13 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 13">
+Arhitectura hexagonală</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 13">
+Cum ar putea un alt site să afișeze primele trei configurații publice? Am pregătit o pagină independentă care cere clasamentul de la RingLab.
+
+Ambele pagini cer aceleași date. În arhitectura hexagonală, adaptorul web primește cererea și apelează serviciul printr-un port de intrare.
+
+La rândul lui, serviciul citește datele printr-un port de ieșire. Un singur algoritm stabilește ordinea pentru ambele pagini.</textarea>
+    </section>
+    <section id="cap-14">
+      <div class="chapter">Secțiunea 14 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 14">
+Sursa de știri și tratarea erorilor</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 14">
+Un alt exemplu este pagina de știri. Serviciul cere ultimele cinci articole printr-o interfață.
+
+În aplicație, un adaptor le citește de pe platforma Steam. În test, îl înlocuiesc cu o sursă în memorie, fără să schimb serviciul.
+
+Dacă platforma nu răspunde, utilizatorul vede că știrile sunt indisponibile. Aplicația nu schimbă automat sursa.</textarea>
+    </section>
+    <section id="cap-15">
+      <div class="chapter">Secțiunea 15 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 15">
+Voturi și date pe versiuni</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 15">
+În PostgreSQL, fiecare configurație are un autor. Pentru voturi, am impus o restricție de unicitate.
+
+Un utilizator poate avea un singur vot pentru aceeași configurație, chiar dacă trimite două cereri aproape simultan.
+
+Statisticile depind de versiunea jocului. Dacă îmi lipsește o valoare, o păstrez ca necunoscută. Un zero ar putea schimba recomandarea.</textarea>
+    </section>
+    <section id="cap-16">
+      <div class="chapter">Secțiunea 16 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 16">
+Cum ajunge recomandarea în editor</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 16">
+Revin la cererea pentru Tails. Am construit editorul în React, cu TypeScript, iar pe server folosesc Java și Quarkus.
+
+Serviciul citește catalogul versiunii alese și află ce obiecte îi lipsesc jucătorului. Transmite aceste date algoritmului.
+
+Căutarea are loc în memorie. Pot testa algoritmul separat, fără să pornesc serverul sau baza de date.</textarea>
+    </section>
+    <section id="cap-17" data-group="Evaluare și concluzii">
+      <div class="chapter">Secțiunea 17 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 17">
+De ce câștigă varianta cu 62 de puncte?</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 17">
+Cum a ajuns algoritmul să aleagă o variantă cu șaizeci și două de puncte la turbo, când maximul era șaizeci și cinci?
+
+În modul strict, orice pierdere la primul criteriu ar fi eliminat această variantă. În modul echilibrat, am acceptat o pierdere de cel mult cinci la sută.
+
+Pragul este deci șaizeci și unu virgulă șaptezeci și cinci. Din cele o sută patruzeci și patru de combinații, optzeci și patru trec mai departe.
+
+Doar dintre acestea caut accelerația maximă. Rămân trei variante. După viteză rămân două, iar ambele trec și ultimele două praguri.
+
+Compar finalistele în ordinea priorităților alese. Dacă punctajele sunt identice, prefer configurația care cere mai puține modificări.</textarea>
+    </section>
+    <section id="cap-18">
+      <div class="chapter">Secțiunea 18 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 18">
+Cum elimin un grup de variante</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 18">
+Pe un catalog mare, cum evit să verific fiecare combinație? Pentru un grup de variante, calculez mai întâi punctajul maxim posibil.
+
+Să presupunem că, și cu cele mai bune piese rămase, aș ajunge la doar șaizeci și unu de puncte la turbo. Întregul grup este sub prag, deci îl pot elimina.</textarea>
+    </section>
+    <section id="cap-19">
+      <div class="chapter">Secțiunea 19 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 19">
+Verificarea prin enumerare</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 19">
+Cum verific dacă nu am eliminat tocmai soluția corectă? Am construit o metodă de referință care enumeră toate posibilitățile pe cataloage mici.
+
+Pentru fiecare dintre cele două sute patruzeci de cataloage am făcut două comparații. În prima am variat toleranțele. În a doua le-am fixat pe toate la zero.
+
+În toate cele patru sute optzeci de comparații, metodele au ales aceeași configurație. Testul verifică selecția, fiindcă ambele metode calculează punctajele în același fel.</textarea>
+    </section>
+    <section id="cap-20">
+      <div class="chapter">Secțiunea 20 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 20">
+Când putem demonstra optimalitatea?</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 20">
+Limitez căutarea la o sută de mii de pași sau două secunde, în funcție de ce limită ating prima.
+
+Am testat cinci tipuri de vehicule. Când am păstrat accesoriile, algoritmul a demonstrat că soluția era optimă în toate cele cinci cazuri.
+
+Când am permis schimbarea accesoriilor, fiecare căutare a atins limita de pași. Soluțiile erau valide, dar puteau exista variante mai bune.</textarea>
+    </section>
+    <section id="cap-21">
+      <div class="chapter">Secțiunea 21 <small></small></div>
+      <textarea class="heading" rows="1" aria-label="Titlul secțiunii 21">
+Contribuția lucrării și evaluarea propusă</textarea>
+      <textarea rows="3" aria-label="Textul secțiunii 21">
+În final, am păstrat pilotul și accesoriul preferat. Am cedat trei puncte la turbo și pot urmări fiecare pas al alegerii.
+
+Contribuția lucrării este o metodă de selecție pe care o pot verifica și explica, inclusiv atunci când timpul de calcul este limitat.
+
+Aș măsura cât de repede aleg jucătorii, cu și fără recomandări, și dacă pot explica decizia. Vă mulțumesc!</textarea>
+    </section>
+    <footer>Reper pentru explicarea statisticilor · <a href="https://store.epicgames.com/news/sonic-racing-crossworlds-guide-best-builds-gadgets-earn-donpa-tickets-fast?lang=en-US" target="_blank" rel="noopener noreferrer">Ghidul jocului, Epic Games Store</a></footer>
+  </main>
+</div>
+<script>
+const chapters = Array.from(document.querySelectorAll('section'));
+const statusLine = document.querySelector('#status');
+const nav = document.querySelector('nav');
+const jump = document.querySelector('#jump');
+const key = document.body.dataset.draft;
+const read = () => chapters.map(section => Array.from(section.querySelectorAll('textarea'), field => field.value));
+const number = i => String(i + 1).padStart(2, '0');
+
+try {
+  const saved = JSON.parse(localStorage.getItem(key));
+  if (Array.isArray(saved) && saved.length === chapters.length &&
+      saved.every(pair => Array.isArray(pair) && pair.length === 2 && pair.every(s => typeof s === 'string'))) {
+    chapters.forEach((section, i) => section.querySelectorAll('textarea').forEach((field, j) => {
+      field.value = saved[i][j];
+    }));
+    statusLine.textContent = 'Modificări locale restaurate';
+  }
+} catch {
+  statusLine.textContent = 'Folosește „Salvează HTML” pentru a păstra textul.';
+}
+
+function grow(field) {
+  const scroll = field.scrollTop;
+  field.style.height = 'auto';
+  field.style.height = field.scrollHeight + 'px';
+  if (scroll) field.scrollTop = 0;
+}
+
+chapters.forEach((section, i) => {
+  const [title, body] = section.querySelectorAll('textarea');
+  if (section.dataset.group) {
+    const group = document.createElement('h2');
+    group.textContent = section.dataset.group;
+    nav.append(group);
+  }
+  const link = document.createElement('a');
+  link.href = '#' + section.id;
+  const index = document.createElement('span');
+  index.textContent = number(i);
+  const label = document.createElement('div');
+  link.append(index, label);
+  nav.append(link);
+  const option = new Option('', section.id);
+  jump.add(option);
+  function refresh() {
+    label.textContent = title.value.trim() || 'Fără titlu';
+    option.textContent = number(i) + ' · ' + label.textContent;
+    const words = (body.value.match(/\S+/g) || []).length;
+    section.querySelector('small').textContent = words + (words === 1 ? ' cuvânt' : words % 100 >= 1 && words % 100 < 20 ? ' cuvinte' : ' de cuvinte');
+  }
+  refresh();
+  section.addEventListener('input', event => {
+    grow(event.target);
+    refresh();
+    try {
+      localStorage.setItem(key, JSON.stringify(read()));
+      statusLine.textContent = 'Salvat în acest browser';
+    } catch {
+      statusLine.textContent = 'Salvarea locală a eșuat. Folosește „Salvează HTML”.';
+    }
+  });
+});
+jump.addEventListener('change', () => document.getElementById(jump.value).scrollIntoView());
+const links = nav.querySelectorAll('a');
+let current = -1;
+function highlight() {
+  const top = document.querySelector('header').offsetHeight + 40;
+  let active = 0;
+  chapters.forEach((section, i) => {
+    if (section.getBoundingClientRect().top <= top) active = i;
+  });
+  if (active === current) return;
+  if (current >= 0) links[current].removeAttribute('aria-current');
+  current = active;
+  links[current].setAttribute('aria-current', 'location');
+  jump.selectedIndex = current;
+}
+function fit() {
+  document.querySelectorAll('textarea').forEach(grow);
+  highlight();
+}
+window.addEventListener('resize', fit);
+window.addEventListener('scroll', highlight, {passive:true});
+fit();
+
+function download(contents, type, extension) {
+  const url = URL.createObjectURL(new Blob([contents], {type:type + ';charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'RingLab-Scenariu.' + extension;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+document.querySelector('#txt').onclick = () => {
+  const text = read().map(pair => pair.join('\n\n')).join('\n\n\n');
+  download('\uFEFF' + text + '\n', 'text/plain', 'txt');
+};
+function saveCopy() {
+  const copy = document.documentElement.cloneNode(true);
+  copy.querySelector('body').dataset.draft = 'ringlab-ro-' + Date.now();
+  copy.querySelector('nav').replaceChildren();
+  copy.querySelector('#jump').replaceChildren();
+  copy.querySelector('#status').textContent = 'Scenariu editabil';
+  copy.querySelectorAll('small').forEach(count => count.textContent = '');
+  const fields = document.querySelectorAll('textarea');
+  copy.querySelectorAll('textarea').forEach((field, i) => {
+    field.removeAttribute('style');
+    field.textContent = '\n' + fields[i].value;
+  });
+  download('<!doctype html>\n' + copy.outerHTML + '\n', 'text/html', 'html');
+}
+document.querySelector('#html').onclick = saveCopy;
+document.addEventListener('keydown', event => {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
+    event.preventDefault();
+    saveCopy();
+  }
+});
+</script>
+</body>
+</html>

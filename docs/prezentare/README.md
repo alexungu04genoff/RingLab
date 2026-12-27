@@ -6,6 +6,8 @@ Un jucător găsește o configurație populară, dar îi lipsesc două piese. Ce
 
 ## Traseul prezentării
 
+[Scenariul editabil](scenariu-ro.html) începe cu jocul, configurația și cele cinci statistici. Deschide fișierul local în browser și editează direct titlurile sau paragrafele. „Salvează HTML” descarcă o copie editabilă, iar „Text (.txt)” exportă titlurile și textul pentru repetiție. Această versiune de lucru nu are timpi fixați.
+
 [Textul integral](text-ro.txt) urmărește o singură configurație de la alegerea pilotului până la verificarea rezultatului. Timpii marchează începutul și sfârșitul fiecărei secțiuni din înregistrare. La repetiție, urmărește întrebările și lasă rezultatele vizibile cât timp le explici.
 
 | Timp | Întrebare | Ce se vede |
