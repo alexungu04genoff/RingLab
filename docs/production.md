@@ -1,13 +1,21 @@
-# Production deployment preparation
+# Production deployment
 
-These files prepare production; they do not deploy it. The apex DNS still uses the
-local tunnel. Do not run the server commands or change DNS until the deployment
-step is authorized. Local `compose.yaml` is unchanged.
+Production runs on a Contabo VPS with Ubuntu 24.04 (amd64), 4 vCPUs and 8 GB
+RAM. The proxied Cloudflare record for `ringlabgarage.com` uses Full (strict).
+Cloudflare redirects only `www.ringlabgarage.com` to the HTTPS apex with a
+308 response, preserving the path and query string. The development tunnel
+stays on `dev.ringlabgarage.com`.
+
+At the Contabo cutover, Caddy obtained a Let's Encrypt certificate and the
+[protected deployment workflow](https://github.com/alexungu04genoff/RingLab/actions/runs/53164279998)
+deployed `85b769b`. The separately approved gadget artwork and acquisition
+import updated 117 entries. A follow-up plan reported zero writes. Verify
+the current host and release before making changes.
 
 ## Images and CI
 
 After a push to main, the existing backend and frontend CI jobs must both pass.
-The new publish-images job builds linux/amd64 images on GitHub runners and publishes
+The publish-images job builds linux/amd64 images on GitHub runners and publishes
 `ghcr.io/alexungu04genoff/ringlab-backend:FULL_COMMIT_SHA` and
 `ghcr.io/alexungu04genoff/ringlab-frontend:FULL_COMMIT_SHA`. No VPS compilation or
 automatic SSH deployment is configured. The separate manual workflow below is the
@@ -80,16 +88,11 @@ images, but neither CI nor image publication invokes production deployment.
 `deploy-production.yml` has **only workflow_dispatch**, with no push, workflow_run,
 schedule, or reusable-workflow trigger. It accepts dispatches from main only.
 
-Local verification of this addition: deployment script and all five multiline
-workflow shell blocks passed `bash -n`; mocked success, image-pull failure, and
-origin-health failure scenarios passed, preserving runtime files and ensuring
-pull failure never starts containers. Static checks confirmed manual-only triggers,
-strict SSH host checking, and non-cancelling concurrency. `git diff --check` passed.
-These checks did not contact GitHub/GHCR/Hetzner or run a deployment. The workflow
-itself still needs its first authorized GitHub run after access and production
-prerequisites are configured; no application suites were rerun for this addition.
+The original local checks covered shell syntax, mocked success, image-pull
+failure and origin-health failure. They also checked strict SSH verification
+and non-cancelling concurrency. Verify each release against its own CI run.
 
-After these files are reviewed and manually pushed to the default branch:
+To deploy a verified revision, follow these steps.
 
 1. Open GitHub -> Actions -> **Deploy production manually** -> **Run workflow**.
 2. Select branch **main** for the workflow code.
@@ -114,7 +117,7 @@ Create these **production environment secrets** manually:
 
 | Secret | Value |
 | --- | --- |
-| PRODUCTION_HOST | VPS IPv4 or hostname, currently 204.168.215.4; SSH port 22 |
+| PRODUCTION_HOST | Current VPS address from the Contabo panel, reachable on SSH port 22 |
 | PRODUCTION_SSH_USER | deploy, or a dedicated deployment user |
 | PRODUCTION_SSH_PRIVATE_KEY | Dedicated Actions SSH key; add its public key to that user's authorized_keys on the VPS |
 | PRODUCTION_SSH_KNOWN_HOSTS | Verified OpenSSH known_hosts line for the exact host above; obtain/verify the host key through a trusted channel |
@@ -181,14 +184,12 @@ https://ringlabgarage.com and MAIL_FROM to noreply@ringlabgarage.com. Rate limit
 retain application.properties defaults; optional RATE_LIMIT_* values can go in
 production.env. No signing key or fallback production secret is in an image.
 
-Brevo on Hetzner: use smtp-relay.brevo.com, port 587, SMTP_TLS=false and
-QUARKUS_MAILER_START_TLS=REQUIRED, plus the Brevo SMTP login and an active SMTP key.
-SMTP_TLS=false disables implicit TLS, not encryption: STARTTLS is mandatory and
-certificate validation remains enabled. Hetzner blocks outbound 465 by default.
-Enter credentials directly in the protected server file. If Brevo SMTP IP blocking
-is enabled, authorize only the VPS's actual outgoing IP (currently 204.168.215.4).
-The authenticated domain/sender and existing SPF/DKIM/DMARC are untouched.
-Keep mail mocking disabled in production.
+Use Brevo at `smtp-relay.brevo.com` on port 587 with `SMTP_TLS=false` and
+`QUARKUS_MAILER_START_TLS=REQUIRED`. This requires STARTTLS with certificate
+validation. Enter the SMTP login and an active SMTP key directly in the
+protected server file. If Brevo limits access by IP, verify the current
+outbound address before updating its allowlist and retire obsolete entries.
+Preserve the sender and SPF/DKIM/DMARC records. Keep mail mocking disabled.
 
 PostgreSQL 17 initializes `ringlab_production` once in
 `ringlab-production_postgres_data`, mounted at `/var/lib/postgresql/data` in its
@@ -200,15 +201,21 @@ Hibernate validates. Do not manually seed, reset, edit schema, or use `down -v`.
 The app uses the dedicated Postgres bootstrap role for this small deployment;
 that role is a superuser inside this isolated database instance.
 
-## Later VPS commands
+## First installation on a new VPS
 
-Run only after authorization, logged in as deploy. Transfer the reviewed
-compose.production.yaml and production.env.example to /opt/ringlab (for example
-using scp); no source checkout is needed there. Use `sudo docker` unless deploy
-has separately been granted Docker access.
+Use an administrator session for first installation and interactive maintenance.
+The deployment keys use noninteractive `sudo -n bash -s` over verified SSH.
+Treat both as administrator credentials. Keep the server free of source checkouts.
 
 ```sh
 sudo install -d -o deploy -g deploy -m 700 /opt/ringlab
+```
+
+Transfer the reviewed `compose.production.yaml` and `production.env.example`
+from the chosen revision to `/opt/ringlab`. Protect the environment file
+and signing keys from other users.
+
+```sh
 cd /opt/ringlab
 umask 077
 # First installation only; do not overwrite an existing environment or key pair.
@@ -220,47 +227,88 @@ nano production.env
 sudo install -d -o 10001 -g 10001 -m 700 secrets/jwt
 sudo test ! -e secrets/jwt/private.pem && sudo test ! -e secrets/jwt/public.pem && \
   sudo sh -c 'umask 077; openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out secrets/jwt/private.pem && openssl pkey -in secrets/jwt/private.pem -pubout -out secrets/jwt/public.pem && chown 10001:10001 secrets/jwt/*.pem'
-# Private GHCR packages: authenticate interactively with a read:packages token.
-# Public packages do not need login. Never put tokens in command arguments.
-sudo docker login ghcr.io
-sudo docker compose --env-file production.env -f compose.production.yaml config --quiet
-sudo docker compose --env-file production.env -f compose.production.yaml pull
 ```
 
-Before DNS moves, automatic public certificate issuance cannot succeed against the
-old tunnel. First run an HTTP-only preview on the origin; this is NOT the final
-HTTPS configuration and must not receive real login credentials over public HTTP:
+### Loopback preview
 
-```sh
-CADDY_SITE=http://ringlabgarage.com sudo --preserve-env=CADDY_SITE docker compose --env-file production.env -f compose.production.yaml up -d
-sudo docker compose --env-file production.env -f compose.production.yaml ps
-curl --fail -H 'Host: ringlabgarage.com' http://127.0.0.1/
-curl --fail -H 'Host: ringlabgarage.com' http://127.0.0.1/api/racers
-curl --fail -H 'Host: ringlabgarage.com' http://127.0.0.1/api/builds
+For private packages, run `sudo docker login ghcr.io` interactively.
+After a successful main push CI run, resolve both image digests for the same
+full commit SHA. On the VPS, write only the two digest references to
+`/opt/ringlab/preview-images.env`, replacing the placeholders below.
+
+```dotenv
+BACKEND_IMAGE=ghcr.io/alexungu04genoff/ringlab-backend@sha256:<backend-digest>
+FRONTEND_IMAGE=ghcr.io/alexungu04genoff/ringlab-frontend@sha256:<frontend-digest>
 ```
 
-Review Flyway/startup logs privately (do not publish credentials or tokens).
-An HTTP 200 alone is not full production verification. For browser testing before
-cutover, use a separately planned trusted certificate/hosts override or secure
-preview hostname; this task does not create one.
+Create `/opt/ringlab/preview.yaml` for the first boot. The `!override` tag
+replaces the public port mappings, keeping HTTP on the VPS loopback interface.
 
-At the separately approved cutover, preserve/move the local tunnel to the dev
-hostname, record existing DNS for rollback, point the apex at 204.168.215.4,
-then recreate Caddy without the HTTP override:
-
-```sh
-sudo docker compose --env-file production.env -f compose.production.yaml up -d caddy
+```yaml
+services:
+  caddy:
+    ports: !override
+      - "127.0.0.1:8081:80"
+    environment:
+      CADDY_SITE: http://ringlabgarage.com
 ```
 
-Caddy obtains and renews HTTPS certificates using public ACME. Ensure ACME HTTP
-validation can reach Caddy through Cloudflare; review edge HTTPS redirects/rules.
-Use Cloudflare Full (strict), never Flexible. Verify certificate issuance and
-HTTPS before calling cutover successful. An alternative pre-provisioned origin
-certificate needs a reviewed Caddy TLS mount/config change before cutover.
+From `/opt/ringlab` in Bash, start the services and verify the published ports,
+PostgreSQL health and Flyway startup. Review logs privately.
+
+```bash
+origin=(sudo docker compose --env-file production.env --env-file preview-images.env -f compose.production.yaml)
+preview=("${origin[@]}" -f preview.yaml)
+"${preview[@]}" config --quiet
+"${preview[@]}" pull postgres backend caddy
+"${preview[@]}" up -d
+"${preview[@]}" ps
+```
+
+Once the API is ready, check the page and public JSON responses. Never send
+credentials over the HTTP preview.
+
+```bash
+for route in / /api/racers /api/builds /api/community/top-builds; do
+  curl -fsS -H 'Host: ringlabgarage.com' "http://127.0.0.1:8081$route" -o /dev/null -w "$route %{http_code}\n"
+done
+```
+
+### DNS cutover and protected deployment
+
+At the approved cutover, record the existing DNS configuration and verify the
+new address in Contabo. Point the proxied apex record at the new VPS. Check
+for stale A and AAAA records. Preserve the development tunnel and mail records.
+Never point DNS back at a released address.
+
+In the same shell, recreate Caddy from the base file with the verified images.
+Keep Cloudflare on Full (strict) and allow ACME HTTP validation through the proxy.
+
+```bash
+"${origin[@]}" up -d --no-deps --force-recreate caddy
+```
+
+Allow time for certificate issuance, then check for HTTP 200 on each route.
+
+```bash
+for route in / /api/racers; do
+  curl -fsS --resolve ringlabgarage.com:443:127.0.0.1 "https://ringlabgarage.com$route" -o /dev/null -w "origin $route %{http_code}\n"
+  curl -fsS "https://ringlabgarage.com$route" -o /dev/null -w "public $route %{http_code}\n"
+done
+```
+
+Confirm the production environment uses the new address and verified SSH
+host key. Dispatch [Deploy production manually](#manual-github-deployment)
+for the same commit from main. Compare the workflow summary and
+`last-successful-deployment.env` against the approved commit and both image
+digests. Use `deployment.env` for subsequent maintenance.
 
 ## Release, rollback and remaining checks
 
-Preparation checks on 2026-09-14:
+### Historical preparation checks (2026-09-14)
+
+These results describe the original local preparation only. They predate
+the Contabo deployment.
 
 - `mvn -f backend/pom.xml -Dtest=RateLimitTest test`: 11 passed, no failures/errors.
 - Compose validation against the example file passed. The in-memory replacement
@@ -280,50 +328,45 @@ Preparation checks on 2026-09-14:
   or production test was completed in this task. Earlier revision verification
   remains separate from this change. No local services were restarted.
 
-After fixing the Docker download problem, manually run the two image builds above
-(use the actual public Google ID for a deployable frontend), then:
+For an optional local Caddy check after building the frontend image, run
 
 ```sh
 docker run --rm --network none ringlab-frontend:review caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
 ```
 
-Run RateLimitTest from IntelliJ or with the Maven command above to review the Java
-change. Existing CI performs broader backend/frontend verification before image
-publication. End-to-end proxy spoofing/rate-limit checks still need the isolated
-deployment; the unit test covers the backend trust boundary only.
+### Release and rollback
 
-Before each later release, take a database backup, record both old image digests,
-and replace the two image references with one CI-verified revision (prefer digests).
-Run `pull`, then `up -d` with the same --env-file and -f arguments above. Startup
-order waits for Postgres, but backend readiness must be checked through the API.
-There is brief downtime; this is a single VPS without automatic failover.
+Before each later release, take a database backup and record the current commit
+and both image digests. Use the protected workflow for the verified revision.
+Allow for brief downtime on this single VPS. Verify PostgreSQL health and
+backend readiness through the API.
 
-Rollback: restore the previous two image references and repeat pull/up. Flyway
-does not downgrade schema. Check migration compatibility first; incompatible
-migrations require restoring a pre-release backup with downtime and possible loss
-of newer writes. Never automatically roll back just the DB or run down -v.
+For rollback, check schema compatibility before dispatching the protected
+workflow with a previous known-good commit. Flyway does not downgrade schemas.
+Incompatible migrations may require restoring a pre-release backup with
+downtime and possible loss of newer writes. Never automatically roll back
+just the database or run `down -v`.
 
-Example consistent logical backup (protect the output and copy encrypted off-VPS):
+To create a consistent logical backup, protect the output and copy it encrypted off the VPS.
 
 ```sh
 umask 077
-sudo docker compose --env-file production.env -f compose.production.yaml exec -T postgres sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' > "ringlab-$(date +%Y%m%d-%H%M%S).dump"
+sudo docker compose --env-file production.env --env-file deployment.env -f compose.production.yaml exec -T postgres sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' > "ringlab-$(date +%Y%m%d-%H%M%S).dump"
 ```
 
-Schedule daily encrypted off-server backups and test restoration into an isolated
-database before relying on them. Back up JWT keys and production.env securely too.
-No backup service or paid add-on is enabled by these files. The manual deployment
-workflow becomes available only after the user commits/pushes and configures access.
+The pre-launch PostgreSQL dump restored successfully in an isolated PostgreSQL 17
+container with all 38 migrations and 53 racers. This check covered the local
+dump only. Contabo Auto Backup was ordered with the VPS and a provider restore
+is still untested. Keep encrypted off-server copies of the daily database
+backups, JWT keys and `production.env`.
 
-Still required: review/commit/push manually; set the public Google repository
-variable; complete CI/image publication; enter VPS credentials; check existing
-Google OAuth authorized JavaScript origin https://ringlabgarage.com (reuse client);
-deploy preview; plan certificate/DNS transition preserving dev; verify homepage,
-catalog, registration, delivered verification link, verified local login, Google
-login, build browsing/CRUD, voting, comments, per-client 429 responses and spoofed
-header rejection, and Steam failure fallback. No live result is claimed here.
-After production is stable, configure the production environment/SSH secrets and
-use the manual workflow above. Image publication never starts that workflow.
+### Functional checks
+
+Verify the Google OAuth origin `https://ringlabgarage.com`, the catalog,
+registration, delivered verification links, local login, Google login, builds,
+voting, comments and Steam news fallback. Test per-client rate limits and proxy
+header handling in isolation. The workflow smoke tests cover only the origin
+homepage and racers API.
 
 ## Explicit game-data import
 
